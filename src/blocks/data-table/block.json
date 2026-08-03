@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "chartquill/data-table",
+	"version": "1.0.5",
+	"title": "Chart Data Table",
+	"category": "chartquill",
+	"icon": "editor-table",
+	"description": "Display the accessible data table from a ChartQuill chart.",
+	"keywords": [ "chart", "data", "table" ],
+	"textdomain": "chartquill",
+	"attributes": {
+		"chartTag": {
+			"type": "string",
+			"default": ""
+		},
+		"chartDocumentSnapshot": {
+			"type": "object"
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"presentation": {
+			"type": "object",
+			"default": {
+				"schemaVersion": 1,
+				"showCaption": true,
+				"density": "comfortable"
+			}
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"styles": [
+		{
+			"name": "minimal",
+			"label": "Minimal",
+			"isDefault": true
+		},
+		{
+			"name": "grid",
+			"label": "Grid"
+		},
+		{
+			"name": "stripes",
+			"label": "Striped rows"
+		}
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

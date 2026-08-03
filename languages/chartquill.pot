@@ -1,0 +1,2351 @@
+# Copyright (C) 2026 David Gwyer
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ChartQuill 1.0.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/chartquill\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-21T14:49:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: chartquill\n"
+
+#. Plugin Name of the plugin
+#: chartquill.php
+#: includes/class-patterns.php:26
+#: includes/class-plugin.php:48
+#: includes/class-settings-page.php:59
+msgid "ChartQuill"
+msgstr ""
+
+#. Description of the plugin
+#: chartquill.php
+msgid "Accessible, self-hosted publication charts for the WordPress block editor."
+msgstr ""
+
+#. Author of the plugin
+#: chartquill.php
+msgid "David Gwyer"
+msgstr ""
+
+#: includes/class-chart-table.php:77
+#: src/blocks/chart/render.php:51
+#: src/blocks/chart/edit.js:1781
+msgid "Untitled chart"
+msgstr ""
+
+#. translators: %s: chart title.
+#: includes/class-chart-table.php:82
+#: includes/class-patterns.php:252
+#: src/blocks/data-table/edit.js:209
+#, php-format,js-format
+msgid "Data table for %s"
+msgstr ""
+
+#: includes/class-patterns.php:38
+#: includes/premium/class-premium-features.php:284
+#: src/blocks/chart/variations.js:94
+#: src/premium/variations.js:55
+msgid "Quarter"
+msgstr ""
+
+#: includes/class-patterns.php:43
+#: src/blocks/chart/variations.js:264
+#: src/blocks/chart/variations.js:389
+#: src/blocks/chart/variations.js:479
+#: src/premium/variations.js:196
+#: src/premium/variations.js:240
+msgid "Channel"
+msgstr ""
+
+#: includes/class-patterns.php:48
+msgid "Requests"
+msgstr ""
+
+#: includes/class-patterns.php:55
+#: includes/class-patterns.php:65
+#: includes/class-patterns.php:75
+#: src/blocks/chart/variations.js:411
+#: src/blocks/chart/variations.js:426
+#: src/blocks/chart/variations.js:441
+#: src/premium/variations.js:273
+msgid "Email"
+msgstr ""
+
+#: includes/class-patterns.php:60
+#: includes/class-patterns.php:70
+#: includes/class-patterns.php:80
+msgid "Chat"
+msgstr ""
+
+#: includes/class-patterns.php:91
+msgid "Support requests by channel"
+msgstr ""
+
+#: includes/class-patterns.php:92
+msgid "Chat requests overtook email in Q2 and widened the gap in Q3."
+msgstr ""
+
+#: includes/class-patterns.php:93
+#: includes/class-patterns.php:188
+#: includes/premium/class-premium-features.php:329
+msgid "Example dataset — replace before publishing"
+msgstr ""
+
+#: includes/class-patterns.php:94
+msgid "requests"
+msgstr ""
+
+#: includes/class-patterns.php:103
+msgid "Editorial chart story"
+msgstr ""
+
+#: includes/class-patterns.php:104
+msgid "A realistic grouped chart story with written context and a separately styled accessible data table."
+msgstr ""
+
+#: includes/class-patterns.php:107
+msgid "chart"
+msgstr ""
+
+#: includes/class-patterns.php:108
+#: includes/premium/class-premium-features.php:390
+msgid "report"
+msgstr ""
+
+#: includes/class-patterns.php:109
+#: includes/premium/class-premium-features.php:374
+#: includes/premium/class-premium-features.php:389
+msgid "data table"
+msgstr ""
+
+#: includes/class-patterns.php:112
+msgid "Support demand is shifting to chat"
+msgstr ""
+
+#: includes/class-patterns.php:113
+msgid "This example pairs a written takeaway with a grouped chart and a separately placed table. Replace the example values and source before publishing."
+msgstr ""
+
+#: includes/class-patterns.php:133
+#: src/blocks/chart/variations.js:175
+#: src/premium/variations.js:128
+msgid "Month"
+msgstr ""
+
+#: includes/class-patterns.php:138
+#: src/blocks/chart/edit.js:1237
+msgid "Source"
+msgstr ""
+
+#: includes/class-patterns.php:143
+#: src/blocks/chart/variations.js:185
+msgid "Sign-ups"
+msgstr ""
+
+#: includes/class-patterns.php:149
+#: includes/class-patterns.php:154
+#: src/blocks/chart/variations.js:191
+#: src/blocks/chart/variations.js:196
+msgid "January"
+msgstr ""
+
+#: includes/class-patterns.php:150
+#: includes/class-patterns.php:160
+#: includes/class-patterns.php:170
+msgid "Organic"
+msgstr ""
+
+#: includes/class-patterns.php:155
+#: includes/class-patterns.php:165
+#: includes/class-patterns.php:175
+msgid "Campaign"
+msgstr ""
+
+#: includes/class-patterns.php:159
+#: includes/class-patterns.php:164
+#: src/blocks/chart/variations.js:201
+#: src/blocks/chart/variations.js:206
+msgid "February"
+msgstr ""
+
+#: includes/class-patterns.php:169
+#: includes/class-patterns.php:174
+#: src/blocks/chart/variations.js:211
+#: src/blocks/chart/variations.js:216
+msgid "March"
+msgstr ""
+
+#: includes/class-patterns.php:186
+msgid "Monthly newsletter sign-ups"
+msgstr ""
+
+#: includes/class-patterns.php:187
+msgid "Both sources grew, while organic sign-ups remained the larger contributor."
+msgstr ""
+
+#: includes/class-patterns.php:189
+msgid "people"
+msgstr ""
+
+#: includes/class-patterns.php:197
+msgid "Compact trend story"
+msgstr ""
+
+#: includes/class-patterns.php:198
+msgid "A screenshot-ready two-series line chart with concise context and a compact accessible data table."
+msgstr ""
+
+#: includes/class-patterns.php:201
+msgid "line chart"
+msgstr ""
+
+#: includes/class-patterns.php:202
+msgid "trend"
+msgstr ""
+
+#: includes/class-patterns.php:203
+msgid "newsletter"
+msgstr ""
+
+#: includes/class-patterns.php:206
+msgid "Newsletter audience growth"
+msgstr ""
+
+#: includes/class-patterns.php:207
+msgid "Use this compact layout when the chart and its written takeaway should stay together. Replace all example content before publishing."
+msgstr ""
+
+#: includes/class-plugin.php:139
+msgid "ChartQuill needs compiled block assets. Run npm install, then npm run build in the plugin directory."
+msgstr ""
+
+#: includes/class-settings-page.php:41
+msgid "Chart defaults"
+msgstr ""
+
+#: includes/class-settings-page.php:48
+msgid "Default chart colour"
+msgstr ""
+
+#: includes/class-settings-page.php:58
+#: includes/class-settings-page.php:68
+msgid "ChartQuill Settings"
+msgstr ""
+
+#: includes/class-settings-page.php:69
+msgid "Settings"
+msgstr ""
+
+#: includes/class-settings-page.php:143
+msgid "Choose defaults for charts inserted after these settings are saved. Existing charts keep their saved settings."
+msgstr ""
+
+#: includes/class-settings-page.php:163
+msgid "Choose a colour for new charts, or clear it to inherit the theme colour. Authors can override it on each chart."
+msgstr ""
+
+#: includes/class-settings-page.php:171
+msgid "You do not have permission to manage these settings."
+msgstr ""
+
+#: includes/class-settings-page.php:185
+msgid "Example layouts"
+msgstr ""
+
+#: includes/class-settings-page.php:186
+msgid "ChartQuill includes editable examples with a chart and matching data table. To use one, create a page and choose ChartQuill from the editor’s Patterns tab."
+msgstr ""
+
+#: includes/class-settings-page.php:189
+msgid "Create a page and view ChartQuill patterns"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:196
+msgid "ChartQuill Pro branding"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:198
+msgid "Create one reusable site palette, then select it from any ChartQuill chart."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:205
+#: src/premium/editor-controls.js:551
+msgid "Site brand palette"
+msgstr ""
+
+#. translators: %d: palette colour number.
+#: includes/premium/class-premium-features.php:249
+#, php-format
+msgid "Palette colour %d"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:267
+msgid "Colours are assigned from left to right to each chart’s series or slices. The first swatch colours the first series or slice, the second colours the next, and so on. Per-series and per-slice overrides remain saved with each chart."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:289
+#: src/blocks/chart/variations.js:99
+#: src/premium/variations.js:60
+msgid "Region"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:294
+#: src/blocks/chart/variations.js:104
+#: src/premium/variations.js:65
+msgid "Revenue"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:301
+#: includes/premium/class-premium-features.php:311
+#: src/blocks/chart/variations.js:111
+#: src/blocks/chart/variations.js:121
+#: src/blocks/chart/variations.js:131
+#: src/premium/variations.js:72
+#: src/premium/variations.js:82
+#: src/premium/variations.js:92
+msgid "North"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:306
+#: includes/premium/class-premium-features.php:316
+#: src/blocks/chart/variations.js:116
+#: src/blocks/chart/variations.js:126
+#: src/blocks/chart/variations.js:136
+#: src/premium/variations.js:77
+#: src/premium/variations.js:87
+#: src/premium/variations.js:97
+msgid "South"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:327
+#: src/blocks/chart/variations.js:148
+#: src/premium/variations.js:104
+msgid "Quarterly revenue by region"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:328
+msgid "Revenue increased in both regions, with North contributing the larger share."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:339
+msgid "Quarterly target"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:347
+msgid "Branded Pro performance report"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:348
+msgid "A screenshot-ready stacked report using the site brand palette, a target line, and an independently styled table."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:351
+msgid "stacked chart"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:352
+msgid "brand palette"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:353
+msgid "target"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:357
+msgid "Quarterly performance"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:360
+msgid "This example combines a branded stacked chart with a written takeaway, target line, and compact data table. Replace all example content before publishing."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:370
+msgid "Editorial data table (Pro)"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:371
+msgid "A standalone publication table with an editorial rule and typographic caption."
+msgstr ""
+
+#: includes/premium/class-premium-features.php:375
+msgid "editorial"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:385
+msgid "Report data table (Pro)"
+msgstr ""
+
+#: includes/premium/class-premium-features.php:386
+msgid "A compact standalone report table with a panel treatment and banded rows."
+msgstr ""
+
+#: src/blocks/chart/render.php:41
+msgid "This chart requires a newer version of ChartQuill."
+msgstr ""
+
+#: src/blocks/chart/render.php:92
+#: src/blocks/chart/edit.js:1808
+msgid "Source:"
+msgstr ""
+
+#: src/blocks/data-table/render.php:47
+msgid "This data table requires a newer version of ChartQuill."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:31
+msgid "Bar Chart"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:33
+msgid "Compare categories and series with bars."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:39
+msgid "Line Chart"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:41
+msgid "Show change across an ordered sequence."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:47
+msgid "Scatter Plot"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:49
+msgid "Explore the relationship between two values."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:55
+#: src/blocks/chart/chart-type-registry.js:369
+msgid "Histogram"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:57
+msgid "Show the distribution of numeric values."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:63
+#: src/blocks/chart/chart-type-registry.js:405
+msgid "Heatmap"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:65
+msgid "Compare values across two categorical dimensions."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:74
+msgid "Pie Chart"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:76
+msgid "Show how categories contribute to a whole."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:85
+msgid "Vertical bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:87
+msgid "Compare categories with vertical bars."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:103
+msgid "Horizontal bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:105
+msgid "Compare categories with horizontal bars."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:121
+msgid "Grouped vertical bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:123
+msgid "Compare multiple series within each category."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:139
+msgid "Grouped horizontal bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:141
+msgid "Compare multiple series with horizontal bars."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:157
+msgid "Stacked vertical bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:159
+msgid "Show how series contribute to vertical totals."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:178
+msgid "Stacked horizontal bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:180
+msgid "Show how series contribute to horizontal totals."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:199
+msgid "stacked vertical bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:201
+msgid "Compare each series as a share of its category total."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:220
+msgid "stacked horizontal bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:222
+msgid "Compare category composition on a common percentage scale."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:241
+msgid "Diverging Likert bars"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:243
+msgid "Compare signed response shares around a neutral baseline."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:262
+msgid "Waterfall"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:264
+msgid "Explain how positive and negative changes produce a total."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:283
+msgid "Line"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:285
+msgid "Connect values across an ordered sequence."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:302
+msgid "Area"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:304
+msgid "Emphasize the magnitude of change over time."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:321
+msgid "Points"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:323
+msgid "Plot the relationship between two measures."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:336
+msgid "Points with trend line"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:338
+msgid "Add an overall fitted trend to the points."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:351
+msgid "Bubble chart"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:353
+msgid "Use bubble area to encode a third numeric measure."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:371
+msgid "Group numeric observations into automatic bins."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:387
+msgid "Box plot"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:389
+msgid "Summarize median, quartiles, spread, and outliers."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:407
+msgid "Use color intensity to compare a category matrix."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:423
+msgid "Pie"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:425
+msgid "Show category shares as slices of a whole."
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:438
+msgid "Donut"
+msgstr ""
+
+#: src/blocks/chart/chart-type-registry.js:440
+msgid "Use a compact ring with a central total."
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:180
+#: src/blocks/chart/edit.js:1052
+msgid "Edit chart data"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:186
+msgid "Edit cells directly, or paste spreadsheet/CSV rows into any cell. Use Tab across cells and Enter down a column. Nothing changes on the chart until you apply the data."
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:194
+msgid "Saved chart data changed while this editor was open. Your draft is still here. Load the updated data or explicitly replace it with this draft."
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:200
+msgid "Load updated data"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:205
+msgid "Chart data grid"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:215
+msgid "Editable chart data"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:224
+msgid "Row actions"
+msgstr ""
+
+#. translators: %d: column number.
+#: src/blocks/chart/data-grid-editor.js:236
+#, js-format
+msgid "Column %d heading"
+msgstr ""
+
+#. translators: %d: column number.
+#: src/blocks/chart/data-grid-editor.js:246
+#, js-format
+msgid "Column %d options"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:254
+msgid "Insert column before"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:269
+msgid "Insert column after"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:286
+msgid "Remove column"
+msgstr ""
+
+#. translators: %d: data row number.
+#: src/blocks/chart/data-grid-editor.js:318
+#, js-format
+msgid "Row %d"
+msgstr ""
+
+#. translators: %d: data row number.
+#: src/blocks/chart/data-grid-editor.js:328
+#, js-format
+msgid "Row %d options"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:336
+msgid "Insert row before"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:351
+msgid "Insert row after"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:368
+msgid "Remove row"
+msgstr ""
+
+#. translators: 1: data row number, 2: column heading.
+#: src/blocks/chart/data-grid-editor.js:395
+#, js-format
+msgid "Row %1$d, %2$s"
+msgstr ""
+
+#. translators: %d: column number.
+#: src/blocks/chart/data-grid-editor.js:403
+#, js-format
+msgid "Column %d"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:426
+msgid "Add row"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:434
+msgid "Add column"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:444
+msgid "Cancel"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:452
+msgid "Replace with my data"
+msgstr ""
+
+#: src/blocks/chart/data-grid-editor.js:453
+msgid "Apply data"
+msgstr ""
+
+#: src/blocks/chart/edit.js:103
+msgid "Paste a header row and at least one data row."
+msgstr ""
+
+#: src/blocks/chart/edit.js:108
+msgid "Paste at least two columns and one data row."
+msgstr ""
+
+#: src/blocks/chart/edit.js:113
+msgid "Paste at least one non-empty data row."
+msgstr ""
+
+#: src/blocks/chart/edit.js:115
+msgid "Include at least one column containing only numeric values."
+msgstr ""
+
+#: src/blocks/chart/edit.js:120
+msgid "The pasted data could not be read."
+msgstr ""
+
+#: src/blocks/chart/edit.js:126
+msgid "This chart was created with a newer ChartQuill data format. Update ChartQuill before editing it."
+msgstr ""
+
+#: src/blocks/chart/edit.js:133
+msgid "This chart type is not available in this version of ChartQuill. Its data and settings have been preserved."
+msgstr ""
+
+#: src/blocks/chart/edit.js:142
+msgid "The value field must be a numeric column."
+msgstr ""
+
+#: src/blocks/chart/edit.js:148
+msgid "The value column does not contain a usable number."
+msgstr ""
+
+#: src/blocks/chart/edit.js:155
+msgid "Choose a series column for this grouped chart."
+msgstr ""
+
+#: src/blocks/chart/edit.js:162
+msgid "The series column does not contain a usable value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:171
+msgid "Each category and series combination must appear only once."
+msgstr ""
+
+#: src/blocks/chart/edit.js:178
+msgid "Grouped charts currently support up to eight series."
+msgstr ""
+
+#: src/blocks/chart/edit.js:187
+msgid "Every chart row needs a category value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:191
+msgid "Every bar-chart row needs a usable numeric value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:200
+msgid "Choose a numeric column for this histogram."
+msgstr ""
+
+#: src/blocks/chart/edit.js:207
+msgid "Every histogram row needs a usable numeric value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:217
+msgid "Choose two different category columns for this heatmap."
+msgstr ""
+
+#: src/blocks/chart/edit.js:224
+msgid "Choose a numeric color-value column for this heatmap."
+msgstr ""
+
+#: src/blocks/chart/edit.js:231
+msgid "Every heatmap row needs two categories and a usable numeric value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:238
+msgid "Each heatmap category combination must appear only once."
+msgstr ""
+
+#: src/blocks/chart/edit.js:245
+msgid "Stacked charts require nonnegative values in this release."
+msgstr ""
+
+#: src/blocks/chart/edit.js:252
+msgid "Include at least one value greater than zero."
+msgstr ""
+
+#: src/blocks/chart/edit.js:259
+msgid "Every normalized stacked category needs a total greater than zero."
+msgstr ""
+
+#: src/blocks/chart/edit.js:266
+msgid "Diverging Likert values must be between -1 and 1, where 1 represents 100%."
+msgstr ""
+
+#: src/blocks/chart/edit.js:273
+msgid "The absolute response shares in each Likert category cannot total more than 100%."
+msgstr ""
+
+#: src/blocks/chart/edit.js:283
+msgid "Choose usable horizontal and numeric value columns for this line chart."
+msgstr ""
+
+#: src/blocks/chart/edit.js:290
+msgid "Every line-chart row needs usable horizontal and numeric values."
+msgstr ""
+
+#: src/blocks/chart/edit.js:297
+msgid "Each line series can contain only one value at each horizontal position."
+msgstr ""
+
+#: src/blocks/chart/edit.js:307
+msgid "Scatter plots require two different numeric columns."
+msgstr ""
+
+#: src/blocks/chart/edit.js:314
+msgid "Every scatter-plot row needs two usable numeric values."
+msgstr ""
+
+#: src/blocks/chart/edit.js:321
+msgid "A trend line needs at least two different horizontal values."
+msgstr ""
+
+#: src/blocks/chart/edit.js:330
+msgid "Choose an available series column."
+msgstr ""
+
+#: src/blocks/chart/edit.js:333
+msgid "Area charts currently support one series. Clear the series column to continue."
+msgstr ""
+
+#: src/blocks/chart/edit.js:343
+msgid "Every row needs a value in the selected series column."
+msgstr ""
+
+#: src/blocks/chart/edit.js:353
+msgid "Charts currently support up to eight series."
+msgstr ""
+
+#: src/blocks/chart/edit.js:363
+msgid "Every pie-chart row needs a category and a numeric value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:370
+msgid "Each pie-chart category must appear only once."
+msgstr ""
+
+#: src/blocks/chart/edit.js:377
+msgid "Pie and donut values cannot be negative."
+msgstr ""
+
+#: src/blocks/chart/edit.js:381
+msgid "Pie and donut charts need a positive total."
+msgstr ""
+
+#: src/blocks/chart/edit.js:388
+msgid "Pie and donut charts support up to eight slices."
+msgstr ""
+
+#: src/blocks/chart/edit.js:395
+msgid "Paste data to create the chart."
+msgstr ""
+
+#: src/blocks/chart/edit.js:399
+msgid "The chart data is not valid."
+msgstr ""
+
+#. translators: %s: chart family name.
+#: src/blocks/chart/edit.js:456
+#, js-format
+msgid "Choose a %s style"
+msgstr ""
+
+#. translators: %s: premium chart style name.
+#: src/blocks/chart/edit.js:493
+#, js-format
+msgid "View ChartQuill Pro options for %s"
+msgstr ""
+
+#: src/blocks/chart/edit.js:509
+#: src/blocks/chart/variations.js:197
+#: src/blocks/chart/variations.js:207
+#: src/blocks/chart/variations.js:217
+msgid "Pro"
+msgstr ""
+
+#: src/blocks/chart/edit.js:520
+msgid "View Pro options"
+msgstr ""
+
+#: src/blocks/chart/edit.js:531
+msgid "Pro chart styles unlock here automatically when ChartQuill Pro is active."
+msgstr ""
+
+#. translators: %s: replacement chart tag.
+#: src/blocks/chart/edit.js:615
+#, js-format
+msgid "That chart tag was already in use. This chart now uses “%s”."
+msgstr ""
+
+#. translators: %s: unique chart tag.
+#: src/blocks/chart/edit.js:728
+#, js-format
+msgid "That tag is already connected to another chart. Use the safe replacement “%s”."
+msgstr ""
+
+#. translators: %s: normalized chart tag.
+#: src/blocks/chart/edit.js:739
+#, js-format
+msgid "Chart tags use lowercase letters, numbers, and hyphens. Saved as “%s”."
+msgstr ""
+
+#: src/blocks/chart/edit.js:962
+msgid "Choose a column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:963
+msgid "No series"
+msgstr ""
+
+#: src/blocks/chart/edit.js:993
+msgid "Show value labels"
+msgstr ""
+
+#: src/blocks/chart/edit.js:994
+msgid "Category column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:995
+msgid "Value column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:998
+msgid "Show percentage labels"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1000
+msgid "Show stack totals"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1004
+msgid "X-axis column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1006
+msgid "Horizontal-axis column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1008
+msgid "Numeric value column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1010
+msgid "Column category"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1011
+msgid "Row category"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1032
+msgid "Data and chart type"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1034
+msgid "Chart type"
+msgstr ""
+
+#. translators: 1: data row count, 2: column count.
+#: src/blocks/chart/edit.js:1058
+#, js-format
+msgid "%1$d data row, %2$d columns. Open the editor to enter values or paste spreadsheet/CSV data."
+msgid_plural "%1$d data rows, %2$d columns. Open the editor to enter values or paste spreadsheet/CSV data."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/blocks/chart/edit.js:1116
+msgid "Color value"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1129
+msgid "Series column"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1132
+msgid "Each distinct value becomes a required series in the legend."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1136
+msgid "Optionally split the chart into multiple series."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1160
+msgid "Chart reference"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1164
+#: src/blocks/data-table/edit.js:186
+msgid "Chart tag"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1165
+msgid "Use this readable post reference to connect data tables. ChartQuill keeps it unique automatically."
+msgstr ""
+
+#. translators: %d: number of linked data-table blocks.
+#: src/blocks/chart/edit.js:1183
+#, js-format
+msgid "%d linked data table is synchronized with this chart."
+msgid_plural "%d linked data tables are synchronized with this chart."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/blocks/chart/edit.js:1199
+msgid "Insert another linked data table"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1203
+msgid "Insert linked data table"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1206
+msgid "Adds a movable synchronized table after this chart."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1213
+msgid "Chart content"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1217
+msgid "Title"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1226
+msgid "Accessible summary"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1227
+msgid "Describe the main takeaway rather than repeating every value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1246
+msgid "Unit"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1256
+msgid "Display"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1262
+msgid "This Pro chart mode is unavailable. Its data and settings are preserved, but the chart cannot be rendered until Pro is active or you explicitly convert it."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1280
+msgid "Convert to free chart"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1289
+msgid "Chart style"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1290
+msgid "Switch styles without creating a different block. Compatible data and settings are preserved."
+msgstr ""
+
+#. translators: %s: premium chart style name.
+#: src/blocks/chart/edit.js:1299
+#, js-format
+msgid "%s (Pro)"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1311
+msgid "Value format"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1315
+msgid "Number"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1319
+msgid "Compact number"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1323
+msgid "Currency"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1327
+msgid "Percent"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1339
+msgid "Currency code"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1340
+msgid "Use a three-letter code such as USD, GBP, or EUR."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1353
+msgid "Decimal places"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1357
+#: src/blocks/chart/edit.js:1409
+#: src/blocks/chart/edit.js:1468
+#: src/blocks/chart/edit.js:1496
+#: src/premium/editor-controls.js:452
+msgid "Automatic"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1381
+msgid "Date format"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1385
+msgid "Short"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1389
+#: src/blocks/chart/edit.js:1417
+#: src/blocks/chart/edit.js:1643
+msgid "Medium"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1393
+msgid "Long"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1405
+msgid "Chart height"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1413
+#: src/blocks/chart/edit.js:1563
+#: src/blocks/data-table/edit.js:235
+msgid "Compact"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1421
+msgid "Tall"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1433
+msgid "Legend position"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1437
+msgid "Top"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1441
+msgid "Bottom"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1445
+msgid "Hidden"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1461
+msgid "Horizontal-axis ticks"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1472
+#: src/blocks/chart/edit.js:1500
+msgid "Sparse"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1476
+#: src/blocks/chart/edit.js:1504
+msgid "Dense"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1489
+msgid "Vertical-axis ticks"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1520
+msgid "Category order"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1524
+msgid "Original data order"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1531
+msgid "Alphabetical"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1535
+msgid "Value: low to high"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1542
+msgid "Value: high to low"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1559
+msgid "Bar spacing"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1567
+msgid "Normal"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1571
+msgid "Wide"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1582
+msgid "Bar corners"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1586
+msgid "Square"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1590
+msgid "Subtle"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1594
+msgid "Rounded"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1610
+msgid "Line shape"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1614
+#: src/premium/editor-controls.js:456
+msgid "Linear"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1618
+msgid "Step"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1622
+msgid "Smooth"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1635
+msgid "Point size"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1639
+msgid "Small"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1647
+msgid "Large"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1660
+msgid "Show points"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1673
+msgid "This chart uses an automatic color-vision-friendly series palette and a text legend."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1681
+msgid "Color intensity represents the selected numeric value."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1689
+msgid "Chart color"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1690
+msgid "Applies one accent color to the chart. Clear it to inherit the block text color."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1705
+msgid "Show chart grid"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1764
+msgid "Start with your data"
+msgstr ""
+
+#: src/blocks/chart/edit.js:1770
+msgid "This chart uses sample content. In the block settings, replace the chart data, choose Apply data, then update the title and summary."
+msgstr ""
+
+#: src/blocks/chart/edit.js:1792
+#: src/chart/recipes/bar.js:463
+#: src/chart/recipes/heatmap.js:67
+#: src/chart/recipes/histogram.js:57
+#: src/chart/recipes/line.js:199
+#: src/chart/recipes/pie.js:95
+#: src/chart/recipes/scatter.js:142
+#: src/chart/recipes/shared.js:181
+#: src/premium/recipes/area.js:45
+#: src/premium/recipes/box-plot.js:18
+#: src/premium/recipes/bubble.js:49
+#: src/premium/recipes/diverging-bar.js:64
+#: src/premium/recipes/donut.js:17
+#: src/premium/recipes/scatter-trend.js:73
+#: src/premium/recipes/stacked-bar.js:264
+#: src/premium/recipes/waterfall.js:18
+msgid "Chart"
+msgstr ""
+
+#: src/blocks/chart/variations.js:66
+msgid "Category"
+msgstr ""
+
+#: src/blocks/chart/variations.js:70
+#: src/premium/editor-controls.js:639
+#: src/premium/editor-controls.js:1086
+msgid "Value"
+msgstr ""
+
+#: src/blocks/chart/variations.js:74
+msgid "Research"
+msgstr ""
+
+#: src/blocks/chart/variations.js:75
+msgid "Design"
+msgstr ""
+
+#: src/blocks/chart/variations.js:76
+msgid "Development"
+msgstr ""
+
+#: src/blocks/chart/variations.js:81
+msgid "Project activity"
+msgstr ""
+
+#: src/blocks/chart/variations.js:82
+msgid "Development has the highest activity in this sample dataset."
+msgstr ""
+
+#: src/blocks/chart/variations.js:86
+#: src/blocks/chart/variations.js:153
+#: src/blocks/chart/variations.js:233
+#: src/blocks/chart/variations.js:312
+#: src/blocks/chart/variations.js:366
+#: src/blocks/chart/variations.js:459
+#: src/blocks/chart/variations.js:505
+#: src/premium/variations.js:17
+msgid "Sample data"
+msgstr ""
+
+#: src/blocks/chart/variations.js:110
+#: src/blocks/chart/variations.js:115
+#: src/premium/variations.js:71
+#: src/premium/variations.js:76
+msgid "Q1"
+msgstr ""
+
+#: src/blocks/chart/variations.js:120
+#: src/blocks/chart/variations.js:125
+#: src/premium/variations.js:81
+#: src/premium/variations.js:86
+msgid "Q2"
+msgstr ""
+
+#: src/blocks/chart/variations.js:130
+#: src/blocks/chart/variations.js:135
+#: src/premium/variations.js:91
+#: src/premium/variations.js:96
+msgid "Q3"
+msgstr ""
+
+#: src/blocks/chart/variations.js:149
+msgid "Revenue rose in both regions, with North leading each quarter."
+msgstr ""
+
+#: src/blocks/chart/variations.js:180
+msgid "Plan"
+msgstr ""
+
+#: src/blocks/chart/variations.js:192
+#: src/blocks/chart/variations.js:202
+#: src/blocks/chart/variations.js:212
+msgid "Starter"
+msgstr ""
+
+#: src/blocks/chart/variations.js:228
+msgid "Monthly sign-ups by plan"
+msgstr ""
+
+#: src/blocks/chart/variations.js:229
+msgid "Sign-ups increased for both plans across the three-month period."
+msgstr ""
+
+#: src/blocks/chart/variations.js:254
+msgid "Campaign spend"
+msgstr ""
+
+#: src/blocks/chart/variations.js:259
+msgid "Conversions"
+msgstr ""
+
+#: src/blocks/chart/variations.js:272
+#: src/blocks/chart/variations.js:277
+#: src/blocks/chart/variations.js:282
+#: src/blocks/chart/variations.js:401
+#: src/blocks/chart/variations.js:416
+#: src/blocks/chart/variations.js:431
+#: src/blocks/chart/variations.js:489
+#: src/premium/variations.js:249
+#: src/premium/variations.js:255
+msgid "Search"
+msgstr ""
+
+#: src/blocks/chart/variations.js:287
+#: src/blocks/chart/variations.js:292
+#: src/blocks/chart/variations.js:297
+#: src/blocks/chart/variations.js:406
+#: src/blocks/chart/variations.js:421
+#: src/blocks/chart/variations.js:436
+#: src/premium/variations.js:209
+#: src/premium/variations.js:261
+#: src/premium/variations.js:267
+msgid "Social"
+msgstr ""
+
+#: src/blocks/chart/variations.js:307
+msgid "Campaign spend and conversions"
+msgstr ""
+
+#: src/blocks/chart/variations.js:308
+msgid "Higher campaign spend is associated with more conversions in this sample."
+msgstr ""
+
+#: src/blocks/chart/variations.js:331
+msgid "Completion time"
+msgstr ""
+
+#: src/blocks/chart/variations.js:336
+#: src/premium/variations.js:299
+msgid "Observation"
+msgstr ""
+
+#: src/blocks/chart/variations.js:361
+msgid "Completion-time distribution"
+msgstr ""
+
+#: src/blocks/chart/variations.js:362
+msgid "Most observations fall between 20 and 35 minutes."
+msgstr ""
+
+#: src/blocks/chart/variations.js:367
+#: src/premium/variations.js:320
+msgid "minutes"
+msgstr ""
+
+#: src/blocks/chart/variations.js:384
+msgid "Day"
+msgstr ""
+
+#: src/blocks/chart/variations.js:394
+msgid "Sessions"
+msgstr ""
+
+#: src/blocks/chart/variations.js:400
+#: src/blocks/chart/variations.js:405
+#: src/blocks/chart/variations.js:410
+msgid "Monday"
+msgstr ""
+
+#: src/blocks/chart/variations.js:415
+#: src/blocks/chart/variations.js:420
+#: src/blocks/chart/variations.js:425
+msgid "Tuesday"
+msgstr ""
+
+#: src/blocks/chart/variations.js:430
+#: src/blocks/chart/variations.js:435
+#: src/blocks/chart/variations.js:440
+msgid "Wednesday"
+msgstr ""
+
+#: src/blocks/chart/variations.js:454
+msgid "Sessions by day and channel"
+msgstr ""
+
+#: src/blocks/chart/variations.js:455
+msgid "Search generated the strongest activity across all three days."
+msgstr ""
+
+#: src/blocks/chart/variations.js:484
+msgid "Visits"
+msgstr ""
+
+#: src/blocks/chart/variations.js:490
+#: src/premium/variations.js:207
+msgid "Direct"
+msgstr ""
+
+#: src/blocks/chart/variations.js:491
+msgid "Referral"
+msgstr ""
+
+#: src/blocks/chart/variations.js:500
+msgid "Website visits by channel"
+msgstr ""
+
+#: src/blocks/chart/variations.js:501
+msgid "Search accounts for the largest share of website visits."
+msgstr ""
+
+#: src/blocks/data-table/edit.js:40
+#: src/blocks/data-table/edit.js:212
+msgid "Chart data table"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:136
+msgid "Choose a chart"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:155
+msgid "saved snapshot"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:184
+msgid "Data source"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:187
+msgid "Choose a ChartQuill chart in this post. The table keeps its last synchronized data if the chart is later removed."
+msgstr ""
+
+#: src/blocks/data-table/edit.js:199
+msgid "Table presentation"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:203
+msgid "Caption"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:219
+msgid "Show caption"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:227
+msgid "Density"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:231
+msgid "Comfortable"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:246
+msgid "Choose the table design in the block Styles panel."
+msgstr ""
+
+#. translators: %s: source chart title.
+#: src/blocks/data-table/edit.js:259
+#, js-format
+msgid "Connected to %s"
+msgstr ""
+
+#. translators: %s: readable chart tag.
+#: src/blocks/data-table/edit.js:266
+#, js-format
+msgid "Tag: %s. Chart changes synchronize automatically."
+msgstr ""
+
+#: src/blocks/data-table/edit.js:279
+msgid "Saved table snapshot"
+msgstr ""
+
+#: src/blocks/data-table/edit.js:280
+msgid "Choose a source chart"
+msgstr ""
+
+#. translators: %s: missing chart tag.
+#: src/blocks/data-table/edit.js:286
+#, js-format
+msgid "The source chart “%s” is not in this post. The last synchronized data will keep publishing."
+msgstr ""
+
+#: src/blocks/data-table/edit.js:292
+msgid "Select a ChartQuill chart in this post. The table will synchronize its accessible data."
+msgstr ""
+
+#: src/blocks/data-table/edit.js:307
+msgid "Add a ChartQuill chart to this post, then choose its tag here."
+msgstr ""
+
+#. translators: 1: value column label, 2: unit label.
+#: src/chart/recipes/bar.js:64
+#: src/chart/recipes/shared.js:127
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: category label, 2: formatted value.
+#: src/chart/recipes/bar.js:78
+#, js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: 1: category label, 2: series label, 3: formatted value.
+#: src/chart/recipes/bar.js:87
+#, js-format
+msgid "%1$s · %2$s: %3$s"
+msgstr ""
+
+#. translators: %s: formatted mean value.
+#: src/chart/recipes/histogram.js:99
+#, js-format
+msgid "Mean: %s"
+msgstr ""
+
+#. translators: %s: formatted median value.
+#: src/chart/recipes/histogram.js:117
+#, js-format
+msgid "Median: %s"
+msgstr ""
+
+#: src/chart/recipes/histogram.js:156
+msgid "Percentage"
+msgstr ""
+
+#: src/chart/recipes/histogram.js:157
+msgid "Frequency"
+msgstr ""
+
+#. translators: 1: series label, 2: X-axis label, 3: X value, 4: Y-axis label, 5: Y value.
+#: src/chart/recipes/line.js:107
+#: src/chart/recipes/scatter.js:119
+#: src/premium/recipes/scatter-trend.js:50
+#, js-format
+msgid "%1$s · %2$s: %3$s · %4$s: %5$s"
+msgstr ""
+
+#. translators: 1: X-axis label, 2: X value, 3: Y-axis label, 4: Y value.
+#: src/chart/recipes/line.js:118
+#: src/chart/recipes/scatter.js:130
+#: src/premium/recipes/area.js:33
+#: src/premium/recipes/scatter-trend.js:61
+#, js-format
+msgid "%1$s: %2$s · %3$s: %4$s"
+msgstr ""
+
+#. translators: 1: category label, 2: formatted value, 3: percentage.
+#: src/chart/recipes/pie.js:132
+#: src/premium/recipes/donut.js:50
+#, js-format
+msgid "%1$s: %2$s (%3$s)"
+msgstr ""
+
+#. translators: 1: formatted numeric value, 2: unit label.
+#: src/chart/recipes/shared.js:94
+#, js-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: src/chart/recipes/shared.js:161
+#: src/chart/recipes/shared.js:171
+msgid "Series"
+msgstr ""
+
+#: src/premium/data-table-styles.js:7
+#: src/premium/editor-controls.js:543
+msgid "Editorial"
+msgstr ""
+
+#: src/premium/data-table-styles.js:11
+msgid "Report"
+msgstr ""
+
+#: src/premium/editor-controls.js:40
+msgid "Horizontal axis"
+msgstr ""
+
+#: src/premium/editor-controls.js:41
+msgid "Vertical axis"
+msgstr ""
+
+#: src/premium/editor-controls.js:49
+#: src/premium/editor-controls.js:52
+msgid "Value axis"
+msgstr ""
+
+#: src/premium/editor-controls.js:74
+msgid "Greater than"
+msgstr ""
+
+#: src/premium/editor-controls.js:76
+msgid "Greater than or equal to"
+msgstr ""
+
+#: src/premium/editor-controls.js:79
+msgid "Less than"
+msgstr ""
+
+#: src/premium/editor-controls.js:81
+msgid "Less than or equal to"
+msgstr ""
+
+#: src/premium/editor-controls.js:84
+msgid "Between"
+msgstr ""
+
+#: src/premium/editor-controls.js:85
+msgid "Positive"
+msgstr ""
+
+#: src/premium/editor-controls.js:86
+msgid "Negative"
+msgstr ""
+
+#: src/premium/editor-controls.js:195
+msgid "Pro bubble encoding"
+msgstr ""
+
+#: src/premium/editor-controls.js:199
+msgid "Bubble size column"
+msgstr ""
+
+#: src/premium/editor-controls.js:200
+msgid "Bubble area represents this nonnegative numeric measure."
+msgstr ""
+
+#: src/premium/editor-controls.js:215
+msgid "Pro histogram analysis"
+msgstr ""
+
+#: src/premium/editor-controls.js:219
+msgid "Bin count"
+msgstr ""
+
+#: src/premium/editor-controls.js:220
+msgid "Leave empty for automatic bins, or enter 4–50."
+msgstr ""
+
+#: src/premium/editor-controls.js:248
+msgid "Vertical measure"
+msgstr ""
+
+#: src/premium/editor-controls.js:254
+msgid "Observation count"
+msgstr ""
+
+#: src/premium/editor-controls.js:261
+msgid "Percentage of observations"
+msgstr ""
+
+#: src/premium/editor-controls.js:280
+msgid "Cumulative distribution"
+msgstr ""
+
+#: src/premium/editor-controls.js:296
+msgid "Show mean line"
+msgstr ""
+
+#: src/premium/editor-controls.js:309
+msgid "Show median line"
+msgstr ""
+
+#: src/premium/editor-controls.js:326
+msgid "Pro trend analysis"
+msgstr ""
+
+#: src/premium/editor-controls.js:330
+msgid "Show confidence band"
+msgstr ""
+
+#: src/premium/editor-controls.js:331
+msgid "Display the 95 percent confidence interval around the fitted trend."
+msgstr ""
+
+#: src/premium/editor-controls.js:352
+msgid "Pro heatmap styling"
+msgstr ""
+
+#: src/premium/editor-controls.js:356
+msgid "Colour scheme"
+msgstr ""
+
+#: src/premium/editor-controls.js:360
+msgid "Blues"
+msgstr ""
+
+#: src/premium/editor-controls.js:364
+msgid "Greens"
+msgstr ""
+
+#: src/premium/editor-controls.js:368
+msgid "Oranges"
+msgstr ""
+
+#: src/premium/editor-controls.js:372
+msgid "Purples"
+msgstr ""
+
+#: src/premium/editor-controls.js:376
+msgid "Viridis"
+msgstr ""
+
+#: src/premium/editor-controls.js:380
+msgid "Red–blue diverging"
+msgstr ""
+
+#: src/premium/editor-controls.js:393
+msgid "Reverse colour scale"
+msgstr ""
+
+#: src/premium/editor-controls.js:403
+msgid "Diverging midpoint"
+msgstr ""
+
+#: src/premium/editor-controls.js:404
+msgid "Optional pivot for a diverging colour scale."
+msgstr ""
+
+#: src/premium/editor-controls.js:422
+msgid "Show values in cells"
+msgstr ""
+
+#: src/premium/editor-controls.js:438
+msgid "Pro axis scales and domains"
+msgstr ""
+
+#: src/premium/editor-controls.js:446
+msgid "Horizontal scale"
+msgstr ""
+
+#: src/premium/editor-controls.js:447
+msgid "Vertical scale"
+msgstr ""
+
+#: src/premium/editor-controls.js:460
+msgid "Logarithmic"
+msgstr ""
+
+#: src/premium/editor-controls.js:467
+msgid "Symmetric log"
+msgstr ""
+
+#: src/premium/editor-controls.js:483
+msgid "Horizontal minimum"
+msgstr ""
+
+#: src/premium/editor-controls.js:487
+msgid "Vertical minimum"
+msgstr ""
+
+#: src/premium/editor-controls.js:502
+msgid "Horizontal maximum"
+msgstr ""
+
+#: src/premium/editor-controls.js:506
+msgid "Vertical maximum"
+msgstr ""
+
+#: src/premium/editor-controls.js:523
+msgid "Pro colours and palettes"
+msgstr ""
+
+#: src/premium/editor-controls.js:527
+msgid "Reusable palette"
+msgstr ""
+
+#: src/premium/editor-controls.js:528
+msgid "Use a built-in palette or the site-wide brand palette configured in ChartQuill settings."
+msgstr ""
+
+#: src/premium/editor-controls.js:535
+msgid "ChartQuill default"
+msgstr ""
+
+#: src/premium/editor-controls.js:539
+msgid "Ocean"
+msgstr ""
+
+#: src/premium/editor-controls.js:547
+msgid "High contrast"
+msgstr ""
+
+#. translators: %s: chart series or slice label.
+#: src/premium/editor-controls.js:570
+#, js-format
+msgid "Colour for %s"
+msgstr ""
+
+#: src/premium/editor-controls.js:584
+msgid "Per-series colours appear when the chart has a series or slices."
+msgstr ""
+
+#: src/premium/editor-controls.js:593
+msgid "Pro conditional and mark colours"
+msgstr ""
+
+#: src/premium/editor-controls.js:600
+msgid "Apply rules by value, then override individual marks where needed. Per-mark colours take precedence."
+msgstr ""
+
+#: src/premium/editor-controls.js:612
+msgid "Rule"
+msgstr ""
+
+#: src/premium/editor-controls.js:638
+msgid "Minimum"
+msgstr ""
+
+#: src/premium/editor-controls.js:665
+msgid "Maximum"
+msgstr ""
+
+#: src/premium/editor-controls.js:690
+msgid "Rule colour"
+msgstr ""
+
+#: src/premium/editor-controls.js:723
+msgid "Remove colour rule"
+msgstr ""
+
+#: src/premium/editor-controls.js:747
+msgid "Add colour rule"
+msgstr ""
+
+#: src/premium/editor-controls.js:751
+msgid "Individual mark"
+msgstr ""
+
+#: src/premium/editor-controls.js:755
+msgid "Select a mark"
+msgstr ""
+
+#: src/premium/editor-controls.js:780
+msgid "Add mark override"
+msgstr ""
+
+#: src/premium/editor-controls.js:788
+msgid "Saved mark"
+msgstr ""
+
+#: src/premium/editor-controls.js:802
+msgid "Pro editorial annotations"
+msgstr ""
+
+#: src/premium/editor-controls.js:806
+msgid "Data point for callout"
+msgstr ""
+
+#: src/premium/editor-controls.js:810
+msgid "Select a point"
+msgstr ""
+
+#: src/premium/editor-controls.js:839
+msgid "Callout"
+msgstr ""
+
+#: src/premium/editor-controls.js:850
+msgid "Add callout"
+msgstr ""
+
+#: src/premium/editor-controls.js:855
+msgid "Callout text"
+msgstr ""
+
+#: src/premium/editor-controls.js:871
+msgid "Callout colour"
+msgstr ""
+
+#: src/premium/editor-controls.js:902
+msgid "Remove callout"
+msgstr ""
+
+#: src/premium/editor-controls.js:910
+msgid "Range axis"
+msgstr ""
+
+#: src/premium/editor-controls.js:927
+msgid "Range start"
+msgstr ""
+
+#: src/premium/editor-controls.js:943
+msgid "Range end"
+msgstr ""
+
+#: src/premium/editor-controls.js:959
+msgid "Range label"
+msgstr ""
+
+#: src/premium/editor-controls.js:975
+msgid "Range colour"
+msgstr ""
+
+#: src/premium/editor-controls.js:1006
+msgid "Remove shaded range"
+msgstr ""
+
+#: src/premium/editor-controls.js:1021
+msgid "Focus range"
+msgstr ""
+
+#: src/premium/editor-controls.js:1031
+msgid "Add shaded range"
+msgstr ""
+
+#: src/premium/editor-controls.js:1035
+msgid "Show direct series labels"
+msgstr ""
+
+#: src/premium/editor-controls.js:1039
+msgid "Label each series at its final plotted point."
+msgstr ""
+
+#: src/premium/editor-controls.js:1054
+msgid "Pro reference lines"
+msgstr ""
+
+#: src/premium/editor-controls.js:1058
+msgid "Add up to four labelled editorial thresholds. They are stored with the chart and return unchanged when Pro is restored."
+msgstr ""
+
+#: src/premium/editor-controls.js:1069
+msgid "Axis"
+msgstr ""
+
+#: src/premium/editor-controls.js:1111
+msgid "Label"
+msgstr ""
+
+#: src/premium/editor-controls.js:1127
+msgid "Line colour"
+msgstr ""
+
+#: src/premium/editor-controls.js:1158
+msgid "Remove reference line"
+msgstr ""
+
+#: src/premium/editor-controls.js:1171
+msgid "Target"
+msgstr ""
+
+#: src/premium/editor-controls.js:1177
+msgid "Add reference line"
+msgstr ""
+
+#: src/premium/recipes/box-plot.js:29
+msgid "Distribution"
+msgstr ""
+
+#. translators: 1: X value, 2: Y value, 3: bubble size value.
+#: src/premium/recipes/bubble.js:96
+#, js-format
+msgid "X: %1$s · Y: %2$s · Size: %3$s"
+msgstr ""
+
+#. translators: 1: category, 2: response, 3: signed percentage.
+#: src/premium/recipes/diverging-bar.js:96
+#, js-format
+msgid "%1$s · %2$s response: %3$s"
+msgstr ""
+
+#. translators: %s: value column label.
+#: src/premium/recipes/stacked-bar.js:27
+#, js-format
+msgid "%s (%%)"
+msgstr ""
+
+#. translators: 1: category label, 2: series label, 3: percentage, 4: original segment value.
+#: src/premium/recipes/stacked-bar.js:39
+#, js-format
+msgid "%1$s · %2$s: %3$s (%4$s)"
+msgstr ""
+
+#. translators: 1: category label, 2: series label, 3: formatted segment value, 4: formatted category total.
+#: src/premium/recipes/stacked-bar.js:53
+#, js-format
+msgid "%1$s · %2$s: %3$s · Total: %4$s"
+msgstr ""
+
+#: src/premium/recipes/waterfall.js:46
+msgid "Total"
+msgstr ""
+
+#. translators: 1: category, 2: formatted change.
+#: src/premium/recipes/waterfall.js:72
+#, js-format
+msgid "%1$s change: %2$s"
+msgstr ""
+
+#: src/premium/recipes/waterfall.js:123
+#: src/premium/variations.js:401
+msgid "Change"
+msgstr ""
+
+#: src/premium/recipes/waterfall.js:126
+msgid "Increase"
+msgstr ""
+
+#: src/premium/recipes/waterfall.js:130
+msgid "Decrease"
+msgstr ""
+
+#: src/premium/variations.js:107
+msgid "Compare each region as a percentage of quarterly revenue."
+msgstr ""
+
+#: src/premium/variations.js:111
+msgid "Total revenue rose each quarter, with North contributing the larger share."
+msgstr ""
+
+#: src/premium/variations.js:115
+msgid "$"
+msgstr ""
+
+#: src/premium/variations.js:133
+msgid "Visitors"
+msgstr ""
+
+#: src/premium/variations.js:146
+msgid "Monthly visitors"
+msgstr ""
+
+#: src/premium/variations.js:147
+msgid "Audience growth accelerated during the spring."
+msgstr ""
+
+#: src/premium/variations.js:163
+msgid "Advertising spend"
+msgstr ""
+
+#: src/premium/variations.js:168
+msgid "Sales"
+msgstr ""
+
+#: src/premium/variations.js:181
+msgid "Advertising spend and sales"
+msgstr ""
+
+#: src/premium/variations.js:182
+msgid "Higher advertising spend is associated with higher sales."
+msgstr ""
+
+#: src/premium/variations.js:186
+msgid "k"
+msgstr ""
+
+#: src/premium/variations.js:201
+#: src/premium/variations.js:341
+msgid "Share"
+msgstr ""
+
+#: src/premium/variations.js:206
+msgid "Organic search"
+msgstr ""
+
+#: src/premium/variations.js:208
+msgid "Referrals"
+msgstr ""
+
+#: src/premium/variations.js:213
+msgid "Traffic by channel"
+msgstr ""
+
+#: src/premium/variations.js:214
+msgid "Organic search accounts for the largest share of traffic."
+msgstr ""
+
+#: src/premium/variations.js:218
+msgid "%"
+msgstr ""
+
+#: src/premium/variations.js:227
+msgid "Reach"
+msgstr ""
+
+#: src/premium/variations.js:230
+msgid "Engagement"
+msgstr ""
+
+#: src/premium/variations.js:235
+msgid "Budget"
+msgstr ""
+
+#: src/premium/variations.js:280
+msgid "Campaign reach, engagement, and budget"
+msgstr ""
+
+#: src/premium/variations.js:281
+msgid "Bubble area represents campaign budget while position compares reach and engagement."
+msgstr ""
+
+#: src/premium/variations.js:294
+msgid "Response time"
+msgstr ""
+
+#: src/premium/variations.js:315
+msgid "Support response-time distribution"
+msgstr ""
+
+#: src/premium/variations.js:316
+msgid "The box plot highlights the median, quartiles, spread, and outliers."
+msgstr ""
+
+#: src/premium/variations.js:333
+msgid "Question"
+msgstr ""
+
+#: src/premium/variations.js:338
+msgid "Response"
+msgstr ""
+
+#: src/premium/variations.js:345
+#: src/premium/variations.js:350
+msgid "Easy to use"
+msgstr ""
+
+#: src/premium/variations.js:346
+#: src/premium/variations.js:356
+#: src/premium/variations.js:366
+msgid "Disagree"
+msgstr ""
+
+#: src/premium/variations.js:351
+#: src/premium/variations.js:361
+#: src/premium/variations.js:371
+msgid "Agree"
+msgstr ""
+
+#: src/premium/variations.js:355
+#: src/premium/variations.js:360
+msgid "Good value"
+msgstr ""
+
+#: src/premium/variations.js:365
+#: src/premium/variations.js:370
+msgid "Would recommend"
+msgstr ""
+
+#: src/premium/variations.js:378
+msgid "Customer sentiment"
+msgstr ""
+
+#: src/premium/variations.js:379
+msgid "Positive responses lead across all three questions."
+msgstr ""
+
+#: src/premium/variations.js:396
+msgid "Driver"
+msgstr ""
+
+#: src/premium/variations.js:406
+msgid "Opening profit"
+msgstr ""
+
+#: src/premium/variations.js:407
+msgid "New sales"
+msgstr ""
+
+#: src/premium/variations.js:408
+msgid "Returns"
+msgstr ""
+
+#: src/premium/variations.js:409
+msgid "Operating costs"
+msgstr ""
+
+#: src/premium/variations.js:410
+msgid "Efficiency savings"
+msgstr ""
+
+#: src/premium/variations.js:414
+msgid "Profit bridge"
+msgstr ""
+
+#: src/premium/variations.js:415
+msgid "Sales and efficiency gains more than offset returns and operating costs."
+msgstr ""
+
+#: src/premium/variations.js:419
+msgid "$k"
+msgstr ""
+
+#: src/blocks/chart/block.json
+msgctxt "block title"
+msgid "Chart"
+msgstr ""
+
+#: src/blocks/chart/block.json
+msgctxt "block description"
+msgid "Create an accessible, responsive chart from pasted data."
+msgstr ""
+
+#: src/blocks/chart/block.json
+msgctxt "block keyword"
+msgid "graph"
+msgstr ""
+
+#: src/blocks/chart/block.json
+#: src/blocks/data-table/block.json
+msgctxt "block keyword"
+msgid "data"
+msgstr ""
+
+#: src/blocks/chart/block.json
+msgctxt "block keyword"
+msgid "visualization"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block title"
+msgid "Chart Data Table"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block description"
+msgid "Display the accessible data table from a ChartQuill chart."
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block keyword"
+msgid "chart"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block style label"
+msgid "Minimal"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block style label"
+msgid "Grid"
+msgstr ""
+
+#: src/blocks/data-table/block.json
+msgctxt "block style label"
+msgid "Striped rows"
+msgstr ""

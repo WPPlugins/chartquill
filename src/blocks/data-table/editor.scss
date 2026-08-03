@@ -1,0 +1,33 @@
+.wp-block-chartquill-data-table {
+	padding: 0.75rem;
+	border: 1px dashed #a7aaad;
+
+	.components-notice {
+		margin: 0 0 0.75rem;
+	}
+}
+
+.chartquill-data-table__connection {
+	display: grid;
+	gap: 0.2rem;
+	margin-block-end: 0.75rem;
+	padding: 0.65rem 0.75rem;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	background: #f6f7f7;
+
+	span {
+		color: #50575e;
+		font-size: 12px;
+	}
+
+	&.is-connected {
+		border-color: #72aee6;
+		background: #f0f6fc;
+	}
+
+	&.is-disconnected {
+		border-color: #dba617;
+		background: #fcf9e8;
+	}
+}

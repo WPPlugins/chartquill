@@ -1,0 +1,79 @@
+{
+	"name": "chartquill",
+	"version": "1.0.6",
+	"description": "Accessible, self-hosted publication charts for the WordPress block editor.",
+	"author": "David Gwyer",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"plugin",
+		"gutenberg",
+		"block-editor",
+		"charts",
+		"data-visualization"
+	],
+	"homepage": "https://github.com/wpgo-plugins/chartquill#readme",
+	"repository": "github:wpgo-plugins/chartquill",
+	"bugs": {
+		"url": "https://github.com/wpgo-plugins/chartquill/issues"
+	},
+	"private": true,
+	"packageManager": "npm@11.13.0",
+	"files": [
+		"build/",
+		"composer.json",
+		"composer.lock",
+		"includes/",
+		"languages/*.pot",
+		"chartquill.php",
+		"LICENSE",
+		"package.json",
+		"package-lock.json",
+		"readme.txt",
+		"src/",
+		"vendor/autoload.php",
+		"vendor/composer/",
+		"vendor/freemius/wordpress-sdk/"
+	],
+	"devDependencies": {
+		"@wordpress/scripts": "^32.6.0",
+		"adm-zip": "^0.5.18"
+	},
+	"scripts": {
+		"start": "node src/build.mjs start",
+		"build": "node src/build.mjs build",
+		"format": "wp-scripts format src tests package.json .github \"scripts/**/*.mjs\" \"tools/playground/*.mjs\" && wp-scripts lint-style \"src/**/*.scss\" --fix",
+		"lint": "npm run lint:js && npm run lint:css",
+		"lint:js": "wp-scripts lint-js src scripts tools/playground tests/e2e",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"test:unit": "wp-scripts test-unit-js --runInBand --modulePathIgnorePatterns=\"<rootDir>/artifacts/\"",
+		"check": "npm run lint && npm run test:unit && npm run build",
+		"test:dev": "node scripts/test-dev.mjs",
+		"test:unit:watch": "wp-scripts test-unit-js --watch",
+		"test:release-scripts": "node --test --test-isolation=none scripts/tests/build-entrypoints.test.mjs scripts/tests/check-pot.test.mjs scripts/tests/freemius-artifacts.test.mjs scripts/tests/freemius-deployment.test.mjs scripts/tests/freemius-version-status.test.mjs scripts/tests/playground-artifact-qualification.test.mjs scripts/tests/playground-plugin-lifecycle.test.mjs scripts/tests/release-archive.test.mjs scripts/tests/release-candidate.test.mjs scripts/tests/release-receipt.test.mjs scripts/tests/release-version.test.mjs scripts/tests/test-dev.test.mjs scripts/tests/test-tiering.test.mjs scripts/tests/workflow-safety.test.mjs",
+		"test:e2e:contract": "node --test --test-isolation=none tests/e2e/chartquill-behaviors.test.mjs tools/playground/e2e-diagnostics.test.mjs tools/playground/e2e-lifecycle.test.mjs tools/playground/e2e-options.test.mjs tools/playground/freemius-ui.test.mjs tools/playground/playground-backend.test.mjs",
+		"test:e2e:local": "npm --prefix tools/playground run e2e:local --",
+		"test:e2e:playground": "npm --prefix tools/playground run e2e:playground --",
+		"check:freemius": "node scripts/check-freemius-config.mjs",
+		"check:freemius-version": "node scripts/check-freemius-version.mjs",
+		"i18n:pot": "wp i18n make-pot . languages/chartquill.pot --domain=chartquill --exclude=artifacts,build,node_modules,vendor,tests,scripts",
+		"i18n:check": "node scripts/check-pot.mjs",
+		"check:dev": "npm run lint && npm run test:unit && npm run test:e2e:contract && npm run check:freemius",
+		"check:release": "npm run check:dev && npm run i18n:check && npm run build && npm run test:release-scripts",
+		"check:all": "npm run check:release && composer check",
+		"plugin-zip": "npm run check && npm run check:freemius && wp-scripts plugin-zip",
+		"plugin-zip:raw": "wp-scripts plugin-zip",
+		"release": "node scripts/release-candidate.mjs",
+		"release:zip": "node scripts/release-zip.mjs",
+		"validate:freemius-artifacts": "node scripts/validate-freemius-artifacts.mjs",
+		"report:freemius-cleanup": "node scripts/report-freemius-cleanup-candidate.mjs",
+		"verify:freemius-cleanup": "node scripts/verify-freemius-cleanup.mjs",
+		"qualify:freemius-playground": "npm --prefix tools/playground run qualify --"
+	},
+	"dependencies": {
+		"@observablehq/plot": "0.6.17",
+		"@wordpress/data": "^10.50.0",
+		"@wordpress/element": "^8.3.0",
+		"d3-dsv": "3.0.1"
+	}
+}

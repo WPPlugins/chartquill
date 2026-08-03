@@ -1,0 +1,81 @@
+<?php
+
+/**
+ * Plugin Name:       ChartQuill
+ * Description:       Accessible, self-hosted publication charts for the WordPress block editor.
+ * Version:           1.0.6
+ * Requires at least: 6.8
+ * Requires PHP:      8.1
+ * Author:            David Gwyer
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       chartquill
+ *
+ *
+ * @package ChartQuill
+ */
+declare (strict_types = 1);
+defined( 'ABSPATH' ) || exit;
+/*
+ * When the free edition is already active, let the shared Freemius instance
+ * associate itself with this paid plugin file. Freemius can then deactivate the
+ * free edition without booting two copies of ChartQuill in the same request.
+ */
+if ( function_exists( 'chartquill_fs' ) ) {
+    chartquill_fs()->set_basename( false, __FILE__ );
+} else {
+    require_once __DIR__ . '/vendor/autoload.php';
+    $chartquill_freemius = (static function () : Freemius {
+        if ( !function_exists( 'chartquill_fs' ) ) {
+            /**
+             * Access the shared Freemius SDK instance.
+             *
+             * @return Freemius
+             */
+            function chartquill_fs() {
+                global $chartquill_fs;
+                if ( !isset( $chartquill_fs ) ) {
+                    // Include Freemius SDK.
+                    // SDK is auto-loaded through Composer
+                    $chartquill_fs = fs_dynamic_init( array(
+                        'id'               => '34550',
+                        'slug'             => 'chartquill',
+                        'premium_slug'     => 'chartquill-pro',
+                        'type'             => 'plugin',
+                        'public_key'       => 'pk_dfeac4f26b83699aa5f329de7708d',
+                        'is_premium'       => false,
+                        'premium_suffix'   => 'Pro',
+                        'has_addons'       => false,
+                        'has_paid_plans'   => true,
+                        'is_org_compliant' => true,
+                        'menu'             => array(
+                            'slug'    => 'chartquill',
+                            'support' => false,
+                        ),
+                        'is_live'          => true,
+                    ) );
+                }
+                return $chartquill_fs;
+            }
+
+            // Init Freemius.
+            chartquill_fs();
+            // Signal that SDK was initiated.
+            do_action( 'chartquill_fs_loaded' );
+        }
+        return chartquill_fs();
+    })();
+    define( 'CHARTQUILL_VERSION', '1.0.6' );
+    define( 'CHARTQUILL_FILE', __FILE__ );
+    define( 'CHARTQUILL_PATH', plugin_dir_path( __FILE__ ) );
+    require_once CHARTQUILL_PATH . 'includes/class-chart-document.php';
+    require_once CHARTQUILL_PATH . 'includes/class-chart-table.php';
+    require_once CHARTQUILL_PATH . 'includes/class-settings-page.php';
+    require_once CHARTQUILL_PATH . 'includes/class-patterns.php';
+    require_once CHARTQUILL_PATH . 'includes/class-uninstaller.php';
+    require_once CHARTQUILL_PATH . 'includes/class-plugin.php';
+    $chartquill_freemius->add_filter( 'pricing/show_annual_in_monthly', '__return_false' );
+    $chartquill_freemius->add_action( 'after_uninstall', array(ChartQuill\Uninstaller::class, 'run') );
+    ChartQuill\Plugin::boot();
+    unset($chartquill_freemius);
+}
