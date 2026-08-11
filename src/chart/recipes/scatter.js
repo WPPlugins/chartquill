@@ -237,6 +237,9 @@ export function compileScatterRecipe( {
 		},
 		color: hasSeries ? { type: 'identity' } : undefined,
 		marks,
+		chartquillValueDetails: data.map( ( row ) =>
+			getTooltip( row, document, xColumn, yColumn, hasSeries )
+		),
 		chartquillLegend: hasSeries
 			? getSeriesLegend( seriesDomain, seriesColumn, palette )
 			: null,

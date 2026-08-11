@@ -154,6 +154,24 @@ function createBarDocument( orientation, mode = 'single', newChartDefaults ) {
 			unit: '',
 		};
 		document.appearance.colorMode = 'series';
+	} else if ( mode === 'dot' ) {
+		document.content.title = __(
+			'Project activity dot plot',
+			'chartquill'
+		);
+		document.content.summary = __(
+			'Development has the highest activity, shown with precise position markers.',
+			'chartquill'
+		);
+	} else if ( mode === 'lollipop' ) {
+		document.content.title = __(
+			'Project activity lollipop chart',
+			'chartquill'
+		);
+		document.content.summary = __(
+			'Development has the highest activity, shown with lightweight stems and markers.',
+			'chartquill'
+		);
 	}
 
 	return normalizeChartDocument( document );
@@ -538,6 +556,15 @@ export function registerChartVariations( newChartDefaults = {} ) {
 			'grouped-horizontal-bar',
 			() =>
 				createBarDocument( 'horizontal', 'grouped', newChartDefaults ),
+		],
+		[
+			'dot-plot',
+			() => createBarDocument( 'horizontal', 'dot', newChartDefaults ),
+		],
+		[
+			'lollipop-chart',
+			() =>
+				createBarDocument( 'horizontal', 'lollipop', newChartDefaults ),
 		],
 		[ 'line', () => createLineDocument( newChartDefaults ) ],
 		[ 'scatter', () => createScatterDocument( newChartDefaults ) ],

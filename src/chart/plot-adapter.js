@@ -16,6 +16,7 @@ import {
 	stackX,
 	stackY,
 	text,
+	tickX,
 	windowY,
 } from '@observablehq/plot';
 
@@ -30,6 +31,7 @@ import {
 } from './presentation-extensions';
 import { normalizeChartWidth } from './responsive';
 import { applySvgAccessibility } from './svg-accessibility';
+import { createChartValueExplorer } from './value-details';
 
 const plotPrimitives = Object.freeze( {
 	barX,
@@ -47,6 +49,7 @@ const plotPrimitives = Object.freeze( {
 	rectX,
 	rectY,
 	text,
+	tickX,
 	stackX,
 	stackY,
 } );
@@ -113,7 +116,12 @@ export function renderChartDocument(
 		return null;
 	}
 
-	const { chartquillLegend, renderer, ...plotOptions } = compiledOptions;
+	const {
+		chartquillLegend,
+		chartquillValueDetails,
+		renderer,
+		...plotOptions
+	} = compiledOptions;
 	const chart =
 		renderer === 'radial'
 			? renderRadialChart( compiledOptions, ownerDocument )
@@ -128,19 +136,32 @@ export function renderChartDocument(
 		} );
 	}
 
-	if ( ! chartquillLegend ) {
+	const chartDocument = chart.ownerDocument || ownerDocument;
+	const valueExplorer = createChartValueExplorer(
+		chartquillValueDetails,
+		chartDocument
+	);
+
+	if ( ! chartquillLegend && ! valueExplorer ) {
 		return chart;
 	}
 
-	const chartDocument = chart.ownerDocument || ownerDocument;
 	const visual = chartDocument.createElement( 'div' );
 
 	visual.className = 'chartquill-chart__visual';
-	const legend = createChartLegend( chartquillLegend, chartDocument );
-	if ( chartquillLegend.position === 'bottom' ) {
-		visual.append( chart, legend );
+	if ( chartquillLegend ) {
+		const legend = createChartLegend( chartquillLegend, chartDocument );
+		if ( chartquillLegend.position === 'bottom' ) {
+			visual.append( chart, legend );
+		} else {
+			visual.append( legend, chart );
+		}
 	} else {
-		visual.append( legend, chart );
+		visual.append( chart );
+	}
+
+	if ( valueExplorer ) {
+		visual.append( valueExplorer );
 	}
 
 	return visual;

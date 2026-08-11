@@ -1,6 +1,6 @@
 import { Button, DropdownMenu, Modal, Notice } from '@wordpress/components';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 
 import {
 	addDataGridColumn,
@@ -15,6 +15,54 @@ import {
 	serializeDataGrid,
 	updateDataGridCell,
 } from './data-grid';
+import {
+	DATA_FILE_IMPORT_ERROR_CODES,
+	MAX_DATA_FILE_BYTES,
+	readDataFile,
+} from './data-file-import';
+
+function getFileImportErrorMessage( error ) {
+	switch ( error?.code ) {
+		case DATA_FILE_IMPORT_ERROR_CODES.UNSUPPORTED_FILE:
+			return __(
+				'Choose a file with a .csv or .tsv extension.',
+				'chartquill'
+			);
+		case DATA_FILE_IMPORT_ERROR_CODES.FILE_TOO_LARGE:
+			return sprintf(
+				/* translators: %d: maximum file size in megabytes. */
+				__( 'Choose a file smaller than %d MB.', 'chartquill' ),
+				MAX_DATA_FILE_BYTES / ( 1024 * 1024 )
+			);
+		case DATA_FILE_IMPORT_ERROR_CODES.EMPTY_FILE:
+			return __( 'The selected file is empty.', 'chartquill' );
+		case DATA_FILE_IMPORT_ERROR_CODES.TOO_MANY_ROWS:
+			return __(
+				'The selected file has too many data rows for the chart editor.',
+				'chartquill'
+			);
+		case DATA_FILE_IMPORT_ERROR_CODES.TOO_MANY_COLUMNS:
+			return __(
+				'The selected file has too many columns for the chart editor.',
+				'chartquill'
+			);
+		case DATA_FILE_IMPORT_ERROR_CODES.TOO_MANY_CELLS:
+			return __(
+				'The selected file contains too many cells for the chart editor.',
+				'chartquill'
+			);
+		case DATA_FILE_IMPORT_ERROR_CODES.READ_FAILED:
+			return __(
+				'The selected file could not be read. Try saving it again as UTF-8 CSV or TSV.',
+				'chartquill'
+			);
+		default:
+			return __(
+				'The selected file is not a readable CSV or TSV file.',
+				'chartquill'
+			);
+	}
+}
 
 function GridOptionsMenu( { controls, label } ) {
 	return (
@@ -44,7 +92,9 @@ export default function DataGridEditor( {
 } ) {
 	const rows = useMemo( () => parseDataGrid( text ), [ text ] );
 	const cellRefs = useRef( new Map() );
+	const fileInputRef = useRef( null );
 	const [ focusTarget, setFocusTarget ] = useState( null );
+	const [ fileImportNotice, setFileImportNotice ] = useState( null );
 	const commit = ( nextRows ) => onChange( serializeDataGrid( nextRows ) );
 	const width = rows[ 0 ]?.length || 0;
 
@@ -151,6 +201,61 @@ export default function DataGridEditor( {
 		);
 	};
 
+	const handleFileImport = async ( event ) => {
+		const input = event.currentTarget;
+		const file = input.files?.[ 0 ];
+
+		if ( ! file ) {
+			return;
+		}
+
+		try {
+			const imported = await readDataFile( file );
+			const rowSummary = sprintf(
+				/* translators: %d: number of imported data rows. */
+				_n(
+					'%d data row',
+					'%d data rows',
+					imported.rowCount,
+					'chartquill'
+				),
+				imported.rowCount
+			);
+			const columnSummary = sprintf(
+				/* translators: %d: number of imported columns. */
+				_n(
+					'%d column',
+					'%d columns',
+					imported.columnCount,
+					'chartquill'
+				),
+				imported.columnCount
+			);
+
+			onChange( imported.text );
+			setFileImportNotice( {
+				status: 'success',
+				message: sprintf(
+					/* translators: 1: imported file name, 2: data-row count, 3: column count. */
+					__(
+						'Imported “%1$s”: %2$s and %3$s. Review the grid, then choose Apply data.',
+						'chartquill'
+					),
+					imported.fileName,
+					rowSummary,
+					columnSummary
+				),
+			} );
+		} catch ( importError ) {
+			setFileImportNotice( {
+				status: 'error',
+				message: getFileImportErrorMessage( importError ),
+			} );
+		} finally {
+			input.value = '';
+		}
+	};
+
 	const renderInput = ( cell, rowIndex, columnIndex, ariaLabel ) => (
 		<input
 			aria-label={ ariaLabel }
@@ -184,10 +289,40 @@ export default function DataGridEditor( {
 		>
 			<p id="chartquill-data-grid-help">
 				{ __(
-					'Edit cells directly, or paste spreadsheet/CSV rows into any cell. Use Tab across cells and Enter down a column. Nothing changes on the chart until you apply the data.',
+					'Edit cells directly, paste spreadsheet/CSV rows into any cell, or import a CSV/TSV file. Use Tab across cells and Enter down a column. Nothing changes on the chart until you apply the data.',
 					'chartquill'
 				) }
 			</p>
+			<div className="chartquill-data-grid__import">
+				<input
+					ref={ fileInputRef }
+					accept=".csv,.tsv,text/csv,text/tab-separated-values"
+					className="screen-reader-text"
+					type="file"
+					onChange={ handleFileImport }
+				/>
+				<Button
+					variant="secondary"
+					onClick={ () => fileInputRef.current?.click() }
+				>
+					{ __( 'Import CSV/TSV file', 'chartquill' ) }
+				</Button>
+				<span>
+					{ __(
+						'Files stay in your browser and are not uploaded to a service.',
+						'chartquill'
+					) }
+				</span>
+			</div>
+			{ fileImportNotice && (
+				<Notice
+					status={ fileImportNotice.status }
+					isDismissible
+					onDismiss={ () => setFileImportNotice( null ) }
+				>
+					{ fileImportNotice.message }
+				</Notice>
+			) }
 			{ hasExternalChange && (
 				<Notice status="warning" isDismissible={ false }>
 					<p>

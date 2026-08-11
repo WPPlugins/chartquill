@@ -133,6 +133,18 @@ function getFreeRenderingDocument( document ) {
 				...document.transforms.regression,
 				showConfidence: false,
 			},
+			series: {
+				...document.transforms.series,
+				mode: 'none',
+			},
+			categoryLimit: {
+				...document.transforms.categoryLimit,
+				count: null,
+			},
+			uncertainty: {
+				...document.transforms.uncertainty,
+				enabled: false,
+			},
 		},
 	};
 }

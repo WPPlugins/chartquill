@@ -67,6 +67,14 @@ export function compileHistogramRecipe( {
 	const data = document.data.rows.map( ( row ) => ( {
 		value: toFiniteNumber( row[ valueColumn.id ] ),
 	} ) );
+	const valueDetails = data.map( ( row, index ) =>
+		sprintf(
+			/* translators: 1: observation number, 2: formatted source value. */
+			__( 'Observation %1$d: %2$s', 'chartquill' ),
+			index + 1,
+			formatValue( row.value, document.content.unit, document.formatting )
+		)
+	);
 	const configuredThresholds = document.transforms.histogram.thresholds;
 	const isPercent = document.transforms.histogram.normalization === 'percent';
 	const binOptions = {
@@ -161,6 +169,7 @@ export function compileHistogramRecipe( {
 			zero: true,
 		},
 		marks,
+		chartquillValueDetails: valueDetails,
 		...getChartAriaOptions( document, fallbackAriaLabel ),
 		style: getChartStyle(),
 	};

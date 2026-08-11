@@ -299,6 +299,9 @@ export function compileLineRecipe( {
 			  )
 			: undefined,
 		marks,
+		chartquillValueDetails: data.map( ( row ) =>
+			getTooltip( row, document, xColumn, yColumn, hasSeries )
+		),
 		chartquillLegend: hasSeries
 			? getSeriesLegend(
 					seriesDomain,

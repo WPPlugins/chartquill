@@ -28,7 +28,7 @@ export const CHART_FAMILY_DEFAULT_OPTIONS = Object.freeze( {
 const FREE_MODES = Object.freeze( {
 	heatmap: new Set( [ 'heatmap' ] ),
 	histogram: new Set( [ 'histogram' ] ),
-	bar: new Set( [ 'single', 'grouped' ] ),
+	bar: new Set( [ 'single', 'grouped', 'dot', 'lollipop' ] ),
 	line: new Set( [ 'line' ] ),
 	scatter: new Set( [ 'points' ] ),
 	pie: new Set( [ 'pie' ] ),
@@ -37,6 +37,7 @@ const FREE_MODES = Object.freeze( {
 const PREMIUM_FALLBACK_MODES = Object.freeze( {
 	bar: Object.freeze( {
 		stacked: 'grouped',
+		bullet: 'single',
 		normalized: 'grouped',
 		diverging: 'grouped',
 		waterfall: 'single',

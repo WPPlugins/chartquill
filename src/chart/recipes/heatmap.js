@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { getChartHeight, getTickCount } from '../option-schemas';
 import {
@@ -89,6 +89,14 @@ export function compileHeatmapRecipe( {
 			document.formatting
 		),
 	} ) );
+	const getTooltip = ( row ) =>
+		sprintf(
+			/* translators: 1: first label, 2: second label, 3: formatted value. */
+			__( '%1$s · %2$s: %3$s', 'chartquill' ),
+			row.x,
+			row.y,
+			row.formattedValue
+		);
 	const marks = [
 		Plot.cell( data, {
 			x: 'x',
@@ -96,8 +104,7 @@ export function compileHeatmapRecipe( {
 			fill: 'value',
 			inset: 0.75,
 			tip: true,
-			title: ( row ) =>
-				`${ row.x } · ${ row.y }: ${ row.formattedValue }`,
+			title: getTooltip,
 		} ),
 	];
 
@@ -135,6 +142,7 @@ export function compileHeatmapRecipe( {
 				: {} ),
 		},
 		marks,
+		chartquillValueDetails: data.map( getTooltip ),
 		...getChartAriaOptions( document, fallbackAriaLabel ),
 		style: getChartStyle(),
 	};

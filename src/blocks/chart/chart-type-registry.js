@@ -3,8 +3,10 @@ import { __ } from '@wordpress/i18n';
 import {
 	areaChartIcon,
 	boxPlotIcon,
+	bulletChartIcon,
 	bubbleChartIcon,
 	divergingBarIcon,
+	dotPlotIcon,
 	donutChartIcon,
 	groupedHorizontalBarIcon,
 	groupedVerticalBarIcon,
@@ -12,6 +14,7 @@ import {
 	horizontalBarIcon,
 	histogramIcon,
 	lineChartIcon,
+	lollipopChartIcon,
 	pieChartIcon,
 	scatterPlotIcon,
 	scatterTrendLineIcon,
@@ -151,6 +154,48 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 		premium: false,
 	} ),
 	Object.freeze( {
+		id: 'dot-plot',
+		familyId: 'bar',
+		icon: dotPlotIcon,
+		title: () => __( 'Dot plot', 'chartquill' ),
+		description: () =>
+			__(
+				'Compare categories with precise position markers.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'bar',
+			version: 1,
+			options: Object.freeze( {
+				orientation: 'horizontal',
+				mode: 'dot',
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: false,
+	} ),
+	Object.freeze( {
+		id: 'lollipop-chart',
+		familyId: 'bar',
+		icon: lollipopChartIcon,
+		title: () => __( 'Lollipop chart', 'chartquill' ),
+		description: () =>
+			__(
+				'Compare categories with light stems and clear markers.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'bar',
+			version: 1,
+			options: Object.freeze( {
+				orientation: 'horizontal',
+				mode: 'lollipop',
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: false,
+	} ),
+	Object.freeze( {
 		id: 'stacked-vertical-bar',
 		familyId: 'bar',
 		icon: stackedVerticalBarIcon,
@@ -187,6 +232,31 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 			options: Object.freeze( {
 				orientation: 'horizontal',
 				mode: 'stacked',
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: true,
+	} ),
+	Object.freeze( {
+		id: 'bullet-chart',
+		familyId: 'bar',
+		icon: bulletChartIcon,
+		title: () => __( 'Bullet chart', 'chartquill' ),
+		description: () =>
+			__(
+				'Compare actual performance with a target and ranges.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'bar',
+			version: 1,
+			options: Object.freeze( {
+				orientation: 'horizontal',
+				mode: 'bullet',
+				targetColumn: 'target',
+				range1Column: 'minimum',
+				range2Column: 'satisfactory',
+				range3Column: 'good',
 			} ),
 		} ),
 		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),

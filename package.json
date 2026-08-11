@@ -1,7 +1,7 @@
 {
 	"name": "chartquill",
-	"version": "1.0.6",
-	"description": "Accessible, self-hosted publication charts for the WordPress block editor.",
+	"version": "1.1.2",
+	"description": "Responsive, accessible chart blocks for WordPress with self-hosted rendering and CSV/TSV data editing.",
 	"author": "David Gwyer",
 	"license": "GPL-2.0-or-later",
 	"keywords": [
@@ -56,7 +56,7 @@
 		"test:e2e:playground": "npm --prefix tools/playground run e2e:playground --",
 		"check:freemius": "node scripts/check-freemius-config.mjs",
 		"check:freemius-version": "node scripts/check-freemius-version.mjs",
-		"i18n:pot": "wp i18n make-pot . languages/chartquill.pot --domain=chartquill --exclude=artifacts,build,node_modules,vendor,tests,scripts",
+		"i18n:pot": "node scripts/make-pot.mjs",
 		"i18n:check": "node scripts/check-pot.mjs",
 		"check:dev": "npm run lint && npm run test:unit && npm run test:e2e:contract && npm run check:freemius",
 		"check:release": "npm run check:dev && npm run i18n:check && npm run build && npm run test:release-scripts",
@@ -68,7 +68,10 @@
 		"validate:freemius-artifacts": "node scripts/validate-freemius-artifacts.mjs",
 		"report:freemius-cleanup": "node scripts/report-freemius-cleanup-candidate.mjs",
 		"verify:freemius-cleanup": "node scripts/verify-freemius-cleanup.mjs",
-		"qualify:freemius-playground": "npm --prefix tools/playground run qualify --"
+		"qualify:freemius-playground": "npm --prefix tools/playground run qualify --",
+		"search:collect": "npm --prefix tools/wordpress-org-search-tracker run collect",
+		"search:report": "npm --prefix tools/wordpress-org-search-tracker run report",
+		"search:test": "npm --prefix tools/wordpress-org-search-tracker test"
 	},
 	"dependencies": {
 		"@observablehq/plot": "0.6.17",

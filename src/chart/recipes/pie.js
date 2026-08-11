@@ -143,6 +143,7 @@ export function compilePieRecipe( {
 
 	return {
 		renderer: 'radial',
+		chartquillValueDetails: slices.map( ( slice ) => slice.tooltip ),
 		model: {
 			slices,
 			total,

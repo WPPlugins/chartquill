@@ -31,6 +31,35 @@ export const groupedHorizontalBarIcon = (
 	</svg>
 );
 
+export const dotPlotIcon = (
+	<svg { ...iconProps }>
+		<path d="M3 4h2v16H3V4Zm2 3h6v1H5V7Zm0 5h11v1H5v-1Zm0 5h8v1H5v-1Z" />
+		<circle cx="11" cy="7.5" r="2" />
+		<circle cx="16" cy="12.5" r="2" />
+		<circle cx="13" cy="17.5" r="2" />
+	</svg>
+);
+
+export const lollipopChartIcon = (
+	<svg { ...iconProps }>
+		<path d="M3 4h2v16H3V4Zm2 3h10v1H5V7Zm0 5h15v1H5v-1Zm0 5h12v1H5v-1Z" />
+		<circle cx="15" cy="7.5" r="2" />
+		<circle cx="20" cy="12.5" r="2" />
+		<circle cx="17" cy="17.5" r="2" />
+	</svg>
+);
+
+export const bulletChartIcon = (
+	<svg { ...iconProps }>
+		<path
+			d="M3 5h18v4H3V5Zm0 5h14v4H3v-4Zm0 5h10v4H3v-4Z"
+			fillOpacity="0.28"
+		/>
+		<path d="M3 6h12v2H3V6Zm0 5h9v2H3v-2Zm0 5h7v2H3v-2Z" />
+		<path d="M17 4h1v6h-1V4Zm-2 5h1v6h-1V9Zm-3 5h1v6h-1v-6Z" />
+	</svg>
+);
+
 export const lineChartIcon = (
 	<svg { ...iconProps }>
 		<path d="M4 3v17h17v-2H6V3H4Z" />

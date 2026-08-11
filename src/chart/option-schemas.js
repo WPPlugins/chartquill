@@ -25,6 +25,12 @@ const HEATMAP_SCHEMES = new Set( [
 	'viridis',
 	'rdbu',
 ] );
+const SERIES_TRANSFORMS = new Set( [
+	'none',
+	'rolling-average',
+	'cumulative',
+	'indexed',
+] );
 
 function isObject( value ) {
 	return Boolean(
@@ -108,6 +114,11 @@ export function normalizeTransformSchema( value ) {
 	const histogram = isObject( input.histogram ) ? input.histogram : {};
 	const heatmap = isObject( input.heatmap ) ? input.heatmap : {};
 	const regression = isObject( input.regression ) ? input.regression : {};
+	const series = isObject( input.series ) ? input.series : {};
+	const categoryLimit = isObject( input.categoryLimit )
+		? input.categoryLimit
+		: {};
+	const uncertainty = isObject( input.uncertainty ) ? input.uncertainty : {};
 	const thresholds =
 		Number.isInteger( histogram.thresholds ) &&
 		histogram.thresholds >= 4 &&
@@ -142,6 +153,42 @@ export function normalizeTransformSchema( value ) {
 		regression: {
 			...regression,
 			showConfidence: Boolean( regression.showConfidence ),
+		},
+		series: {
+			...series,
+			mode: allowed( series.mode, SERIES_TRANSFORMS, 'none' ),
+			window:
+				Number.isInteger( series.window ) &&
+				series.window >= 2 &&
+				series.window <= 12
+					? series.window
+					: 3,
+		},
+		categoryLimit: {
+			...categoryLimit,
+			count:
+				Number.isInteger( categoryLimit.count ) &&
+				categoryLimit.count >= 2 &&
+				categoryLimit.count <= 20
+					? categoryLimit.count
+					: null,
+			otherLabel:
+				typeof categoryLimit.otherLabel === 'string' &&
+				categoryLimit.otherLabel.trim()
+					? categoryLimit.otherLabel.trim().slice( 0, 40 )
+					: 'Other',
+		},
+		uncertainty: {
+			...uncertainty,
+			enabled: Boolean( uncertainty.enabled ),
+			lowerColumn:
+				typeof uncertainty.lowerColumn === 'string'
+					? uncertainty.lowerColumn.trim()
+					: '',
+			upperColumn:
+				typeof uncertainty.upperColumn === 'string'
+					? uncertainty.upperColumn.trim()
+					: '',
 		},
 	};
 }

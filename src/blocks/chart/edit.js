@@ -262,6 +262,27 @@ function getValidationMessage( errors ) {
 		);
 	}
 
+	if ( errors.includes( 'bullet-missing-columns' ) ) {
+		return __(
+			'Choose numeric target and three qualitative-range columns for this bullet chart.',
+			'chartquill'
+		);
+	}
+
+	if ( errors.includes( 'bullet-invalid-values' ) ) {
+		return __(
+			'Every bullet-chart row needs a category and usable numeric values.',
+			'chartquill'
+		);
+	}
+
+	if ( errors.includes( 'bullet-invalid-ranges' ) ) {
+		return __(
+			'Bullet-chart ranges must be nonnegative and progress from the first range to the third.',
+			'chartquill'
+		);
+	}
+
 	if ( errors.includes( 'diverging-values-out-of-range' ) ) {
 		return __(
 			'Diverging Likert values must be between -1 and 1, where 1 represents 100%.',
@@ -1056,8 +1077,8 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 						{ sprintf(
 							/* translators: 1: data row count, 2: column count. */
 							_n(
-								'%1$d data row, %2$d columns. Open the editor to enter values or paste spreadsheet/CSV data.',
-								'%1$d data rows, %2$d columns. Open the editor to enter values or paste spreadsheet/CSV data.',
+								'%1$d data row, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
+								'%1$d data rows, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
 								chartDocument.data.rows.length,
 								'chartquill'
 							),
@@ -1553,58 +1574,67 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 							__nextHasNoMarginBottom
 						/>
 					) }
-					{ recipeId === 'bar' && (
-						<>
-							<SelectControl
-								label={ __( 'Bar spacing', 'chartquill' ) }
-								value={ presentation.barGap }
-								options={ [
-									{
-										label: __( 'Compact', 'chartquill' ),
-										value: 'compact',
-									},
-									{
-										label: __( 'Normal', 'chartquill' ),
-										value: 'normal',
-									},
-									{
-										label: __( 'Wide', 'chartquill' ),
-										value: 'wide',
-									},
-								] }
-								onChange={ ( barGap ) =>
-									updateSection( 'presentation', { barGap } )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-							<SelectControl
-								label={ __( 'Bar corners', 'chartquill' ) }
-								value={ presentation.barRadius }
-								options={ [
-									{
-										label: __( 'Square', 'chartquill' ),
-										value: 'none',
-									},
-									{
-										label: __( 'Subtle', 'chartquill' ),
-										value: 'subtle',
-									},
-									{
-										label: __( 'Rounded', 'chartquill' ),
-										value: 'rounded',
-									},
-								] }
-								onChange={ ( barRadius ) =>
-									updateSection( 'presentation', {
-										barRadius,
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-						</>
-					) }
+					{ recipeId === 'bar' &&
+						! [ 'dot', 'lollipop', 'bullet' ].includes( mode ) && (
+							<>
+								<SelectControl
+									label={ __( 'Bar spacing', 'chartquill' ) }
+									value={ presentation.barGap }
+									options={ [
+										{
+											label: __(
+												'Compact',
+												'chartquill'
+											),
+											value: 'compact',
+										},
+										{
+											label: __( 'Normal', 'chartquill' ),
+											value: 'normal',
+										},
+										{
+											label: __( 'Wide', 'chartquill' ),
+											value: 'wide',
+										},
+									] }
+									onChange={ ( barGap ) =>
+										updateSection( 'presentation', {
+											barGap,
+										} )
+									}
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+								<SelectControl
+									label={ __( 'Bar corners', 'chartquill' ) }
+									value={ presentation.barRadius }
+									options={ [
+										{
+											label: __( 'Square', 'chartquill' ),
+											value: 'none',
+										},
+										{
+											label: __( 'Subtle', 'chartquill' ),
+											value: 'subtle',
+										},
+										{
+											label: __(
+												'Rounded',
+												'chartquill'
+											),
+											value: 'rounded',
+										},
+									] }
+									onChange={ ( barRadius ) =>
+										updateSection( 'presentation', {
+											barRadius,
+										} )
+									}
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+							</>
+						) }
 					{ recipeId === 'line' && (
 						<SelectControl
 							label={ __( 'Line shape', 'chartquill' ) }
@@ -1630,7 +1660,9 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 							__nextHasNoMarginBottom
 						/>
 					) }
-					{ [ 'line', 'scatter' ].includes( recipeId ) && (
+					{ ( [ 'line', 'scatter' ].includes( recipeId ) ||
+						( recipeId === 'bar' &&
+							[ 'dot', 'lollipop' ].includes( mode ) ) ) && (
 						<SelectControl
 							label={ __( 'Point size', 'chartquill' ) }
 							value={ presentation.pointSize }

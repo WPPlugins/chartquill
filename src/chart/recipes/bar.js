@@ -1,7 +1,7 @@
 import { __, sprintf } from '@wordpress/i18n';
 
 import { getMarkIdentity } from '../mark-identity';
-import { getBarInsets, getBarRadius } from '../option-schemas';
+import { getBarInsets, getBarRadius, getPointRadius } from '../option-schemas';
 import { resolveMarkColor } from '../presentation-extensions';
 import {
 	getRecipeModeExtension,
@@ -83,7 +83,7 @@ function getSingleTooltip( row, document ) {
 
 function getGroupedTooltip( row, document ) {
 	return sprintf(
-		/* translators: 1: category label, 2: series label, 3: formatted value. */
+		/* translators: 1: first label, 2: second label, 3: formatted value. */
 		__( '%1$s · %2$s: %3$s', 'chartquill' ),
 		row.category,
 		row.series,
@@ -121,7 +121,8 @@ function compileVertical( {
 	seriesPalette,
 	width,
 } ) {
-	const isGrouped = document.recipe.options.mode === 'grouped';
+	const mode = document.recipe.options.mode;
+	const isGrouped = mode === 'grouped';
 	const margins = getResponsivePlotMargins( width, {
 		showValues: document.presentation.showValues,
 	} );
@@ -226,7 +227,10 @@ function compileHorizontal( {
 	seriesPalette,
 	width,
 } ) {
-	const isGrouped = document.recipe.options.mode === 'grouped';
+	const mode = document.recipe.options.mode;
+	const isGrouped = mode === 'grouped';
+	const isDot = mode === 'dot';
+	const isLollipop = mode === 'lollipop';
 	const longestCategory = data.reduce(
 		( longest, row ) => Math.max( longest, String( row.category ).length ),
 		0
@@ -265,7 +269,41 @@ function compileHorizontal( {
 				title: ( row ) => getSingleTooltip( row, document ),
 				tip: true,
 		  };
-	const marks = [ Plot.barX( data, barOptions ), Plot.ruleX( [ 0 ] ) ];
+	let marks;
+
+	if ( isDot || isLollipop ) {
+		const pointOptions = {
+			x: 'value',
+			y: 'category',
+			r: getPointRadius( document.presentation ),
+			fill: ( row ) =>
+				resolveMarkColor(
+					document,
+					{ key: row.markKey, value: row.value },
+					getBarColor( document )
+				),
+			title: ( row ) => getSingleTooltip( row, document ),
+			tip: true,
+		};
+
+		marks = [];
+
+		if ( isLollipop ) {
+			marks.push(
+				Plot.ruleY( data, {
+					y: 'category',
+					x1: 0,
+					x2: 'value',
+					stroke: pointOptions.fill,
+					strokeWidth: 2,
+				} )
+			);
+		}
+
+		marks.push( Plot.dot( data, pointOptions ), Plot.ruleX( [ 0 ] ) );
+	} else {
+		marks = [ Plot.barX( data, barOptions ), Plot.ruleX( [ 0 ] ) ];
+	}
 
 	if ( document.presentation.showValues ) {
 		const textOptions = {
@@ -519,6 +557,11 @@ export function compileBarRecipe( {
 
 	return {
 		...plotOptions,
+		chartquillValueDetails: data.map( ( row ) =>
+			isGrouped
+				? getGroupedTooltip( row, document )
+				: getSingleTooltip( row, document )
+		),
 		chartquillLegend: isGrouped
 			? getGroupedLegend(
 					seriesDomain,
@@ -547,7 +590,7 @@ function getModeExtension( recipe ) {
 
 function compile( context ) {
 	if (
-		[ 'single', 'grouped' ].includes(
+		[ 'single', 'grouped', 'dot', 'lollipop' ].includes(
 			context.document?.recipe?.options?.mode
 		)
 	) {
@@ -575,7 +618,11 @@ export const barRecipe = Object.freeze( {
 	version: 1,
 	supports: ( recipe ) =>
 		[ 'vertical', 'horizontal' ].includes( recipe.options.orientation ) &&
-		( [ 'single', 'grouped' ].includes( recipe.options.mode ) ||
+		( ! [ 'dot', 'lollipop' ].includes( recipe.options.mode ) ||
+			recipe.options.orientation === 'horizontal' ) &&
+		( [ 'single', 'grouped', 'dot', 'lollipop' ].includes(
+			recipe.options.mode
+		) ||
 			hasRecipeModeExtension(
 				'bar',
 				recipe?.version || 1,

@@ -1,43 +1,49 @@
 === ChartQuill ===
-Contributors: dgwyer
-Tags: charts, data visualization, gutenberg, graph, accessibility
+Contributors: dgwyer, wpgoplugins
+Tags: chart, charts, chart block, data visualization, accessibility
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.6
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create responsive, accessible, self-hosted charts in WordPress with CSV/TSV paste, nine Free styles, and linked data tables.
+Create responsive, accessible chart blocks in WordPress from CSV/TSV data, with eleven Free styles, linked tables, and self-hosted rendering.
 
 == Description ==
 
-ChartQuill helps you create clear, accessible charts without leaving the
-WordPress block editor. Choose one of nine Free chart styles, type or paste
-spreadsheet data, and publish a responsive visual alongside its title, summary,
-source, and optional linked data table.
+ChartQuill is a flexible chart builder for the WordPress block editor. Create
+responsive bar, line, pie, scatter, histogram, and heatmap charts from data
+entered directly, pasted from a spreadsheet, or imported from a local CSV/TSV
+file, without leaving Gutenberg.
 
-Use purposeful controls for mapping, formatting, colour, and presentation.
-ChartQuill keeps the data with the block, so every chart remains editable and
-feels native to the article, report, or page around it.
+Each chart block provides purposeful controls for mapping, formatting, colour,
+and presentation. Add a useful title, summary, source, and optional linked data
+table so the finished visualization works naturally within an article, report,
+dashboard, or page.
 
-No iframe, hosted chart service, or front-end CDN is required. Your charts
-remain editable in WordPress, your data stays under your control, and semantic
-fallback content keeps the underlying information available beyond the visual.
+Chart data stays with the block and remains editable in WordPress. No iframe,
+hosted chart service, or front-end CDN is required. Your data stays under your
+control, and semantic fallback content keeps the underlying information
+available beyond the visual.
 
 The free edition includes:
 
 * Vertical and horizontal single-series bar charts.
 * Vertical and horizontal grouped bar charts.
+* Dot plots and lollipop charts for precise, lightweight comparisons.
 * Line charts, scatter plots, histograms, heatmaps, and pie charts.
 * Common chart controls for number/date formats, ordering, legends, ticks,
   chart height, bar spacing/corners, line shape, and point size.
 * A guided sample start plus one spreadsheet-like editor with direct CSV/TSV
-  paste, explicit Apply or Cancel actions, and chart-appropriate field mapping.
+  paste and local file import, explicit Apply or Cancel actions, and
+  chart-appropriate field mapping.
 * Title, accessible summary, source, and unit fields.
 * Theme-aware colours, legends, optional grid lines, and context-sensitive labels.
 * Readable chart tags that are unique within a post.
 * Responsive, self-hosted SVG enhancement without an iframe or chart service.
+* On-mark pointer tooltips plus a compact keyboard- and touch-friendly value
+  explorer, without a separate tab stop for every chart mark.
 * One-click linked Chart Data Table blocks with clear connection status,
   captions, Minimal/Grid/Striped native Block Styles, two densities, standard
   block styling, and saved snapshots that can outlive their source chart.
@@ -54,8 +60,8 @@ helping the underlying information stay accessible and useful.
 
 [Explore ChartQuill Pro](https://wpgoplugins.com/plugins/chartquill/) for richer analysis, presentation, and publishing workflows.
 
-* Eleven professional chart styles, including stacked and 100% stacked bars, Likert, waterfall, area, trend, bubble, box plot, and donut charts.
-* Deeper analysis with confidence bands, mean and median overlays, log scales, explicit domains, and advanced histogram and heatmap controls.
+* Twelve professional chart styles, including stacked and 100% stacked bars, bullet charts, Likert, waterfall, area, trend, bubble, box plot, and donut charts.
+* Deeper analysis with rolling averages, cumulative and indexed series, Top-N plus Other, uncertainty and confidence bands, mean and median overlays, log scales, explicit domains, and advanced histogram and heatmap controls.
 * Reusable brand palettes plus per-series, per-slice, per-mark, and conditional colours.
 * Editorial annotations with reference lines, shaded ranges, callouts, and direct labels.
 * Branded report patterns and professional Editorial and Report table styles.
@@ -68,15 +74,16 @@ helping the underlying information stay accessible and useful.
 2. Activate it.
 3. Optionally choose the default colour for new charts under ChartQuill > Settings.
 4. Add a chart family from the ChartQuill category and choose its style in the block.
-5. Replace the sample by typing or pasting in the grid, then choose Apply data.
+5. Replace the sample by typing or pasting in the grid, or import a local CSV/TSV
+   file. Review the draft, then choose Apply data.
 6. Confirm the mapped fields, then add a helpful title, summary, and source.
 
 == Screenshots ==
 
 1. Compare categories with a clear vertical bar chart.
-2. Type or paste data in one grid, then map fields.
+2. Type, paste, or import CSV/TSV data in one focused editing grid.
 3. Insert a synchronized accessible table, then place it wherever the story needs it.
-4. Start with a polished opt-in editorial layout.
+4. Browse polished starter layouts for charts, tables, and reports.
 5. Show change over time with a multi-series line chart.
 6. Show part-to-whole proportions with a labeled pie chart.
 7. Show the distribution of numeric values with a histogram.
@@ -85,16 +92,19 @@ helping the underlying information stay accessible and useful.
 10. Compare multiple series side by side with grouped vertical bars.
 11. Rank categories with a readable horizontal bar chart.
 12. Compare multiple series with grouped horizontal bars.
-13. ChartQuill Pro adds advanced chart forms and presentation tools.
+13. Configure Pro reporting charts with purpose-built field controls.
+14. Compare precise values with a lightweight dot plot.
+15. Emphasize category values with compact lollipop marks.
+16. ChartQuill Pro compares actual performance with targets and qualitative ranges.
 
 == Frequently Asked Questions ==
 
 = Which chart styles are included? =
 
-Free includes vertical and horizontal single/grouped bars, line, scatter,
+Free includes vertical and horizontal single/grouped bars, dot plots, lollipop charts, line, scatter,
 histogram, heatmap, and pie. Pro adds stacked and 100% stacked bars in both
-orientations, diverging Likert, waterfall, area, trend, bubble, box plot, and
-donut styles.
+orientations, bullet, diverging Likert, waterfall, area, trend, bubble, box
+plot, and donut styles.
 
 = Does ChartQuill send chart data to another service? =
 
@@ -174,6 +184,13 @@ terms are linked directly at
 https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
+
+= 1.1.2 =
+* Added local CSV/TSV file import with review-before-Apply safeguards.
+* Added an accessible keyboard- and touch-friendly chart value explorer.
+* Added Free dot plot and lollipop chart styles.
+* Added Pro bullet charts, rolling-average/cumulative/indexed transforms,
+  Top-N plus Other, and author-supplied uncertainty bands.
 
 = 1.0.6 =
 * Included Composer metadata, reproducible JavaScript build metadata, and the

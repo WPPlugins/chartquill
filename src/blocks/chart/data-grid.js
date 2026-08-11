@@ -22,7 +22,7 @@ function normalizeDataGrid( rows, minimumRows = 2, minimumColumns = 2 ) {
 	return normalized;
 }
 
-function parseTabularText( text ) {
+export function parseTabularText( text ) {
 	const value = String( text ?? '' );
 
 	if ( ! value.trim() ) {
