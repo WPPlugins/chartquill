@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'chartquill/chart',
-		'version' => '1.1.4',
+		'version' => '1.1.5',
 		'title' => 'Chart',
 		'category' => 'chartquill',
 		'icon' => 'chart-bar',

@@ -3,7 +3,7 @@
         'name' => 'dgwyer/chartquill',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '510377475b571ca7750ddef623ac96a225d9ad66',
+        'reference' => '9a0e71270b32ff444d5e69c80f3fae1e6d00caf7',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'dgwyer/chartquill' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '510377475b571ca7750ddef623ac96a225d9ad66',
+            'reference' => '9a0e71270b32ff444d5e69c80f3fae1e6d00caf7',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

@@ -1,21 +1,26 @@
-=== ChartQuill ===
+=== ChartQuill – WordPress Chart Builder ===
 Contributors: dgwyer, wpgoplugins
 Tags: chart, chart block, chart builder, data visualization, graph
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build responsive, accessible charts in WordPress with CSV/TSV import, 11 free chart styles, linked data tables, and self-hosted rendering.
+Build responsive WordPress charts with CSV import, 11 free styles, bold line weights, direct pie labels, linked tables, and local rendering.
 
 == Description ==
 
-ChartQuill is a flexible WordPress chart plugin and chart builder for the block editor. Create
-responsive bar, line, pie, scatter, histogram, and heatmap charts from data
-entered directly, pasted from a spreadsheet, or imported from a local CSV/TSV
-file, without leaving Gutenberg.
+ChartQuill is a flexible chart plugin and chart builder for the WordPress block
+editor. Create responsive bar, line, pie, scatter, histogram, and heatmap
+charts from data entered directly, pasted from a spreadsheet, or imported from
+a local CSV/TSV file, without leaving Gutenberg.
+
+Free line charts include thin, regular, and bold line weights so trends remain
+clear in different layouts. Free pie charts can place direct percentage or
+formatted-value labels on slices, helping readers understand the composition
+without relying on a separate legend alone.
 
 Each chart block provides purposeful controls for mapping, formatting, colour,
 and presentation. Add a useful title, summary, source, and optional linked data
@@ -169,10 +174,9 @@ not replace the last valid chart.
 
 = Where can I get support? =
 
-Before the WordPress.org listing is approved, use
-https://wpgoplugins.com/contact-us/ for ChartQuill questions. After approval,
-Free support will also be available through ChartQuill's WordPress.org support
-forum. Licensed customers can use ChartQuill > Contact Us or
+Free support is available through ChartQuill's WordPress.org support forum at
+https://wordpress.org/support/plugin/chartquill/. Licensed customers can use
+ChartQuill > Contact Us or
 https://wpgoplugins.com/premium-plugin-support/ for priority email support.
 
 = Where can I read the terms and refund policy? =
@@ -185,6 +189,11 @@ terms are linked directly at
 https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
+
+= 1.1.5 =
+* Restored the descriptive WordPress.org title "ChartQuill – WordPress Chart Builder".
+* Expanded the public description to highlight Free bold line weights and direct pie labels.
+* Updated chart-focused discovery metadata without changing chart behavior.
 
 = 1.1.4 =
 * Added thin, regular, and bold line-weight choices to Free line charts.
