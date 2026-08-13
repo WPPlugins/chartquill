@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'chartquill/chart',
-		'version' => '1.1.2',
+		'version' => '1.1.4',
 		'title' => 'Chart',
 		'category' => 'chartquill',
 		'icon' => 'chart-bar',
@@ -132,7 +132,9 @@ return array(
 						'barGap' => 'normal',
 						'barRadius' => 'none',
 						'lineCurve' => 'linear',
-						'pointSize' => 'medium'
+						'lineWidth' => 'regular',
+						'pointSize' => 'medium',
+						'pieLabelStyle' => 'percentage'
 					),
 					'appearance' => array(
 						'colorMode' => 'single',

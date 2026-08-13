@@ -15,7 +15,9 @@ const HEIGHT_PRESETS = new Set( [ 'auto', 'compact', 'medium', 'tall' ] );
 const BAR_GAPS = new Set( [ 'compact', 'normal', 'wide' ] );
 const BAR_RADII = new Set( [ 'none', 'subtle', 'rounded' ] );
 const LINE_CURVES = new Set( [ 'linear', 'step', 'monotone-x' ] );
+const LINE_WIDTHS = new Set( [ 'thin', 'regular', 'bold' ] );
 const POINT_SIZES = new Set( [ 'small', 'medium', 'large' ] );
+const PIE_LABEL_STYLES = new Set( [ 'percentage', 'value' ] );
 const HISTOGRAM_NORMALIZATIONS = new Set( [ 'count', 'percent' ] );
 const HEATMAP_SCHEMES = new Set( [
 	'blues',
@@ -210,7 +212,13 @@ export function normalizePresentationSchema( value ) {
 		barGap: allowed( input.barGap, BAR_GAPS, 'normal' ),
 		barRadius: allowed( input.barRadius, BAR_RADII, 'none' ),
 		lineCurve: allowed( input.lineCurve, LINE_CURVES, 'linear' ),
+		lineWidth: allowed( input.lineWidth, LINE_WIDTHS, 'regular' ),
 		pointSize: allowed( input.pointSize, POINT_SIZES, 'medium' ),
+		pieLabelStyle: allowed(
+			input.pieLabelStyle,
+			PIE_LABEL_STYLES,
+			'percentage'
+		),
 	};
 }
 
@@ -268,6 +276,17 @@ export function getPointRadius( presentation ) {
 			return 7;
 		default:
 			return 5;
+	}
+}
+
+export function getLineStrokeWidth( presentation ) {
+	switch ( presentation?.lineWidth ) {
+		case 'thin':
+			return 1;
+		case 'bold':
+			return 3;
+		default:
+			return 1.5;
 	}
 }
 

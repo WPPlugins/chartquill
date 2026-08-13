@@ -172,10 +172,10 @@ function getTooltip( slice, percentage ) {
 	) })`;
 }
 
-function appendPercentageLabel(
+function appendSliceLabel(
 	svg,
 	ownerDocument,
-	percentage,
+	text,
 	centerX,
 	centerY,
 	labelRadius,
@@ -190,7 +190,7 @@ function appendPercentageLabel(
 	label.setAttribute( 'text-anchor', 'middle' );
 	label.setAttribute( 'dominant-baseline', 'middle' );
 	label.setAttribute( 'aria-hidden', 'true' );
-	label.textContent = formatPercentage( percentage );
+	label.textContent = text;
 	svg.append( label );
 }
 
@@ -293,11 +293,16 @@ export function renderRadialChart( plan, ownerDocument = document ) {
 		if ( model.showValues && percentage >= MINIMUM_LABEL_PERCENTAGE ) {
 			const labelRadius =
 				innerRadius + ( outerRadius - innerRadius ) * 0.56;
+			const labelText =
+				model.labelStyle === 'value' &&
+				typeof slice.formattedValue === 'string'
+					? slice.formattedValue
+					: formatPercentage( percentage );
 
-			appendPercentageLabel(
+			appendSliceLabel(
 				svg,
 				ownerDocument,
-				percentage,
+				labelText,
 				centerX,
 				centerY,
 				labelRadius,

@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       ChartQuill
  * Description:       Responsive, accessible chart blocks for WordPress with self-hosted rendering and CSV/TSV data editing.
- * Version:           1.1.2
+ * Version:           1.1.4
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            David Gwyer
@@ -65,7 +65,7 @@ if ( function_exists( 'chartquill_fs' ) ) {
         }
         return chartquill_fs();
     })();
-    define( 'CHARTQUILL_VERSION', '1.1.2' );
+    define( 'CHARTQUILL_VERSION', '1.1.4' );
     define( 'CHARTQUILL_FILE', __FILE__ );
     define( 'CHARTQUILL_PATH', plugin_dir_path( __FILE__ ) );
     require_once CHARTQUILL_PATH . 'includes/class-chart-document.php';

@@ -150,6 +150,7 @@ export function compilePieRecipe( {
 			innerRadiusRatio: 0,
 			showCenterTotal: false,
 			showValues: document.presentation.showValues,
+			labelStyle: document.presentation.pieLabelStyle,
 			width,
 			height,
 		},

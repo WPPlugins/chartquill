@@ -1016,7 +1016,7 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 	let valueColumnLabel = __( 'Value column', 'chartquill' );
 
 	if ( recipeId === 'pie' ) {
-		valueLabel = __( 'Show percentage labels', 'chartquill' );
+		valueLabel = __( 'Show slice labels', 'chartquill' );
 	} else if ( recipeId === 'bar' && mode === 'stacked' ) {
 		valueLabel = __( 'Show stack totals', 'chartquill' );
 	}
@@ -1635,30 +1635,59 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 								/>
 							</>
 						) }
-					{ recipeId === 'line' && (
-						<SelectControl
-							label={ __( 'Line shape', 'chartquill' ) }
-							value={ presentation.lineCurve }
-							options={ [
-								{
-									label: __( 'Linear', 'chartquill' ),
-									value: 'linear',
-								},
-								{
-									label: __( 'Step', 'chartquill' ),
-									value: 'step',
-								},
-								{
-									label: __( 'Smooth', 'chartquill' ),
-									value: 'monotone-x',
-								},
-							] }
-							onChange={ ( lineCurve ) =>
-								updateSection( 'presentation', { lineCurve } )
-							}
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
+					{ recipeId === 'line' && mode === 'line' && (
+						<>
+							<SelectControl
+								label={ __( 'Line shape', 'chartquill' ) }
+								value={ presentation.lineCurve }
+								options={ [
+									{
+										label: __( 'Linear', 'chartquill' ),
+										value: 'linear',
+									},
+									{
+										label: __( 'Step', 'chartquill' ),
+										value: 'step',
+									},
+									{
+										label: __( 'Smooth', 'chartquill' ),
+										value: 'monotone-x',
+									},
+								] }
+								onChange={ ( lineCurve ) =>
+									updateSection( 'presentation', {
+										lineCurve,
+									} )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+							<SelectControl
+								label={ __( 'Line weight', 'chartquill' ) }
+								value={ presentation.lineWidth }
+								options={ [
+									{
+										label: __( 'Thin', 'chartquill' ),
+										value: 'thin',
+									},
+									{
+										label: __( 'Regular', 'chartquill' ),
+										value: 'regular',
+									},
+									{
+										label: __( 'Bold', 'chartquill' ),
+										value: 'bold',
+									},
+								] }
+								onChange={ ( lineWidth ) =>
+									updateSection( 'presentation', {
+										lineWidth,
+									} )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						</>
 					) }
 					{ ( [ 'line', 'scatter' ].includes( recipeId ) ||
 						( recipeId === 'bar' &&
@@ -1752,6 +1781,34 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 							__nextHasNoMarginBottom
 						/>
 					) }
+					{ recipeId === 'pie' &&
+						mode === 'pie' &&
+						presentation.showValues && (
+							<SelectControl
+								label={ __( 'Slice label', 'chartquill' ) }
+								value={ presentation.pieLabelStyle }
+								options={ [
+									{
+										label: __( 'Percentage', 'chartquill' ),
+										value: 'percentage',
+									},
+									{
+										label: __(
+											'Formatted value',
+											'chartquill'
+										),
+										value: 'value',
+									},
+								] }
+								onChange={ ( pieLabelStyle ) =>
+									updateSection( 'presentation', {
+										pieLabelStyle,
+									} )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
 				</PanelBody>
 			</InspectorControls>
 			{ isGridOpen && (

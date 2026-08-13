@@ -1,18 +1,18 @@
 === ChartQuill ===
 Contributors: dgwyer, wpgoplugins
-Tags: chart, charts, chart block, data visualization, accessibility
+Tags: chart, chart block, chart builder, data visualization, graph
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.1.2
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create responsive, accessible chart blocks in WordPress from CSV/TSV data, with eleven Free styles, linked tables, and self-hosted rendering.
+Build responsive, accessible charts in WordPress with CSV/TSV import, 11 free chart styles, linked data tables, and self-hosted rendering.
 
 == Description ==
 
-ChartQuill is a flexible chart builder for the WordPress block editor. Create
+ChartQuill is a flexible WordPress chart plugin and chart builder for the block editor. Create
 responsive bar, line, pie, scatter, histogram, and heatmap charts from data
 entered directly, pasted from a spreadsheet, or imported from a local CSV/TSV
 file, without leaving Gutenberg.
@@ -34,7 +34,8 @@ The free edition includes:
 * Dot plots and lollipop charts for precise, lightweight comparisons.
 * Line charts, scatter plots, histograms, heatmaps, and pie charts.
 * Common chart controls for number/date formats, ordering, legends, ticks,
-  chart height, bar spacing/corners, line shape, and point size.
+  chart height, bar spacing/corners, line shape and weight, point size, and
+  pie labels as percentages or formatted values.
 * A guided sample start plus one spreadsheet-like editor with direct CSV/TSV
   paste and local file import, explicit Apply or Cancel actions, and
   chart-appropriate field mapping.
@@ -85,7 +86,7 @@ helping the underlying information stay accessible and useful.
 3. Insert a synchronized accessible table, then place it wherever the story needs it.
 4. Browse polished starter layouts for charts, tables, and reports.
 5. Show change over time with a multi-series line chart.
-6. Show part-to-whole proportions with a labeled pie chart.
+6. Show part-to-whole proportions with direct percentage labels.
 7. Show the distribution of numeric values with a histogram.
 8. Reveal patterns across two dimensions with a color-scaled heatmap.
 9. Explore relationships between two measures with a scatter chart.
@@ -184,6 +185,11 @@ terms are linked directly at
 https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
+
+= 1.1.4 =
+* Added thin, regular, and bold line-weight choices to Free line charts.
+* Added percentage or formatted-value labels to Free pie charts.
+* Improved WordPress.org chart-search metadata and descriptions.
 
 = 1.1.2 =
 * Added local CSV/TSV file import with review-before-Apply safeguards.

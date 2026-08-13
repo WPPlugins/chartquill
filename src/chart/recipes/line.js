@@ -1,6 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 
-import { getPointRadius } from '../option-schemas';
+import { getLineStrokeWidth, getPointRadius } from '../option-schemas';
 import {
 	getRecipeModeExtension,
 	hasRecipeModeExtension,
@@ -227,6 +227,7 @@ export function compileLineRecipe( {
 			z: hasSeries ? 'series' : null,
 			stroke,
 			curve: document.presentation.lineCurve,
+			strokeWidth: getLineStrokeWidth( document.presentation ),
 		} ),
 	];
 	const showPoints = document.recipe.options.showPoints !== false;

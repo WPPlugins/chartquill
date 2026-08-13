@@ -126,7 +126,9 @@ final class Chart_Document {
 				'barGap'         => 'normal',
 				'barRadius'      => 'none',
 				'lineCurve'      => 'linear',
+				'lineWidth'      => 'regular',
 				'pointSize'      => 'medium',
+				'pieLabelStyle'  => 'percentage',
 			),
 			'appearance'    => array(
 				'colorMode'        => 'single',
@@ -864,7 +866,9 @@ final class Chart_Document {
 		$input['barGap']         = self::allowed_value( $input['barGap'] ?? null, array( 'compact', 'normal', 'wide' ), 'normal' );
 		$input['barRadius']      = self::allowed_value( $input['barRadius'] ?? null, array( 'none', 'subtle', 'rounded' ), 'none' );
 		$input['lineCurve']      = self::allowed_value( $input['lineCurve'] ?? null, array( 'linear', 'step', 'monotone-x' ), 'linear' );
+		$input['lineWidth']      = self::allowed_value( $input['lineWidth'] ?? null, array( 'thin', 'regular', 'bold' ), 'regular' );
 		$input['pointSize']      = self::allowed_value( $input['pointSize'] ?? null, array( 'small', 'medium', 'large' ), 'medium' );
+		$input['pieLabelStyle']  = self::allowed_value( $input['pieLabelStyle'] ?? null, array( 'percentage', 'value' ), 'percentage' );
 
 		return $input;
 	}
