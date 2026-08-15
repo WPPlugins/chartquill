@@ -15,6 +15,6 @@ defined( 'ABSPATH' ) || exit;
 final class Uninstaller {
 	/** Delete ChartQuill-owned options. */
 	public static function run(): void {
-		delete_option( Settings_Page::OPTION_NAME );
+		delete_option( Plugin_Settings::OPTION_NAME );
 	}
 }

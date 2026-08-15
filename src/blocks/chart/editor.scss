@@ -7,8 +7,28 @@
 		border-radius: 2px;
 	}
 
+	.chartquill-chart__canvas--inserter-preview {
+		inline-size: 100%;
+		padding: 0.5rem;
+		border: 0;
+	}
+
+	.chartquill-chart__canvas--inserter-preview svg {
+		display: block;
+		inline-size: 100%;
+		height: auto;
+	}
+
 	.chartquill-chart__plot {
 		min-height: 18rem;
+	}
+
+	.chartquill-chart__plot svg,
+	.chartquill-chart__visual svg {
+		// Gutenberg disables pointer interaction on nested SVGs by default.
+		// Plot's hover tips listen on the chart SVG, so restore interaction in
+		// the editor without changing mark-level pointer behavior.
+		pointer-events: auto;
 	}
 
 	.chartquill-chart__empty {
@@ -145,6 +165,27 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+}
+
+.chartquill-editor-control-section {
+	margin-block-start: 1.25rem;
+	padding-block-start: 1.25rem;
+	border-block-start: 1px solid #dcdcde;
+}
+
+.chartquill-editor-control-section--first {
+	margin-block-start: 0;
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+
+.chartquill-editor-control-section__title {
+	margin: 0 0 1rem;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+	text-transform: uppercase;
 }
 
 .chartquill-data-grid-modal {

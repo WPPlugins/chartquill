@@ -577,6 +577,7 @@ export function registerChartVariations( newChartDefaults = {} ) {
 
 	getChartFamilies().forEach( ( family ) => {
 		const defaultSubtype = getChartSubtype( family.defaultSubtype );
+		const initialDocument = defaultSubtype.createDocument();
 
 		registerBlockVariation( 'chartquill/chart', {
 			name: family.id,
@@ -588,7 +589,10 @@ export function registerChartVariations( newChartDefaults = {} ) {
 			scope: [ 'inserter', 'block' ],
 			attributes: {
 				chartSetupFamily: family.id,
-				chartDocument: defaultSubtype.createDocument(),
+				chartDocument: initialDocument,
+			},
+			example: {
+				viewportWidth: 700,
 			},
 			isActive: ( attributes ) =>
 				isFamilyVariation( attributes, family.id ),

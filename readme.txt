@@ -4,7 +4,7 @@ Tags: chart, chart block, chart builder, data visualization, graph
 Requires at least: 6.8
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.1.5
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,11 @@ The free edition includes:
   block styling, and saved snapshots that can outlive their source chart.
 * Two opt-in, demo-ready ChartQuill starter patterns; activation never creates
   demo pages.
+* A permanent ChartQuill Home workspace with direct chart-family starters and
+  reader-question guidance; every choice opens an unsaved editor and never
+  publishes or overwrites content automatically.
+* Polished family previews in the block inserter and a consistent Data,
+  Content, Appearance, Analysis, and Connections settings structure.
 * A ChartQuill settings page for the default colour of newly inserted charts.
 * Wide and full-width alignment.
 
@@ -70,6 +75,8 @@ helping the underlying information stay accessible and useful.
 * Deeper analysis with rolling averages, cumulative and indexed series, Top-N plus Other, uncertainty and confidence bands, mean and median overlays, log scales, explicit domains, and advanced histogram and heatmap controls.
 * Reusable brand palettes plus per-series, per-slice, per-mark, and conditional colours.
 * Editorial annotations with reference lines, shaded ranges, callouts, and direct labels.
+* A richer bubble-chart workflow with a four-sector starter, exact hover
+  values, an independent size legend, and configurable direct labels.
 * Branded report patterns and professional Editorial and Report table styles.
 * Non-destructive Pro charts that preserve their data and settings if a license is temporarily unavailable.
 
@@ -77,9 +84,11 @@ helping the underlying information stay accessible and useful.
 
 1. In the WordPress dashboard, go to Plugins > Add New. Search for ChartQuill,
    or choose Upload Plugin if you received a ZIP, then install it.
-2. Activate it.
+2. Activate it. ChartQuill opens its Home workspace, where you can start from
+   a chart family, a reader question, or an example layout.
 3. Optionally choose the default colour for new charts under ChartQuill > Settings.
-4. Add a chart family from the ChartQuill category and choose its style in the block.
+4. Add a chart family from ChartQuill Home or the ChartQuill inserter category,
+   then choose its style in the block.
 5. Replace the sample by typing or pasting in the grid, or import a local CSV/TSV
    file. Review the draft, then choose Apply data.
 6. Confirm the mapped fields, then add a helpful title, summary, and source.
@@ -190,10 +199,17 @@ https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
 
-= 1.1.5 =
-* Restored the descriptive WordPress.org title "ChartQuill – WordPress Chart Builder".
-* Expanded the public description to highlight Free bold line weights and direct pie labels.
-* Updated chart-focused discovery metadata without changing chart behavior.
+= 1.2.0 =
+* Added a permanent ChartQuill Home workspace with safe direct chart starters
+  and reader-question guidance.
+* Added polished inserter previews and reorganized every chart inspector into
+  the same Data, Content, Appearance, Analysis, and Connections groups.
+* Expanded the Pro Bubble chart with a richer starter, exact hover values, an
+  independent size legend, and configurable direct labels.
+* Added a representative Chart Data Table inserter preview and simplified
+  Free/Pro editor cues.
+* Restored the descriptive WordPress.org title and expanded chart-focused
+  discovery copy from the unpublished 1.1.5 source snapshot.
 
 = 1.1.4 =
 * Added thin, regular, and bold line-weight choices to Free line charts.

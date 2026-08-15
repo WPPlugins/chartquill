@@ -14,9 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers and renders the global defaults used for newly inserted charts.
  */
-final class Settings_Page {
-	/** Stable top-level menu slug shared with Freemius. */
-	public const PAGE_SLUG = 'chartquill';
+final class Plugin_Settings {
+	/** Stable settings submenu slug. */
+	public const PAGE_SLUG = 'chartquill-settings';
 
 	/** Single option row reserved for extensible plugin settings. */
 	public const OPTION_NAME = 'chartquill_settings';
@@ -52,19 +52,10 @@ final class Settings_Page {
 		);
 	}
 
-	/** Add the durable ChartQuill top-level menu and its Settings child. */
+	/** Add the Settings child to the durable ChartQuill top-level menu. */
 	public static function add_menu_page(): void {
-		add_menu_page(
-			__( 'ChartQuill Settings', 'chartquill' ),
-			__( 'ChartQuill', 'chartquill' ),
-			'manage_options',
-			self::PAGE_SLUG,
-			array( self::class, 'render_page' ),
-			'dashicons-chart-bar'
-		);
-
 		add_submenu_page(
-			self::PAGE_SLUG,
+			Admin_Home::PAGE_SLUG,
 			__( 'ChartQuill Settings', 'chartquill' ),
 			__( 'Settings', 'chartquill' ),
 			'manage_options',
@@ -75,7 +66,7 @@ final class Settings_Page {
 
 	/** Load the standard WordPress colour picker only on ChartQuill settings. */
 	public static function enqueue_assets( string $hook_suffix ): void {
-		if ( 'toplevel_page_' . self::PAGE_SLUG !== $hook_suffix ) {
+		if ( Admin_Home::PAGE_SLUG . '_page_' . self::PAGE_SLUG !== $hook_suffix ) {
 			return;
 		}
 

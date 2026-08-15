@@ -20,12 +20,15 @@ final class Plugin {
 	 */
 	public static function boot(): void {
 		add_action( 'init', array( self::class, 'register_blocks' ) );
-		add_action( 'admin_init', array( Settings_Page::class, 'register_settings' ) );
-		add_action( 'admin_menu', array( Settings_Page::class, 'add_menu_page' ) );
-		add_action( 'admin_enqueue_scripts', array( Settings_Page::class, 'enqueue_assets' ) );
+		add_action( 'admin_init', array( Plugin_Settings::class, 'register_settings' ) );
+		add_action( 'admin_menu', array( Admin_Home::class, 'add_menu_page' ), 9 );
+		add_action( 'admin_menu', array( Plugin_Settings::class, 'add_menu_page' ), 10 );
+		add_action( 'admin_enqueue_scripts', array( Admin_Home::class, 'enqueue_assets' ) );
+		add_action( 'admin_enqueue_scripts', array( Plugin_Settings::class, 'enqueue_assets' ) );
 		add_action( 'init', array( Patterns::class, 'register' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor_settings' ) );
 		add_filter( 'block_categories_all', array( self::class, 'register_block_category' ) );
+		add_filter( 'default_content', array( self::class, 'add_onboarding_default_content' ), 10, 2 );
 	}
 
 	/**
@@ -41,13 +44,10 @@ final class Plugin {
 			}
 		}
 
-		array_unshift(
-			$categories,
-			array(
-				'slug'  => 'chartquill',
-				'title' => __( 'ChartQuill', 'chartquill' ),
-				'icon'  => null,
-			)
+		$categories[] = array(
+			'slug'  => 'chartquill',
+			'title' => __( 'ChartQuill', 'chartquill' ),
+			'icon'  => null,
 		);
 
 		return $categories;
@@ -61,7 +61,7 @@ final class Plugin {
 			return;
 		}
 
-		$editor_settings = Settings_Page::get_editor_settings();
+		$editor_settings = Plugin_Settings::get_editor_settings();
 		$upgrade_url     = self::get_editor_upgrade_url();
 
 		if ( '' !== $upgrade_url ) {
@@ -85,6 +85,69 @@ final class Plugin {
 				'before'
 			);
 		}
+	}
+
+	/**
+	 * Seed an explicitly requested chart-family picker into an empty new editor.
+	 *
+	 * WordPress applies this filter only while preparing default content. The
+	 * existing content check remains a second fail-closed boundary.
+	 *
+	 * @param string $content Existing default content.
+	 * @param object $post    Post-like object supplied by WordPress.
+	 */
+	public static function add_onboarding_default_content( string $content, object $post ): string {
+		if ( '' !== $content ) {
+			return $content;
+		}
+
+		$post_type = isset( $post->post_type ) && is_string( $post->post_type )
+			? $post->post_type
+			: '';
+		if ( ! in_array( $post_type, array( 'post', 'page' ), true ) ) {
+			return $content;
+		}
+
+		$family = self::get_editor_start_family();
+		if ( '' === $family ) {
+			return $content;
+		}
+
+		return serialize_block(
+			array(
+				'blockName'    => 'chartquill/chart',
+				'attrs'        => array( 'chartSetupFamily' => $family ),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+	}
+
+	/**
+	 * Return a requested first-chart family only on a new editor screen.
+	 */
+	public static function get_editor_start_family(): string {
+		if ( ! function_exists( 'get_current_screen' ) ) {
+			return '';
+		}
+
+		$screen = get_current_screen();
+		if ( null === $screen || 'post' !== $screen->base || 'add' !== $screen->action ) {
+			return '';
+		}
+
+		// This read-only query parameter changes no server-side state.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$requested_family = isset( $_GET['chartquill_start'] ) && is_string( $_GET['chartquill_start'] )
+			? sanitize_key( wp_unslash( $_GET['chartquill_start'] ) )
+			: '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( '' === $requested_family ) {
+			return '';
+		}
+
+		return Admin_Home::normalize_chart_family( $requested_family );
 	}
 
 	/**

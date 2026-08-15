@@ -74,7 +74,7 @@ function getBarColor( document ) {
 
 function getSingleTooltip( row, document ) {
 	return sprintf(
-		/* translators: 1: category label, 2: formatted value. */
+		/* translators: 1: label, 2: formatted value. */
 		__( '%1$s: %2$s', 'chartquill' ),
 		row.category,
 		formatValue( row.value, document.content.unit, document.formatting )

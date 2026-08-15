@@ -174,12 +174,11 @@ export const areaChartIcon = (
 
 export const scatterTrendLineIcon = (
 	<svg { ...outlineIconProps }>
-		<path d="M3.5 3.5v17h17" />
-		<circle cx="7" cy="16" r="1.25" fill="currentColor" stroke="none" />
-		<circle cx="10" cy="13" r="1.25" fill="currentColor" stroke="none" />
-		<circle cx="14" cy="11" r="1.25" fill="currentColor" stroke="none" />
-		<circle cx="18" cy="7" r="1.25" fill="currentColor" stroke="none" />
-		<path d="m5.5 17 14-11" />
+		<path d="M4.5 17.5 19.5 5.5" strokeWidth="2" />
+		<circle cx="6" cy="15" r="1.45" fill="currentColor" stroke="none" />
+		<circle cx="9.5" cy="17.5" r="1.45" fill="currentColor" stroke="none" />
+		<circle cx="13" cy="10.5" r="1.45" fill="currentColor" stroke="none" />
+		<circle cx="18.5" cy="8.5" r="1.45" fill="currentColor" stroke="none" />
 	</svg>
 );
 

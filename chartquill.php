@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       ChartQuill
  * Description:       Responsive WordPress charts with CSV import, 11 Free styles, bold line weights, direct pie labels, linked tables, and local rendering.
- * Version:           1.1.5
+ * Version:           1.2.0
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            David Gwyer
@@ -49,8 +49,9 @@ if ( function_exists( 'chartquill_fs' ) ) {
                         'has_paid_plans'   => true,
                         'is_org_compliant' => true,
                         'menu'             => array(
-                            'slug'    => 'chartquill',
-                            'support' => false,
+                            'slug'       => 'chartquill',
+                            'first-path' => 'admin.php?page=chartquill',
+                            'support'    => false,
                         ),
                         'is_live'          => true,
                     ) );
@@ -65,12 +66,13 @@ if ( function_exists( 'chartquill_fs' ) ) {
         }
         return chartquill_fs();
     })();
-    define( 'CHARTQUILL_VERSION', '1.1.5' );
+    define( 'CHARTQUILL_VERSION', '1.2.0' );
     define( 'CHARTQUILL_FILE', __FILE__ );
     define( 'CHARTQUILL_PATH', plugin_dir_path( __FILE__ ) );
     require_once CHARTQUILL_PATH . 'includes/class-chart-document.php';
     require_once CHARTQUILL_PATH . 'includes/class-chart-table.php';
-    require_once CHARTQUILL_PATH . 'includes/class-settings-page.php';
+    require_once CHARTQUILL_PATH . 'includes/class-admin-home.php';
+    require_once CHARTQUILL_PATH . 'includes/class-plugin-settings.php';
     require_once CHARTQUILL_PATH . 'includes/class-patterns.php';
     require_once CHARTQUILL_PATH . 'includes/class-uninstaller.php';
     require_once CHARTQUILL_PATH . 'includes/class-plugin.php';

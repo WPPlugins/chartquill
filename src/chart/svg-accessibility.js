@@ -10,8 +10,10 @@ function getDirectMetadataElements( svg ) {
 
 /**
  * Give a generated SVG a robust accessible name and optional description.
- * Native title/desc nodes work alongside ARIA across more browser and assistive
- * technology combinations than an aria-label alone.
+ * Use an ARIA label rather than a top-level SVG title. Browsers expose SVG
+ * title elements as native hover tooltips, which competes with Plot's
+ * data-point interaction. A direct description node remains available for the
+ * chart summary without changing mark-level titles used by chart libraries.
  *
  * @param {SVGElement} svg                 Generated chart SVG.
  * @param {Object}     options             Accessible text.
@@ -30,22 +32,13 @@ export function applySvgAccessibility(
 	getDirectMetadataElements( svg ).forEach( ( element ) => element.remove() );
 
 	const sequence = ++accessibleGraphicSequence;
-	const titleId = `chartquill-graphic-title-${ sequence }`;
+	const accessibleTitle = String( title || 'Chart' ).trim() || 'Chart';
 	const descriptionText = String( description || '' ).trim();
-	const titleElement = svg.ownerDocument.createElementNS(
-		SVG_NAMESPACE,
-		'title'
-	);
-
-	titleElement.id = titleId;
-	titleElement.textContent = String( title || 'Chart' ).trim() || 'Chart';
-	titleElement.setAttribute( 'data-chartquill-accessibility', 'true' );
-	svg.prepend( titleElement );
 
 	svg.setAttribute( 'role', 'img' );
 	svg.setAttribute( 'focusable', 'false' );
-	svg.setAttribute( 'aria-labelledby', titleId );
-	svg.removeAttribute( 'aria-label' );
+	svg.setAttribute( 'aria-label', accessibleTitle );
+	svg.removeAttribute( 'aria-labelledby' );
 	svg.removeAttribute( 'aria-description' );
 	svg.removeAttribute( 'aria-describedby' );
 
@@ -62,7 +55,7 @@ export function applySvgAccessibility(
 			'data-chartquill-accessibility',
 			'true'
 		);
-		titleElement.after( descriptionElement );
+		svg.prepend( descriptionElement );
 		svg.setAttribute( 'aria-describedby', descriptionId );
 	}
 

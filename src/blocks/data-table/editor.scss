@@ -7,6 +7,23 @@
 	}
 }
 
+.chartquill-data-table__inserter-preview {
+	padding: 1.25rem;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	color: #1e1e1e;
+
+	.chartquill-data-table {
+		font-size: 18px;
+	}
+
+	.chartquill-data-table caption {
+		padding-block-end: 0.625rem;
+		font-size: 20px;
+	}
+}
+
 .chartquill-data-table__connection {
 	display: grid;
 	gap: 0.2rem;

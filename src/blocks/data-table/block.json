@@ -43,6 +43,12 @@
 			"padding": true
 		}
 	},
+	"example": {
+		"attributes": {
+			"chartTag": "__inserter-preview__"
+		},
+		"viewportWidth": 700
+	},
 	"styles": [
 		{
 			"name": "minimal",

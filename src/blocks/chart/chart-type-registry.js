@@ -421,7 +421,7 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 		title: () => __( 'Bubble chart', 'chartquill' ),
 		description: () =>
 			__(
-				'Use bubble area to encode a third numeric measure.',
+				'Use bubble size to encode a third numeric measure.',
 				'chartquill'
 			),
 		recipe: Object.freeze( {

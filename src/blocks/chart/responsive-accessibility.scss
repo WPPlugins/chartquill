@@ -40,7 +40,9 @@
 	.chartquill-chart__visual > svg:not(.chartquill-radial-chart),
 	.chartquill-chart__plot > figure,
 	.chartquill-chart__visual > figure {
-		max-inline-size: none;
+		inline-size: 100%;
+		height: auto;
+		max-inline-size: 100%;
 		min-inline-size: 15rem;
 		margin-inline: auto;
 		color: inherit;

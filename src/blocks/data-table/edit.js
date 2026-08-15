@@ -22,6 +22,40 @@ import { getChartBlockReferences } from '../../chart/chart-tag';
 import { normalizeTablePresentation } from './presentation';
 import './editor.scss';
 
+const INSERTER_PREVIEW_DOCUMENT = {
+	content: {
+		unit: '$M',
+	},
+	encoding: {
+		x: 'quarter',
+		y: 'north',
+	},
+	data: {
+		columns: [
+			{
+				id: 'quarter',
+				label: __( 'Quarter', 'chartquill' ),
+				type: 'string',
+			},
+			{
+				id: 'north',
+				label: __( 'North', 'chartquill' ),
+				type: 'number',
+			},
+			{
+				id: 'south',
+				label: __( 'South', 'chartquill' ),
+				type: 'number',
+			},
+		],
+		rows: [
+			{ quarter: 'Q1', north: 42, south: 31 },
+			{ quarter: 'Q2', north: 58, south: 47 },
+			{ quarter: 'Q3', north: 72, south: 64 },
+		],
+	},
+};
+
 function TablePreview( { caption, document, showCaption } ) {
 	const unit = document.content.unit;
 	const x = document.encoding.x;
@@ -73,7 +107,24 @@ function TablePreview( { caption, document, showCaption } ) {
 	);
 }
 
-export default function Edit( { attributes, setAttributes } ) {
+function InserterTablePreview() {
+	const blockProps = useBlockProps( {
+		className:
+			'chartquill-data-table--comfortable chartquill-data-table__inserter-preview',
+	} );
+
+	return (
+		<div { ...blockProps }>
+			<TablePreview
+				caption={ __( 'Quarterly revenue by region', 'chartquill' ) }
+				document={ INSERTER_PREVIEW_DOCUMENT }
+				showCaption
+			/>
+		</div>
+	);
+}
+
+function DataTableEditor( { attributes, setAttributes } ) {
 	const presentation = normalizeTablePresentation( attributes.presentation );
 	const blockProps = useBlockProps( {
 		className: 'chartquill-data-table--' + presentation.density,
@@ -312,5 +363,13 @@ export default function Edit( { attributes, setAttributes } ) {
 				) }
 			</div>
 		</>
+	);
+}
+
+export default function Edit( props ) {
+	return props.attributes.chartTag === '__inserter-preview__' ? (
+		<InserterTablePreview />
+	) : (
+		<DataTableEditor { ...props } />
 	);
 }

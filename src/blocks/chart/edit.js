@@ -51,6 +51,7 @@ import {
 	getPresentationExtensionVersion,
 	subscribePresentationExtensions,
 } from '../../chart/presentation-extensions';
+import { getEditorControlExtensions } from '../../chart/editor-control-extensions';
 import { renderChartDocument } from '../../chart/plot-adapter';
 import {
 	getRecipeModeExtensionVersion,
@@ -65,6 +66,7 @@ import {
 	getChartSubtypeRegistryVersion,
 	subscribeChartSubtypes,
 } from './chart-type-registry';
+import ChartFamilyPreview from './inserter-preview';
 import { createResponsiveChartRenderer } from '../../chart/responsive-renderer';
 import { BAR_RECIPE_ERROR_CODES } from '../../chart/recipes/bar';
 import { HEATMAP_RECIPE_ERROR_CODES } from '../../chart/recipes/heatmap';
@@ -95,6 +97,7 @@ import {
 } from './editor-model';
 import DataGridEditor from './data-grid-editor';
 import { getUpgradeUrl } from './editor-settings';
+import InspectorSection from './inspector-section';
 import './editor.scss';
 
 function getDataErrorMessage( error ) {
@@ -451,6 +454,16 @@ function ChartPreview( {
 	return <div className="chartquill-chart__plot" ref={ mountRef } />;
 }
 
+function EditorControlExtensions( { group, ...props } ) {
+	const extensions = getEditorControlExtensions();
+
+	return extensions.map( ( extension ) => {
+		const Extension = extension.component;
+
+		return <Extension key={ extension.id } { ...props } group={ group } />;
+	} );
+}
+
 function ChartSubtypePicker( { familyId, onSelect } ) {
 	const family = getChartFamilyDefinition( familyId );
 
@@ -525,7 +538,7 @@ function ChartSubtypePicker( { familyId, onSelect } ) {
 							</span>
 							<span className="chartquill-chart__subtype-copy">
 								<strong>{ subtype.title }</strong>
-								{ subtype.premium && (
+								{ subtype.premium && ! subtype.available && (
 									<span className="chartquill-chart__pro-badge">
 										{ __( 'Pro', 'chartquill' ) }
 									</span>
@@ -559,7 +572,22 @@ function ChartSubtypePicker( { familyId, onSelect } ) {
 	);
 }
 
-export default function Edit( { attributes, clientId, setAttributes } ) {
+function InserterChartPreview( { attributes } ) {
+	const familyId =
+		getChartFamilyDefinition( attributes.chartSetupFamily )?.id ||
+		normalizeChartDocument( attributes.chartDocument ).recipe.id;
+	const blockProps = useBlockProps();
+
+	return (
+		<div { ...blockProps }>
+			<figure className="chartquill-chart__canvas chartquill-chart__canvas--inserter-preview">
+				<ChartFamilyPreview familyId={ familyId } />
+			</figure>
+		</div>
+	);
+}
+
+function ChartEditor( { attributes, clientId, setAttributes } ) {
 	const isSupported = isSupportedChartDocument( attributes.chartDocument );
 	const chartDocument = useMemo(
 		() => normalizeChartDocument( attributes.chartDocument ),
@@ -1050,127 +1078,194 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Data and chart type', 'chartquill' ) }>
-					<SelectControl
-						label={ __( 'Chart type', 'chartquill' ) }
-						value={ recipeId }
-						options={ chartFamilies.map( ( family ) => ( {
-							label: family.title,
-							value: family.id,
-						} ) ) }
-						onChange={ updateFamily }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					<div className="chartquill-chart__data-actions">
-						<Button
-							variant="secondary"
-							onClick={ () => {
-								setDataError( '' );
-								setIsGridOpen( true );
-							} }
-						>
-							{ __( 'Edit chart data', 'chartquill' ) }
-						</Button>
-					</div>
-					<p className="components-base-control__help">
-						{ sprintf(
-							/* translators: 1: data row count, 2: column count. */
-							_n(
-								'%1$d data row, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
-								'%1$d data rows, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
-								chartDocument.data.rows.length,
-								'chartquill'
-							),
-							chartDocument.data.rows.length,
-							chartDocument.data.columns.length
+				<PanelBody title={ __( 'Data', 'chartquill' ) }>
+					<InspectorSection
+						isFirst
+						title={ __( 'Chart', 'chartquill' ) }
+					>
+						<SelectControl
+							label={ __( 'Chart type', 'chartquill' ) }
+							value={ recipeId }
+							options={ chartFamilies.map( ( family ) => ( {
+								label: family.title,
+								value: family.id,
+							} ) ) }
+							onChange={ updateFamily }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						{ premiumModeUnavailable && (
+							<Notice status="warning" isDismissible={ false }>
+								<p>
+									{ __(
+										'This Pro chart mode is unavailable. Its data and settings are preserved, but the chart cannot be rendered until Pro is active or you explicitly convert it.',
+										'chartquill'
+									) }
+								</p>
+								{ freeFallbackMode && (
+									<Button
+										variant="secondary"
+										onClick={ () =>
+											setAttributes( {
+												chartDocument:
+													convertPremiumModeToFree(
+														chartDocument
+													),
+											} )
+										}
+										__next40pxDefaultSize
+									>
+										{ __(
+											'Convert to free chart',
+											'chartquill'
+										) }
+									</Button>
+								) }
+							</Notice>
 						) }
-					</p>
-					<SelectControl
-						label={ xColumnLabel }
-						value={ chartDocument.encoding.x }
-						options={ xColumnOptions }
-						onChange={ ( x ) => {
-							const changes = { x };
+						<SelectControl
+							label={ __( 'Chart style', 'chartquill' ) }
+							help={ __(
+								'Switch styles without creating a different block. Compatible data and settings are preserved.',
+								'chartquill'
+							) }
+							value={ activeSubtype?.id || '' }
+							options={ chartSubtypes.map( ( subtype ) => ( {
+								label: subtype.premium
+									? sprintf(
+											/* translators: %s: premium chart style name. */
+											__( '%s (Pro)', 'chartquill' ),
+											subtype.title
+									  )
+									: subtype.title,
+								value: subtype.id,
+								disabled: ! subtype.available,
+							} ) ) }
+							onChange={ updateSubtype }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+					</InspectorSection>
+					<InspectorSection title={ __( 'Dataset', 'chartquill' ) }>
+						<div className="chartquill-chart__data-actions">
+							<Button
+								variant="secondary"
+								onClick={ () => {
+									setDataError( '' );
+									setIsGridOpen( true );
+								} }
+							>
+								{ __( 'Edit chart data', 'chartquill' ) }
+							</Button>
+						</div>
+						<p className="components-base-control__help">
+							{ sprintf(
+								/* translators: 1: data row count, 2: column count. */
+								_n(
+									'%1$d data row, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
+									'%1$d data rows, %2$d columns. Open the editor to enter, paste, or import CSV/TSV data.',
+									chartDocument.data.rows.length,
+									'chartquill'
+								),
+								chartDocument.data.rows.length,
+								chartDocument.data.columns.length
+							) }
+						</p>
+					</InspectorSection>
+					<InspectorSection
+						title={ __( 'Field mapping', 'chartquill' ) }
+					>
+						<SelectControl
+							label={ xColumnLabel }
+							value={ chartDocument.encoding.x }
+							options={ xColumnOptions }
+							onChange={ ( x ) => {
+								const changes = { x };
 
-							if (
-								recipeId === 'scatter' &&
-								x === chartDocument.encoding.y
-							) {
-								changes.y = numericColumnOptions.find(
-									( option ) => option.value !== x
-								)?.value;
-							}
+								if (
+									recipeId === 'scatter' &&
+									x === chartDocument.encoding.y
+								) {
+									changes.y = numericColumnOptions.find(
+										( option ) => option.value !== x
+									)?.value;
+								}
 
-							if ( recipeId === 'histogram' ) {
-								changes.y = x;
-							}
-							if (
-								recipeId === 'heatmap' &&
-								x === chartDocument.encoding.y
-							) {
-								changes.y = columnOptions.find(
-									( option ) => option.value !== x
-								)?.value;
-							}
+								if ( recipeId === 'histogram' ) {
+									changes.y = x;
+								}
+								if (
+									recipeId === 'heatmap' &&
+									x === chartDocument.encoding.y
+								) {
+									changes.y = columnOptions.find(
+										( option ) => option.value !== x
+									)?.value;
+								}
 
-							updateSection( 'encoding', changes );
-						} }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
+								updateSection( 'encoding', changes );
+							} }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						{ recipeId !== 'histogram' && (
+							<SelectControl
+								label={ valueColumnLabel }
+								value={ chartDocument.encoding.y }
+								options={ valueColumnOptions }
+								onChange={ ( y ) =>
+									updateSection( 'encoding', { y } )
+								}
+								disabled={ valueColumnOptions.length === 0 }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ recipeId === 'heatmap' && (
+							<SelectControl
+								label={ __( 'Color value', 'chartquill' ) }
+								value={ chartDocument.encoding.color || '' }
+								options={ numericColumnOptions }
+								onChange={ ( color ) =>
+									updateSection( 'encoding', { color } )
+								}
+								disabled={ numericColumnOptions.length === 0 }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ seriesIsSupported && (
+							<SelectControl
+								label={ __( 'Series column', 'chartquill' ) }
+								help={
+									seriesIsRequired
+										? __(
+												'Each distinct value becomes a required series in the legend.',
+												'chartquill'
+										  )
+										: __(
+												'Optionally split the chart into multiple series.',
+												'chartquill'
+										  )
+								}
+								value={ chartDocument.encoding.series || '' }
+								options={ seriesColumnOptions }
+								onChange={ ( series ) =>
+									updateSection( 'encoding', {
+										series: series || null,
+									} )
+								}
+								disabled={ seriesColumnOptions.length === 1 }
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+					</InspectorSection>
+					<EditorControlExtensions
+						group="data"
+						attributes={ attributes }
+						setAttributes={ setAttributes }
 					/>
-					{ recipeId !== 'histogram' && (
-						<SelectControl
-							label={ valueColumnLabel }
-							value={ chartDocument.encoding.y }
-							options={ valueColumnOptions }
-							onChange={ ( y ) =>
-								updateSection( 'encoding', { y } )
-							}
-							disabled={ valueColumnOptions.length === 0 }
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ recipeId === 'heatmap' && (
-						<SelectControl
-							label={ __( 'Color value', 'chartquill' ) }
-							value={ chartDocument.encoding.color || '' }
-							options={ numericColumnOptions }
-							onChange={ ( color ) =>
-								updateSection( 'encoding', { color } )
-							}
-							disabled={ numericColumnOptions.length === 0 }
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ seriesIsSupported && (
-						<SelectControl
-							label={ __( 'Series column', 'chartquill' ) }
-							help={
-								seriesIsRequired
-									? __(
-											'Each distinct value becomes a required series in the legend.',
-											'chartquill'
-									  )
-									: __(
-											'Optionally split the chart into multiple series.',
-											'chartquill'
-									  )
-							}
-							value={ chartDocument.encoding.series || '' }
-							options={ seriesColumnOptions }
-							onChange={ ( series ) =>
-								updateSection( 'encoding', {
-									series: series || null,
-								} )
-							}
-							disabled={ seriesColumnOptions.length === 1 }
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
 					{ validationMessage && (
 						<Notice status="warning" isDismissible={ false }>
 							{ validationMessage }
@@ -1178,456 +1273,344 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 					) }
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Chart reference', 'chartquill' ) }
+					title={ __( 'Content', 'chartquill' ) }
 					initialOpen={ false }
 				>
-					<TextControl
-						label={ __( 'Chart tag', 'chartquill' ) }
-						help={ __(
-							'Use this readable post reference to connect data tables. ChartQuill keeps it unique automatically.',
-							'chartquill'
-						) }
-						value={ currentChartTag }
-						onChange={ updateChartTag }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					{ chartTagFeedback && (
-						<Notice status="info" isDismissible={ false }>
-							{ chartTagFeedback }
-						</Notice>
-					) }
-					{ linkedDataTables.length > 0 && (
-						<Notice status="success" isDismissible={ false }>
-							{ sprintf(
-								/* translators: %d: number of linked data-table blocks. */
-								_n(
-									'%d linked data table is synchronized with this chart.',
-									'%d linked data tables are synchronized with this chart.',
-									linkedDataTables.length,
-									'chartquill'
-								),
-								linkedDataTables.length
-							) }
-						</Notice>
-					) }
-					<Button
-						variant="secondary"
-						onClick={ insertLinkedDataTable }
-						disabled={ ! currentChartTag }
+					<InspectorSection
+						isFirst
+						title={ __( 'Editorial context', 'chartquill' ) }
 					>
-						{ linkedDataTables.length > 0
-							? __(
-									'Insert another linked data table',
-									'chartquill'
-							  )
-							: __( 'Insert linked data table', 'chartquill' ) }
-					</Button>
-					<p className="components-base-control__help">
-						{ __(
-							'Adds a movable synchronized table after this chart.',
-							'chartquill'
-						) }
-					</p>
-				</PanelBody>
-				<PanelBody
-					title={ __( 'Chart content', 'chartquill' ) }
-					initialOpen={ false }
-				>
-					<TextControl
-						label={ __( 'Title', 'chartquill' ) }
-						value={ content.title }
-						onChange={ ( title ) =>
-							updateSection( 'content', { title } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					<TextareaControl
-						label={ __( 'Accessible summary', 'chartquill' ) }
-						help={ __(
-							'Describe the main takeaway rather than repeating every value.',
-							'chartquill'
-						) }
-						value={ content.summary }
-						onChange={ ( summary ) =>
-							updateSection( 'content', { summary } )
-						}
-					/>
-					<TextControl
-						label={ __( 'Source', 'chartquill' ) }
-						value={ content.source }
-						onChange={ ( source ) =>
-							updateSection( 'content', { source } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					<TextControl
-						label={ __( 'Unit', 'chartquill' ) }
-						value={ content.unit }
-						onChange={ ( unit ) =>
-							updateSection( 'content', { unit } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-				</PanelBody>
-				<PanelBody
-					title={ __( 'Display', 'chartquill' ) }
-					initialOpen={ false }
-				>
-					{ premiumModeUnavailable && (
-						<Notice status="warning" isDismissible={ false }>
-							<p>
-								{ __(
-									'This Pro chart mode is unavailable. Its data and settings are preserved, but the chart cannot be rendered until Pro is active or you explicitly convert it.',
-									'chartquill'
-								) }
-							</p>
-							{ freeFallbackMode && (
-								<Button
-									variant="secondary"
-									onClick={ () =>
-										setAttributes( {
-											chartDocument:
-												convertPremiumModeToFree(
-													chartDocument
-												),
-										} )
-									}
-									__next40pxDefaultSize
-								>
-									{ __(
-										'Convert to free chart',
-										'chartquill'
-									) }
-								</Button>
-							) }
-						</Notice>
-					) }
-					<SelectControl
-						label={ __( 'Chart style', 'chartquill' ) }
-						help={ __(
-							'Switch styles without creating a different block. Compatible data and settings are preserved.',
-							'chartquill'
-						) }
-						value={ activeSubtype?.id || '' }
-						options={ chartSubtypes.map( ( subtype ) => ( {
-							label: subtype.premium
-								? sprintf(
-										/* translators: %s: premium chart style name. */
-										__( '%s (Pro)', 'chartquill' ),
-										subtype.title
-								  )
-								: subtype.title,
-							value: subtype.id,
-							disabled: ! subtype.available,
-						} ) ) }
-						onChange={ updateSubtype }
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					<SelectControl
-						label={ __( 'Value format', 'chartquill' ) }
-						value={ formatting.valueStyle }
-						options={ [
-							{
-								label: __( 'Number', 'chartquill' ),
-								value: 'number',
-							},
-							{
-								label: __( 'Compact number', 'chartquill' ),
-								value: 'compact',
-							},
-							{
-								label: __( 'Currency', 'chartquill' ),
-								value: 'currency',
-							},
-							{
-								label: __( 'Percent', 'chartquill' ),
-								value: 'percent',
-							},
-						] }
-						onChange={ ( valueStyle ) =>
-							updateSection( 'formatting', { valueStyle } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					{ formatting.valueStyle === 'currency' && (
 						<TextControl
-							label={ __( 'Currency code', 'chartquill' ) }
-							help={ __(
-								'Use a three-letter code such as USD, GBP, or EUR.',
-								'chartquill'
-							) }
-							value={ formatting.currency }
-							onChange={ ( currency ) =>
-								updateSection( 'formatting', { currency } )
+							label={ __( 'Title', 'chartquill' ) }
+							value={ content.title }
+							onChange={ ( title ) =>
+								updateSection( 'content', { title } )
 							}
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 						/>
-					) }
-					<SelectControl
-						label={ __( 'Decimal places', 'chartquill' ) }
-						value={ String( formatting.decimalPlaces ) }
-						options={ [
-							{
-								label: __( 'Automatic', 'chartquill' ),
-								value: 'auto',
-							},
-							{ label: '0', value: '0' },
-							{ label: '1', value: '1' },
-							{ label: '2', value: '2' },
-							{ label: '3', value: '3' },
-							{ label: '4', value: '4' },
-						] }
-						onChange={ ( decimalPlaces ) =>
-							updateSection( 'formatting', {
-								decimalPlaces:
-									decimalPlaces === 'auto'
-										? 'auto'
-										: Number( decimalPlaces ),
-							} )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					{ chartDocument.data.columns.some(
-						( column ) => column.type === 'date'
-					) && (
+						<TextareaControl
+							label={ __( 'Accessible summary', 'chartquill' ) }
+							help={ __(
+								'Describe the main takeaway rather than repeating every value.',
+								'chartquill'
+							) }
+							value={ content.summary }
+							onChange={ ( summary ) =>
+								updateSection( 'content', { summary } )
+							}
+						/>
+						<TextControl
+							label={ __( 'Source', 'chartquill' ) }
+							value={ content.source }
+							onChange={ ( source ) =>
+								updateSection( 'content', { source } )
+							}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						<TextControl
+							label={ __( 'Unit', 'chartquill' ) }
+							value={ content.unit }
+							onChange={ ( unit ) =>
+								updateSection( 'content', { unit } )
+							}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+					</InspectorSection>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Appearance', 'chartquill' ) }
+					initialOpen={ false }
+				>
+					<InspectorSection
+						isFirst
+						title={ __( 'Value formatting', 'chartquill' ) }
+					>
 						<SelectControl
-							label={ __( 'Date format', 'chartquill' ) }
-							value={ formatting.dateStyle }
+							label={ __( 'Value format', 'chartquill' ) }
+							value={ formatting.valueStyle }
 							options={ [
 								{
-									label: __( 'Short', 'chartquill' ),
-									value: 'short',
+									label: __( 'Number', 'chartquill' ),
+									value: 'number',
+								},
+								{
+									label: __( 'Compact number', 'chartquill' ),
+									value: 'compact',
+								},
+								{
+									label: __( 'Currency', 'chartquill' ),
+									value: 'currency',
+								},
+								{
+									label: __( 'Percent', 'chartquill' ),
+									value: 'percent',
+								},
+							] }
+							onChange={ ( valueStyle ) =>
+								updateSection( 'formatting', { valueStyle } )
+							}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						{ formatting.valueStyle === 'currency' && (
+							<TextControl
+								label={ __( 'Currency code', 'chartquill' ) }
+								help={ __(
+									'Use a three-letter code such as USD, GBP, or EUR.',
+									'chartquill'
+								) }
+								value={ formatting.currency }
+								onChange={ ( currency ) =>
+									updateSection( 'formatting', { currency } )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+						<SelectControl
+							label={ __( 'Decimal places', 'chartquill' ) }
+							value={ String( formatting.decimalPlaces ) }
+							options={ [
+								{
+									label: __( 'Automatic', 'chartquill' ),
+									value: 'auto',
+								},
+								{ label: '0', value: '0' },
+								{ label: '1', value: '1' },
+								{ label: '2', value: '2' },
+								{ label: '3', value: '3' },
+								{ label: '4', value: '4' },
+							] }
+							onChange={ ( decimalPlaces ) =>
+								updateSection( 'formatting', {
+									decimalPlaces:
+										decimalPlaces === 'auto'
+											? 'auto'
+											: Number( decimalPlaces ),
+								} )
+							}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						{ chartDocument.data.columns.some(
+							( column ) => column.type === 'date'
+						) && (
+							<SelectControl
+								label={ __( 'Date format', 'chartquill' ) }
+								value={ formatting.dateStyle }
+								options={ [
+									{
+										label: __( 'Short', 'chartquill' ),
+										value: 'short',
+									},
+									{
+										label: __( 'Medium', 'chartquill' ),
+										value: 'medium',
+									},
+									{
+										label: __( 'Long', 'chartquill' ),
+										value: 'long',
+									},
+								] }
+								onChange={ ( dateStyle ) =>
+									updateSection( 'formatting', { dateStyle } )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+					</InspectorSection>
+					<InspectorSection title={ __( 'Layout', 'chartquill' ) }>
+						<SelectControl
+							label={ __( 'Chart height', 'chartquill' ) }
+							value={ presentation.height }
+							options={ [
+								{
+									label: __( 'Automatic', 'chartquill' ),
+									value: 'auto',
+								},
+								{
+									label: __( 'Compact', 'chartquill' ),
+									value: 'compact',
 								},
 								{
 									label: __( 'Medium', 'chartquill' ),
 									value: 'medium',
 								},
 								{
-									label: __( 'Long', 'chartquill' ),
-									value: 'long',
+									label: __( 'Tall', 'chartquill' ),
+									value: 'tall',
 								},
 							] }
-							onChange={ ( dateStyle ) =>
-								updateSection( 'formatting', { dateStyle } )
+							onChange={ ( height ) =>
+								updateSection( 'presentation', { height } )
 							}
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 						/>
-					) }
-					<SelectControl
-						label={ __( 'Chart height', 'chartquill' ) }
-						value={ presentation.height }
-						options={ [
-							{
-								label: __( 'Automatic', 'chartquill' ),
-								value: 'auto',
-							},
-							{
-								label: __( 'Compact', 'chartquill' ),
-								value: 'compact',
-							},
-							{
-								label: __( 'Medium', 'chartquill' ),
-								value: 'medium',
-							},
-							{
-								label: __( 'Tall', 'chartquill' ),
-								value: 'tall',
-							},
-						] }
-						onChange={ ( height ) =>
-							updateSection( 'presentation', { height } )
-						}
-						__next40pxDefaultSize
-						__nextHasNoMarginBottom
-					/>
-					{ seriesColors && (
-						<SelectControl
-							label={ __( 'Legend position', 'chartquill' ) }
-							value={ presentation.legendPosition }
-							options={ [
-								{
-									label: __( 'Top', 'chartquill' ),
-									value: 'top',
-								},
-								{
-									label: __( 'Bottom', 'chartquill' ),
-									value: 'bottom',
-								},
-								{
-									label: __( 'Hidden', 'chartquill' ),
-									value: 'hidden',
-								},
-							] }
-							onChange={ ( legendPosition ) =>
-								updateSection( 'presentation', {
-									legendPosition,
-								} )
-							}
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ recipeId !== 'pie' && (
-						<>
+						{ seriesColors && (
 							<SelectControl
-								label={ __(
-									'Horizontal-axis ticks',
-									'chartquill'
-								) }
-								value={ scales.x.tickDensity }
+								label={ __( 'Legend position', 'chartquill' ) }
+								value={ presentation.legendPosition }
 								options={ [
 									{
-										label: __( 'Automatic', 'chartquill' ),
-										value: 'auto',
+										label: __( 'Top', 'chartquill' ),
+										value: 'top',
 									},
 									{
-										label: __( 'Sparse', 'chartquill' ),
-										value: 'sparse',
+										label: __( 'Bottom', 'chartquill' ),
+										value: 'bottom',
 									},
 									{
-										label: __( 'Dense', 'chartquill' ),
-										value: 'dense',
+										label: __( 'Hidden', 'chartquill' ),
+										value: 'hidden',
 									},
 								] }
-								onChange={ ( tickDensity ) =>
-									updateSection( 'scales', {
-										x: { ...scales.x, tickDensity },
+								onChange={ ( legendPosition ) =>
+									updateSection( 'presentation', {
+										legendPosition,
 									} )
 								}
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 							/>
-							<SelectControl
-								label={ __(
-									'Vertical-axis ticks',
-									'chartquill'
-								) }
-								value={ scales.y.tickDensity }
-								options={ [
-									{
-										label: __( 'Automatic', 'chartquill' ),
-										value: 'auto',
-									},
-									{
-										label: __( 'Sparse', 'chartquill' ),
-										value: 'sparse',
-									},
-									{
-										label: __( 'Dense', 'chartquill' ),
-										value: 'dense',
-									},
-								] }
-								onChange={ ( tickDensity ) =>
-									updateSection( 'scales', {
-										y: { ...scales.y, tickDensity },
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-						</>
-					) }
-					{ [ 'bar', 'pie' ].includes( recipeId ) && (
-						<SelectControl
-							label={ __( 'Category order', 'chartquill' ) }
-							value={ transforms.categoryOrder }
-							options={ [
-								{
-									label: __(
-										'Original data order',
-										'chartquill'
-									),
-									value: 'original',
-								},
-								{
-									label: __( 'Alphabetical', 'chartquill' ),
-									value: 'alphabetical',
-								},
-								{
-									label: __(
-										'Value: low to high',
-										'chartquill'
-									),
-									value: 'value-ascending',
-								},
-								{
-									label: __(
-										'Value: high to low',
-										'chartquill'
-									),
-									value: 'value-descending',
-								},
-							] }
-							onChange={ ( categoryOrder ) =>
-								updateSection( 'transforms', { categoryOrder } )
-							}
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ recipeId === 'bar' &&
-						! [ 'dot', 'lollipop', 'bullet' ].includes( mode ) && (
+						) }
+					</InspectorSection>
+					<InspectorSection title={ __( 'Marks', 'chartquill' ) }>
+						{ recipeId === 'bar' &&
+							! [ 'dot', 'lollipop', 'bullet' ].includes(
+								mode
+							) && (
+								<>
+									<SelectControl
+										label={ __(
+											'Bar spacing',
+											'chartquill'
+										) }
+										value={ presentation.barGap }
+										options={ [
+											{
+												label: __(
+													'Compact',
+													'chartquill'
+												),
+												value: 'compact',
+											},
+											{
+												label: __(
+													'Normal',
+													'chartquill'
+												),
+												value: 'normal',
+											},
+											{
+												label: __(
+													'Wide',
+													'chartquill'
+												),
+												value: 'wide',
+											},
+										] }
+										onChange={ ( barGap ) =>
+											updateSection( 'presentation', {
+												barGap,
+											} )
+										}
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+									<SelectControl
+										label={ __(
+											'Bar corners',
+											'chartquill'
+										) }
+										value={ presentation.barRadius }
+										options={ [
+											{
+												label: __(
+													'Square',
+													'chartquill'
+												),
+												value: 'none',
+											},
+											{
+												label: __(
+													'Subtle',
+													'chartquill'
+												),
+												value: 'subtle',
+											},
+											{
+												label: __(
+													'Rounded',
+													'chartquill'
+												),
+												value: 'rounded',
+											},
+										] }
+										onChange={ ( barRadius ) =>
+											updateSection( 'presentation', {
+												barRadius,
+											} )
+										}
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+								</>
+							) }
+						{ recipeId === 'line' && mode === 'line' && (
 							<>
 								<SelectControl
-									label={ __( 'Bar spacing', 'chartquill' ) }
-									value={ presentation.barGap }
+									label={ __( 'Line shape', 'chartquill' ) }
+									value={ presentation.lineCurve }
 									options={ [
 										{
-											label: __(
-												'Compact',
-												'chartquill'
-											),
-											value: 'compact',
+											label: __( 'Linear', 'chartquill' ),
+											value: 'linear',
 										},
 										{
-											label: __( 'Normal', 'chartquill' ),
-											value: 'normal',
+											label: __( 'Step', 'chartquill' ),
+											value: 'step',
 										},
 										{
-											label: __( 'Wide', 'chartquill' ),
-											value: 'wide',
+											label: __( 'Smooth', 'chartquill' ),
+											value: 'monotone-x',
 										},
 									] }
-									onChange={ ( barGap ) =>
+									onChange={ ( lineCurve ) =>
 										updateSection( 'presentation', {
-											barGap,
+											lineCurve,
 										} )
 									}
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
 								/>
 								<SelectControl
-									label={ __( 'Bar corners', 'chartquill' ) }
-									value={ presentation.barRadius }
+									label={ __( 'Line weight', 'chartquill' ) }
+									value={ presentation.lineWidth }
 									options={ [
 										{
-											label: __( 'Square', 'chartquill' ),
-											value: 'none',
-										},
-										{
-											label: __( 'Subtle', 'chartquill' ),
-											value: 'subtle',
+											label: __( 'Thin', 'chartquill' ),
+											value: 'thin',
 										},
 										{
 											label: __(
-												'Rounded',
+												'Regular',
 												'chartquill'
 											),
-											value: 'rounded',
+											value: 'regular',
+										},
+										{
+											label: __( 'Bold', 'chartquill' ),
+											value: 'bold',
 										},
 									] }
-									onChange={ ( barRadius ) =>
+									onChange={ ( lineWidth ) =>
 										updateSection( 'presentation', {
-											barRadius,
+											lineWidth,
 										} )
 									}
 									__next40pxDefaultSize
@@ -1635,180 +1618,337 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 								/>
 							</>
 						) }
-					{ recipeId === 'line' && mode === 'line' && (
-						<>
+						{ ( [ 'line', 'scatter' ].includes( recipeId ) ||
+							( recipeId === 'bar' &&
+								[ 'dot', 'lollipop' ].includes( mode ) ) ) && (
 							<SelectControl
-								label={ __( 'Line shape', 'chartquill' ) }
-								value={ presentation.lineCurve }
+								label={ __( 'Point size', 'chartquill' ) }
+								value={ presentation.pointSize }
 								options={ [
 									{
-										label: __( 'Linear', 'chartquill' ),
-										value: 'linear',
+										label: __( 'Small', 'chartquill' ),
+										value: 'small',
 									},
 									{
-										label: __( 'Step', 'chartquill' ),
-										value: 'step',
+										label: __( 'Medium', 'chartquill' ),
+										value: 'medium',
 									},
 									{
-										label: __( 'Smooth', 'chartquill' ),
-										value: 'monotone-x',
+										label: __( 'Large', 'chartquill' ),
+										value: 'large',
 									},
 								] }
-								onChange={ ( lineCurve ) =>
+								onChange={ ( pointSize ) =>
 									updateSection( 'presentation', {
-										lineCurve,
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-							<SelectControl
-								label={ __( 'Line weight', 'chartquill' ) }
-								value={ presentation.lineWidth }
-								options={ [
-									{
-										label: __( 'Thin', 'chartquill' ),
-										value: 'thin',
-									},
-									{
-										label: __( 'Regular', 'chartquill' ),
-										value: 'regular',
-									},
-									{
-										label: __( 'Bold', 'chartquill' ),
-										value: 'bold',
-									},
-								] }
-								onChange={ ( lineWidth ) =>
-									updateSection( 'presentation', {
-										lineWidth,
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-						</>
-					) }
-					{ ( [ 'line', 'scatter' ].includes( recipeId ) ||
-						( recipeId === 'bar' &&
-							[ 'dot', 'lollipop' ].includes( mode ) ) ) && (
-						<SelectControl
-							label={ __( 'Point size', 'chartquill' ) }
-							value={ presentation.pointSize }
-							options={ [
-								{
-									label: __( 'Small', 'chartquill' ),
-									value: 'small',
-								},
-								{
-									label: __( 'Medium', 'chartquill' ),
-									value: 'medium',
-								},
-								{
-									label: __( 'Large', 'chartquill' ),
-									value: 'large',
-								},
-							] }
-							onChange={ ( pointSize ) =>
-								updateSection( 'presentation', { pointSize } )
-							}
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ recipeId === 'line' && (
-						<ToggleControl
-							label={ __( 'Show points', 'chartquill' ) }
-							checked={
-								chartDocument.recipe.options.showPoints !==
-								false
-							}
-							onChange={ ( showPoints ) =>
-								updateRecipeOptions( { showPoints } )
-							}
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ seriesColors && (
-						<Notice status="info" isDismissible={ false }>
-							{ __(
-								'This chart uses an automatic color-vision-friendly series palette and a text legend.',
-								'chartquill'
-							) }
-						</Notice>
-					) }
-					{ ! seriesColors && recipeId === 'heatmap' && (
-						<Notice status="info" isDismissible={ false }>
-							{ __(
-								'Color intensity represents the selected numeric value.',
-								'chartquill'
-							) }
-						</Notice>
-					) }
-					{ ! seriesColors && recipeId !== 'heatmap' && (
-						<ColorPaletteControl
-							label={ __( 'Chart color', 'chartquill' ) }
-							help={ __(
-								'Applies one accent color to the chart. Clear it to inherit the block text color.',
-								'chartquill'
-							) }
-							value={ appearance.color }
-							onChange={ ( color ) =>
-								updateSection( 'appearance', {
-									color: color || null,
-								} )
-							}
-							enableAlpha={ false }
-						/>
-					) }
-					{ ! [ 'pie', 'heatmap' ].includes( recipeId ) && (
-						<ToggleControl
-							label={ __( 'Show chart grid', 'chartquill' ) }
-							checked={ presentation.showGrid }
-							onChange={ ( showGrid ) =>
-								updateSection( 'presentation', { showGrid } )
-							}
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ ! [ 'histogram', 'heatmap' ].includes( recipeId ) && (
-						<ToggleControl
-							label={ valueLabel }
-							checked={ presentation.showValues }
-							onChange={ ( showValues ) =>
-								updateSection( 'presentation', { showValues } )
-							}
-							__nextHasNoMarginBottom
-						/>
-					) }
-					{ recipeId === 'pie' &&
-						mode === 'pie' &&
-						presentation.showValues && (
-							<SelectControl
-								label={ __( 'Slice label', 'chartquill' ) }
-								value={ presentation.pieLabelStyle }
-								options={ [
-									{
-										label: __( 'Percentage', 'chartquill' ),
-										value: 'percentage',
-									},
-									{
-										label: __(
-											'Formatted value',
-											'chartquill'
-										),
-										value: 'value',
-									},
-								] }
-								onChange={ ( pieLabelStyle ) =>
-									updateSection( 'presentation', {
-										pieLabelStyle,
+										pointSize,
 									} )
 								}
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 							/>
 						) }
+						{ recipeId === 'line' && (
+							<ToggleControl
+								label={ __( 'Show points', 'chartquill' ) }
+								checked={
+									chartDocument.recipe.options.showPoints !==
+									false
+								}
+								onChange={ ( showPoints ) =>
+									updateRecipeOptions( { showPoints } )
+								}
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ ! [ 'pie', 'heatmap' ].includes( recipeId ) && (
+							<ToggleControl
+								label={ __( 'Show chart grid', 'chartquill' ) }
+								checked={ presentation.showGrid }
+								onChange={ ( showGrid ) =>
+									updateSection( 'presentation', {
+										showGrid,
+									} )
+								}
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ ! [ 'histogram', 'heatmap' ].includes( recipeId ) && (
+							<ToggleControl
+								label={ valueLabel }
+								checked={ presentation.showValues }
+								onChange={ ( showValues ) =>
+									updateSection( 'presentation', {
+										showValues,
+									} )
+								}
+								__nextHasNoMarginBottom
+							/>
+						) }
+						{ recipeId === 'pie' &&
+							mode === 'pie' &&
+							presentation.showValues && (
+								<SelectControl
+									label={ __( 'Slice label', 'chartquill' ) }
+									value={ presentation.pieLabelStyle }
+									options={ [
+										{
+											label: __(
+												'Percentage',
+												'chartquill'
+											),
+											value: 'percentage',
+										},
+										{
+											label: __(
+												'Formatted value',
+												'chartquill'
+											),
+											value: 'value',
+										},
+									] }
+									onChange={ ( pieLabelStyle ) =>
+										updateSection( 'presentation', {
+											pieLabelStyle,
+										} )
+									}
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+							) }
+					</InspectorSection>
+					<InspectorSection title={ __( 'Colours', 'chartquill' ) }>
+						{ seriesColors && (
+							<Notice status="info" isDismissible={ false }>
+								{ __(
+									'This chart uses an automatic color-vision-friendly series palette and a text legend.',
+									'chartquill'
+								) }
+							</Notice>
+						) }
+						{ ! seriesColors && recipeId === 'heatmap' && (
+							<Notice status="info" isDismissible={ false }>
+								{ __(
+									'Color intensity represents the selected numeric value.',
+									'chartquill'
+								) }
+							</Notice>
+						) }
+						{ ! seriesColors && recipeId !== 'heatmap' && (
+							<ColorPaletteControl
+								label={ __( 'Chart color', 'chartquill' ) }
+								help={ __(
+									'Applies one accent color to the chart. Clear it to inherit the block text color.',
+									'chartquill'
+								) }
+								value={ appearance.color }
+								onChange={ ( color ) =>
+									updateSection( 'appearance', {
+										color: color || null,
+									} )
+								}
+								enableAlpha={ false }
+							/>
+						) }
+					</InspectorSection>
+					<EditorControlExtensions
+						group="appearance"
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Analysis', 'chartquill' ) }
+					initialOpen={ false }
+				>
+					<InspectorSection
+						isFirst
+						title={ __( 'Axes and order', 'chartquill' ) }
+					>
+						{ recipeId !== 'pie' && (
+							<>
+								<SelectControl
+									label={ __(
+										'Horizontal-axis ticks',
+										'chartquill'
+									) }
+									value={ scales.x.tickDensity }
+									options={ [
+										{
+											label: __(
+												'Automatic',
+												'chartquill'
+											),
+											value: 'auto',
+										},
+										{
+											label: __( 'Sparse', 'chartquill' ),
+											value: 'sparse',
+										},
+										{
+											label: __( 'Dense', 'chartquill' ),
+											value: 'dense',
+										},
+									] }
+									onChange={ ( tickDensity ) =>
+										updateSection( 'scales', {
+											x: { ...scales.x, tickDensity },
+										} )
+									}
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+								<SelectControl
+									label={ __(
+										'Vertical-axis ticks',
+										'chartquill'
+									) }
+									value={ scales.y.tickDensity }
+									options={ [
+										{
+											label: __(
+												'Automatic',
+												'chartquill'
+											),
+											value: 'auto',
+										},
+										{
+											label: __( 'Sparse', 'chartquill' ),
+											value: 'sparse',
+										},
+										{
+											label: __( 'Dense', 'chartquill' ),
+											value: 'dense',
+										},
+									] }
+									onChange={ ( tickDensity ) =>
+										updateSection( 'scales', {
+											y: { ...scales.y, tickDensity },
+										} )
+									}
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+							</>
+						) }
+						{ [ 'bar', 'pie' ].includes( recipeId ) && (
+							<SelectControl
+								label={ __( 'Category order', 'chartquill' ) }
+								value={ transforms.categoryOrder }
+								options={ [
+									{
+										label: __(
+											'Original data order',
+											'chartquill'
+										),
+										value: 'original',
+									},
+									{
+										label: __(
+											'Alphabetical',
+											'chartquill'
+										),
+										value: 'alphabetical',
+									},
+									{
+										label: __(
+											'Value: low to high',
+											'chartquill'
+										),
+										value: 'value-ascending',
+									},
+									{
+										label: __(
+											'Value: high to low',
+											'chartquill'
+										),
+										value: 'value-descending',
+									},
+								] }
+								onChange={ ( categoryOrder ) =>
+									updateSection( 'transforms', {
+										categoryOrder,
+									} )
+								}
+								__next40pxDefaultSize
+								__nextHasNoMarginBottom
+							/>
+						) }
+					</InspectorSection>
+					<EditorControlExtensions
+						group="analysis"
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+					/>
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Connections', 'chartquill' ) }
+					initialOpen={ false }
+				>
+					<InspectorSection
+						isFirst
+						title={ __( 'Chart reference', 'chartquill' ) }
+					>
+						<TextControl
+							label={ __( 'Chart tag', 'chartquill' ) }
+							help={ __(
+								'Use this readable post reference to connect data tables. ChartQuill keeps it unique automatically.',
+								'chartquill'
+							) }
+							value={ currentChartTag }
+							onChange={ updateChartTag }
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+						{ chartTagFeedback && (
+							<Notice status="info" isDismissible={ false }>
+								{ chartTagFeedback }
+							</Notice>
+						) }
+					</InspectorSection>
+					<InspectorSection
+						title={ __( 'Linked tables', 'chartquill' ) }
+					>
+						{ linkedDataTables.length > 0 && (
+							<Notice status="success" isDismissible={ false }>
+								{ sprintf(
+									/* translators: %d: number of linked data-table blocks. */
+									_n(
+										'%d linked data table is synchronized with this chart.',
+										'%d linked data tables are synchronized with this chart.',
+										linkedDataTables.length,
+										'chartquill'
+									),
+									linkedDataTables.length
+								) }
+							</Notice>
+						) }
+						<Button
+							variant="secondary"
+							onClick={ insertLinkedDataTable }
+							disabled={ ! currentChartTag }
+						>
+							{ linkedDataTables.length > 0
+								? __(
+										'Insert another linked data table',
+										'chartquill'
+								  )
+								: __(
+										'Insert linked data table',
+										'chartquill'
+								  ) }
+						</Button>
+						<p className="components-base-control__help">
+							{ __(
+								'Adds a movable synchronized table after this chart.',
+								'chartquill'
+							) }
+						</p>
+					</InspectorSection>
+					<EditorControlExtensions
+						group="advanced"
+						attributes={ attributes }
+						setAttributes={ setAttributes }
+					/>
 				</PanelBody>
 			</InspectorControls>
 			{ isGridOpen && (
@@ -1903,5 +2043,21 @@ export default function Edit( { attributes, clientId, setAttributes } ) {
 				) }
 			</div>
 		</>
+	);
+}
+
+export default function Edit( props ) {
+	const isPreviewMode = useSelect(
+		( select ) =>
+			Boolean(
+				select( blockEditorStore )?.getSettings?.()?.isPreviewMode
+			),
+		[]
+	);
+
+	return isPreviewMode ? (
+		<InserterChartPreview attributes={ props.attributes } />
+	) : (
+		<ChartEditor { ...props } />
 	);
 }

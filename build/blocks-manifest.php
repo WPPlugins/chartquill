@@ -5,7 +5,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'chartquill/chart',
-		'version' => '1.1.5',
+		'version' => '1.2.0',
 		'title' => 'Chart',
 		'category' => 'chartquill',
 		'icon' => 'chart-bar',
@@ -242,6 +242,12 @@ return array(
 				'margin' => true,
 				'padding' => true
 			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'chartTag' => '__inserter-preview__'
+			),
+			'viewportWidth' => 700
 		),
 		'styles' => array(
 			array(
