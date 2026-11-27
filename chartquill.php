@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       ChartQuill
  * Description:       Responsive WordPress charts with CSV import, 11 Free styles, bold line weights, direct pie labels, linked tables, and local rendering.
- * Version:           1.2.0
+ * Version:           1.3.3
  * Requires at least: 6.8
  * Requires PHP:      8.1
  * Author:            David Gwyer
@@ -66,7 +66,7 @@ if ( function_exists( 'chartquill_fs' ) ) {
         }
         return chartquill_fs();
     })();
-    define( 'CHARTQUILL_VERSION', '1.2.0' );
+    define( 'CHARTQUILL_VERSION', '1.3.3' );
     define( 'CHARTQUILL_FILE', __FILE__ );
     define( 'CHARTQUILL_PATH', plugin_dir_path( __FILE__ ) );
     require_once CHARTQUILL_PATH . 'includes/class-chart-document.php';

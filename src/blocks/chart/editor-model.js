@@ -1,4 +1,8 @@
-import { normalizeChartDocument } from '../../chart/chart-document';
+import { getChartSubtypeForDocument } from './chart-type-registry';
+import {
+	createDefaultChartDocument,
+	normalizeChartDocument,
+} from '../../chart/chart-document';
 import { hasRecipeModeExtension } from '../../chart/recipe-mode-extensions';
 
 export const CHART_FAMILY_DEFAULT_OPTIONS = Object.freeze( {
@@ -56,16 +60,40 @@ export function isSampleChartDocument( value ) {
 	return normalizeChartDocument( value ).content.isSample === true;
 }
 
-export function markChartDocumentCustomized( value ) {
-	const document = normalizeChartDocument( value );
+export function commitChartData( previous, prepared ) {
+	const document = normalizeChartDocument( prepared );
+	if ( ! previous.content.isSample ) {
+		return document;
+	}
 
-	return normalizeChartDocument( {
-		...document,
-		content: {
-			...document.content,
-			isSample: false,
-		},
-	} );
+	const previousData = JSON.stringify( previous.data );
+	if ( previousData === JSON.stringify( document.data ) ) {
+		return document;
+	}
+
+	const content = { ...document.content, isSample: false };
+	// Styles can share rows while supplying different narratives.
+	const subtype = getChartSubtypeForDocument( previous );
+	const samples = [ subtype?.createDocument?.() ];
+	if (
+		previous.recipe.id === 'bar' &&
+		previous.recipe.options.mode === 'single'
+	) {
+		// A saved English starter can be reopened under a different editor language.
+		samples.push( createDefaultChartDocument() );
+	}
+	for ( const sample of samples ) {
+		if ( ! sample || JSON.stringify( sample.data ) !== previousData ) {
+			continue;
+		}
+		for ( const field of [ 'summary', 'source' ] ) {
+			if ( content[ field ] === sample.content[ field ] ) {
+				content[ field ] = '';
+			}
+		}
+	}
+
+	return { ...document, content };
 }
 
 export function isChartModeAvailable( recipeId, mode, recipeVersion = 1 ) {

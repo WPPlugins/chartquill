@@ -82,13 +82,13 @@ import {
 	syncDataDraft,
 } from './data-draft';
 import {
+	commitChartData,
 	convertPremiumModeToFree,
 	getFreeFallbackMode,
 	isChartModeAvailable,
 	isPremiumChartMode,
 	isSampleChartDocument,
 	isSeriesRequired,
-	markChartDocumentCustomized,
 	shouldShowUnsupportedDocumentNotice,
 	supportsSeries,
 	switchChartFamily,
@@ -610,6 +610,7 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 		)
 	);
 	const [ dataError, setDataError ] = useState( '' );
+	const [ reviewNarrative, setReviewNarrative ] = useState( false );
 	const [ isGridOpen, setIsGridOpen ] = useState( false );
 	const [ chartTagFeedback, setChartTagFeedback ] = useState( '' );
 	const editorContext = useSelect(
@@ -946,13 +947,25 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 				return false;
 			}
 
-			const committedDocument = markChartDocumentCustomized(
+			const committedDocument = commitChartData(
+				chartDocument,
 				prepared.document
 			);
 			const committedText =
 				chartDocumentToDelimitedText( committedDocument );
 			const committedSignature = JSON.stringify( committedDocument.data );
 
+			if (
+				chartDocument.content.isSample &&
+				! committedDocument.content.isSample
+			) {
+				setReviewNarrative(
+					Boolean(
+						committedDocument.content.summary ||
+							committedDocument.content.source
+					)
+				);
+			}
 			setAttributes( { chartDocument: committedDocument } );
 			setDataDraft(
 				commitDataDraft( committedText, committedSignature )
@@ -1147,6 +1160,17 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 						/>
 					</InspectorSection>
 					<InspectorSection title={ __( 'Dataset', 'chartquill' ) }>
+						{ reviewNarrative && (
+							<Notice
+								status="info"
+								onRemove={ () => setReviewNarrative( false ) }
+							>
+								{ __(
+									'Check the summary and source in the Content panel before publishing your new data.',
+									'chartquill'
+								) }
+							</Notice>
+						) }
 						<div className="chartquill-chart__data-actions">
 							<Button
 								variant="secondary"

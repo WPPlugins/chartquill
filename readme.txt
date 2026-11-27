@@ -1,10 +1,10 @@
-=== ChartQuill – WordPress Chart Builder ===
+=== ChartQuill ===
 Contributors: dgwyer, wpgoplugins
 Tags: chart, chart block, chart builder, data visualization, graph
 Requires at least: 6.8
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,9 @@ terms are linked directly at
 https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
+
+= 1.3.3 =
+* Fixed an example chart summary and source credit that could remain after replacing starter rows. ChartQuill keeps any summary or credit you have edited.
 
 = 1.2.0 =
 * Added a permanent ChartQuill Home workspace with safe direct chart starters

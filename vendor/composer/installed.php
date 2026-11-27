@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'dgwyer/chartquill',
-        'pretty_version' => 'dev-main',
-        'version' => 'dev-main',
-        'reference' => '230925c526dbf297b806aff9265090f36669ee87',
+        'pretty_version' => 'dev-release/starter-summary-hotfix-133',
+        'version' => 'dev-release/starter-summary-hotfix-133',
+        'reference' => '36345efdf8c068c1960f53e33866f51e9d886e6e',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'dgwyer/chartquill' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '230925c526dbf297b806aff9265090f36669ee87',
+            'pretty_version' => 'dev-release/starter-summary-hotfix-133',
+            'version' => 'dev-release/starter-summary-hotfix-133',
+            'reference' => '36345efdf8c068c1960f53e33866f51e9d886e6e',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
