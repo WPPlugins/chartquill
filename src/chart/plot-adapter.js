@@ -9,6 +9,7 @@ import {
 	linearRegressionY,
 	lineY,
 	plot,
+	pointer,
 	rectX,
 	rectY,
 	ruleX,
@@ -17,6 +18,8 @@ import {
 	stackY,
 	text,
 	tickX,
+	tickY,
+	tip,
 	windowY,
 } from '@observablehq/plot';
 
@@ -26,6 +29,7 @@ import { applySharedRenderOptions } from './option-schemas';
 import { renderRadialChart } from './radial-renderer';
 import { getChartRecipe } from './recipe-registry';
 import {
+	createChartAdornment,
 	decoratePlotOptions,
 	resolveRenderingDocument,
 } from './presentation-extensions';
@@ -43,6 +47,7 @@ const plotPrimitives = Object.freeze( {
 	dot,
 	lineY,
 	linearRegressionY,
+	pointer,
 	ruleX,
 	ruleY,
 	windowY,
@@ -50,6 +55,8 @@ const plotPrimitives = Object.freeze( {
 	rectY,
 	text,
 	tickX,
+	tickY,
+	tip,
 	stackX,
 	stackY,
 } );
@@ -105,7 +112,11 @@ export function getPrimaryPlotSvg( chart ) {
 }
 export function renderChartDocument(
 	value,
-	{ ownerDocument = document, ...compileOptions } = {}
+	{
+		ownerDocument = document,
+		includeAdornment = false,
+		...compileOptions
+	} = {}
 ) {
 	const compiledOptions = compileChartDocumentToPlotOptions(
 		value,
@@ -141,14 +152,20 @@ export function renderChartDocument(
 		chartquillValueDetails,
 		chartDocument
 	);
+	const adornment = includeAdornment
+		? createChartAdornment( value, chartDocument )
+		: null;
 
-	if ( ! chartquillLegend && ! valueExplorer ) {
+	if ( ! chartquillLegend && ! valueExplorer && ! adornment ) {
 		return chart;
 	}
 
 	const visual = chartDocument.createElement( 'div' );
 
 	visual.className = 'chartquill-chart__visual';
+	if ( adornment ) {
+		visual.append( adornment );
+	}
 	if ( chartquillLegend ) {
 		const legend = createChartLegend( chartquillLegend, chartDocument );
 		if ( chartquillLegend.position === 'bottom' ) {

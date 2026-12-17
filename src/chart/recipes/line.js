@@ -1,5 +1,6 @@
 import { __, sprintf } from '@wordpress/i18n';
 
+import { getCompactPlotOptions } from '../compact';
 import { getLineStrokeWidth, getPointRadius } from '../option-schemas';
 import {
 	getRecipeModeExtension,
@@ -33,6 +34,8 @@ export const LINE_RECIPE_ERROR_CODES = Object.freeze( {
 	MISSING_SERIES_VALUES: 'line-missing-series-values',
 	DUPLICATE_X_SERIES: 'line-duplicate-x-series',
 	TOO_MANY_SERIES: 'line-too-many-series',
+	SPARKLINE_SINGLE_SERIES: 'sparkline-single-series',
+	SPARKLINE_TOO_FEW_VALUES: 'sparkline-too-few-values',
 } );
 
 function hasSeriesEncoding( document ) {
@@ -149,6 +152,14 @@ export function validateLineRecipe( document ) {
 	}
 
 	const rows = getConvertedRows( document, xColumn, yColumn, seriesColumn );
+	if ( document.recipe.options.mode === 'sparkline' ) {
+		if ( rows.length < 2 ) {
+			errors.push( LINE_RECIPE_ERROR_CODES.SPARKLINE_TOO_FEW_VALUES );
+		}
+		if ( hasSeries && getSeriesDomain( rows ).length > 1 ) {
+			errors.push( LINE_RECIPE_ERROR_CODES.SPARKLINE_SINGLE_SERIES );
+		}
+	}
 
 	if (
 		! rows.length ||
@@ -199,7 +210,7 @@ export function compileLineRecipe( {
 	fallbackAriaLabel = __( 'Chart', 'chartquill' ),
 } ) {
 	if (
-		document?.recipe?.options?.mode !== 'line' ||
+		! [ 'line', 'sparkline' ].includes( document?.recipe?.options?.mode ) ||
 		validateLineRecipe( document ).length
 	) {
 		return null;
@@ -219,6 +230,7 @@ export function compileLineRecipe( {
 	);
 	const seriesDomain = hasSeries ? getSeriesDomain( convertedRows ) : [];
 	const data = sortRows( convertedRows, xColumn, seriesDomain );
+	const sparkline = document.recipe.options.mode === 'sparkline';
 	const stroke = hasSeries ? 'series' : getAccentColor( document );
 	const marks = [
 		Plot.lineY( data, {
@@ -247,7 +259,7 @@ export function compileLineRecipe( {
 		);
 	}
 
-	if ( document.presentation.showValues ) {
+	if ( ! sparkline && document.presentation.showValues ) {
 		marks.push(
 			Plot.text( data, {
 				x: 'x',
@@ -312,6 +324,14 @@ export function compileLineRecipe( {
 			: null,
 		...getChartAriaOptions( document, fallbackAriaLabel ),
 		style: getChartStyle(),
+		...( sparkline
+			? {
+					...getCompactPlotOptions( width ),
+					x: { ...xOptions, axis: null },
+					y: { axis: null, grid: false, nice: true },
+					chartquillLegend: null,
+			  }
+			: {} ),
 	};
 }
 
@@ -324,7 +344,11 @@ function getModeExtension( recipe ) {
 }
 
 function compile( context ) {
-	if ( context.document?.recipe?.options?.mode === 'line' ) {
+	if (
+		[ 'line', 'sparkline' ].includes(
+			context.document?.recipe?.options?.mode
+		)
+	) {
 		return compileLineRecipe( context );
 	}
 
@@ -348,7 +372,7 @@ export const lineRecipe = Object.freeze( {
 	id: 'line',
 	version: 1,
 	supports: ( recipe ) =>
-		recipe?.options?.mode === 'line' ||
+		[ 'line', 'sparkline' ].includes( recipe?.options?.mode ) ||
 		hasRecipeModeExtension(
 			'line',
 			recipe?.version || 1,

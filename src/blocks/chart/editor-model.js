@@ -3,7 +3,10 @@ import {
 	createDefaultChartDocument,
 	normalizeChartDocument,
 } from '../../chart/chart-document';
-import { hasRecipeModeExtension } from '../../chart/recipe-mode-extensions';
+import {
+	getRecipeModeExtension,
+	hasRecipeModeExtension,
+} from '../../chart/recipe-mode-extensions';
 
 export const CHART_FAMILY_DEFAULT_OPTIONS = Object.freeze( {
 	heatmap: Object.freeze( {
@@ -30,10 +33,10 @@ export const CHART_FAMILY_DEFAULT_OPTIONS = Object.freeze( {
 } );
 
 const FREE_MODES = Object.freeze( {
-	heatmap: new Set( [ 'heatmap' ] ),
+	heatmap: new Set( [ 'heatmap', 'calendar' ] ),
 	histogram: new Set( [ 'histogram' ] ),
-	bar: new Set( [ 'single', 'grouped', 'dot', 'lollipop' ] ),
-	line: new Set( [ 'line' ] ),
+	bar: new Set( [ 'single', 'grouped', 'dot', 'lollipop', 'funnel' ] ),
+	line: new Set( [ 'line', 'sparkline' ] ),
 	scatter: new Set( [ 'points' ] ),
 	pie: new Set( [ 'pie' ] ),
 } );
@@ -45,9 +48,14 @@ const PREMIUM_FALLBACK_MODES = Object.freeze( {
 		normalized: 'grouped',
 		diverging: 'grouped',
 		waterfall: 'single',
+		dumbbell: 'grouped',
 	} ),
 	histogram: Object.freeze( { box: 'histogram' } ),
-	line: Object.freeze( { area: 'line' } ),
+	line: Object.freeze( {
+		area: 'line',
+		'small-multiples': 'line',
+		slope: 'line',
+	} ),
 	scatter: Object.freeze( { bubble: 'points', trend: 'points' } ),
 	pie: Object.freeze( { donut: 'pie' } ),
 } );
@@ -119,17 +127,37 @@ export function shouldShowUnsupportedDocumentNotice(
 
 export function isSeriesRequired( value ) {
 	const { recipe } = normalizeChartDocument( value );
+	const extension = getRecipeModeExtension(
+		recipe.id,
+		recipe.version,
+		recipe.options.mode
+	);
+	if ( typeof extension?.metadata?.seriesRequired === 'boolean' ) {
+		return extension.metadata.seriesRequired;
+	}
 
 	return (
 		recipe.id === 'bar' &&
-		[ 'grouped', 'stacked', 'normalized', 'diverging' ].includes(
-			recipe.options.mode
-		)
+		[
+			'grouped',
+			'stacked',
+			'normalized',
+			'diverging',
+			'dumbbell',
+		].includes( recipe.options.mode )
 	);
 }
 
 export function supportsSeries( value ) {
 	const { recipe } = normalizeChartDocument( value );
+	const extension = getRecipeModeExtension(
+		recipe.id,
+		recipe.version,
+		recipe.options.mode
+	);
+	if ( typeof extension?.metadata?.supportsSeries === 'boolean' ) {
+		return extension.metadata.supportsSeries;
+	}
 
 	return (
 		isSeriesRequired( value ) || [ 'line', 'scatter' ].includes( recipe.id )

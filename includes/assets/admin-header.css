@@ -1,0 +1,56 @@
+.chartquill-admin-page {
+	max-width: 1180px;
+}
+
+.chartquill-admin-header {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 24px 0;
+	padding: 20px;
+	border: 1px solid #d9d9d0;
+	border-radius: 6px;
+	background: #fffefb;
+}
+
+.chartquill-admin-header img {
+	flex: 0 0 56px;
+	border-radius: 8px;
+}
+
+.chartquill-admin-header h1 {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 23px;
+	line-height: 1.3;
+}
+
+.chartquill-admin-header__edition {
+	padding: 5px 12px;
+	border-radius: 20px;
+	background: #d9f2ee;
+	color: #155c54;
+	font-weight: 600;
+}
+
+.chartquill-admin-header__edition.is-pro {
+	background: #653b69;
+	color: #fff;
+}
+
+.chartquill-admin-header__feedback {
+	margin-left: auto !important;
+}
+
+@media (max-width: 600px) {
+
+	.chartquill-admin-header {
+		flex-wrap: wrap;
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.chartquill-admin-header__identity {
+		flex: 1 1 180px;
+	}
+}

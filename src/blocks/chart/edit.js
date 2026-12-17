@@ -31,6 +31,7 @@ import {
 	normalizeChartDocument,
 	validateChartDocument,
 } from '../../chart/chart-document';
+import { isCompactChartDocument } from '../../chart/compact';
 import {
 	chartDocumentToDelimitedText,
 	prepareChartDocumentFromDelimitedText,
@@ -54,6 +55,7 @@ import {
 import { getEditorControlExtensions } from '../../chart/editor-control-extensions';
 import { renderChartDocument } from '../../chart/plot-adapter';
 import {
+	getRecipeModeExtension,
 	getRecipeModeExtensionVersion,
 	subscribeRecipeModeExtensions,
 } from '../../chart/recipe-mode-extensions';
@@ -124,7 +126,7 @@ function getDataErrorMessage( error ) {
 	}
 }
 
-function getValidationMessage( errors ) {
+function getValidationMessage( errors, document ) {
 	if ( errors.includes( CHART_DOCUMENT_ERROR_CODES.UNSUPPORTED_SCHEMA ) ) {
 		return __(
 			'This chart was created with a newer ChartQuill data format. Update ChartQuill before editing it.',
@@ -137,6 +139,17 @@ function getValidationMessage( errors ) {
 			'This chart type is not available in this version of ChartQuill. Its data and settings have been preserved.',
 			'chartquill'
 		);
+	}
+	if ( document ) {
+		const recipe = document.recipe;
+		const message = getRecipeModeExtension(
+			recipe.id,
+			recipe.version,
+			recipe.options.mode
+		)?.metadata?.getValidationMessage?.( errors );
+		if ( message ) {
+			return message;
+		}
 	}
 
 	if (
@@ -316,6 +329,18 @@ function getValidationMessage( errors ) {
 			'chartquill'
 		);
 	}
+	if ( errors.includes( LINE_RECIPE_ERROR_CODES.SPARKLINE_SINGLE_SERIES ) ) {
+		return __(
+			'A sparkline shows one series. Use a single-series dataset, or choose Line to compare several series.',
+			'chartquill'
+		);
+	}
+	if ( errors.includes( LINE_RECIPE_ERROR_CODES.SPARKLINE_TOO_FEW_VALUES ) ) {
+		return __(
+			'Add at least two values to show a sparkline trend.',
+			'chartquill'
+		);
+	}
 
 	if ( errors.includes( LINE_RECIPE_ERROR_CODES.DUPLICATE_X_SERIES ) ) {
 		return __(
@@ -442,6 +467,7 @@ function ChartPreview( {
 			mount,
 			render: ( { ownerDocument, width } ) =>
 				renderChartDocument( chartDocument, {
+					includeAdornment: true,
 					fallbackAriaLabel,
 					ownerDocument,
 					width,
@@ -451,7 +477,17 @@ function ChartPreview( {
 		return () => renderer.destroy();
 	}, [ chartDocument, extensionVersion, fallbackAriaLabel ] );
 
-	return <div className="chartquill-chart__plot" ref={ mountRef } />;
+	return (
+		<div
+			className="chartquill-chart__plot"
+			ref={ mountRef }
+			data-chartquill-compact={
+				isCompactChartDocument( chartDocument )
+					? 'sparkline'
+					: undefined
+			}
+		/>
+	);
 }
 
 function EditorControlExtensions( { group, ...props } ) {
@@ -596,9 +632,8 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 	const [ extensionVersion, setExtensionVersion ] = useState( () =>
 		getRecipeModeExtensionVersion()
 	);
-	const [ , setChartSubtypeRegistryVersion ] = useState( () =>
-		getChartSubtypeRegistryVersion()
-	);
+	const [ chartSubtypeRegistryVersion, setChartSubtypeRegistryVersion ] =
+		useState( () => getChartSubtypeRegistryVersion() );
 	const [ presentationExtensionVersion, setPresentationExtensionVersion ] =
 		useState( () => getPresentationExtensionVersion() );
 	const dataSignature = JSON.stringify( chartDocument.data );
@@ -687,6 +722,30 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 		() => subscribeChartSubtypes( setChartSubtypeRegistryVersion ),
 		[]
 	);
+	useEffect( () => {
+		const subtypeId = attributes.chartSetupSubtype;
+
+		if ( ! subtypeId ) {
+			return;
+		}
+
+		const subtype = getChartSubtype( subtypeId );
+
+		if ( ! subtype?.available || ! subtype.createDocument ) {
+			return;
+		}
+
+		setAttributes( {
+			chartDocument: subtype.createDocument(),
+			chartSetupFamily: '',
+			chartSetupSubtype: '',
+			chartTag: '',
+		} );
+	}, [
+		attributes.chartSetupSubtype,
+		chartSubtypeRegistryVersion,
+		setAttributes,
+	] );
 	useEffect(
 		() =>
 			subscribePresentationExtensions( setPresentationExtensionVersion ),
@@ -943,7 +1002,9 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 			);
 
 			if ( ! prepared.valid ) {
-				setDataError( getValidationMessage( prepared.errors ) );
+				setDataError(
+					getValidationMessage( prepared.errors, chartDocument )
+				);
 				return false;
 			}
 
@@ -990,6 +1051,12 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 	const recipeId = chartDocument.recipe.id;
 	const recipeVersion = chartDocument.recipe.version;
 	const mode = chartDocument.recipe.options.mode;
+	const compact = isCompactChartDocument( chartDocument );
+	const modeMetadata = getRecipeModeExtension(
+		chartDocument.recipe.id,
+		chartDocument.recipe.version,
+		mode
+	)?.metadata;
 	const chartFamilies = getChartFamilies();
 	const chartSubtypes = getChartSubtypes( recipeId );
 	const activeSubtype = getChartSubtypeForDocument( chartDocument );
@@ -1050,7 +1117,10 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 		recipeId,
 		chartDocument.recipe.options.mode
 	);
-	const validationMessage = getValidationMessage( validation.errors );
+	const validationMessage = getValidationMessage(
+		validation.errors,
+		chartDocument
+	);
 	const isSampleChart = isSampleChartDocument( chartDocument );
 	let valueLabel = __( 'Show value labels', 'chartquill' );
 	let xColumnLabel = __( 'Category column', 'chartquill' );
@@ -1068,6 +1138,8 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 		xColumnLabel = __( 'Horizontal-axis column', 'chartquill' );
 	} else if ( recipeId === 'histogram' ) {
 		xColumnLabel = __( 'Numeric value column', 'chartquill' );
+	} else if ( recipeId === 'heatmap' && mode === 'calendar' ) {
+		xColumnLabel = __( 'Date column', 'chartquill' );
 	} else if ( recipeId === 'heatmap' ) {
 		xColumnLabel = __( 'Column category', 'chartquill' );
 		valueColumnLabel = __( 'Row category', 'chartquill' );
@@ -1220,6 +1292,7 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 								}
 								if (
 									recipeId === 'heatmap' &&
+									mode !== 'calendar' &&
 									x === chartDocument.encoding.y
 								) {
 									changes.y = columnOptions.find(
@@ -1232,19 +1305,22 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 						/>
-						{ recipeId !== 'histogram' && (
-							<SelectControl
-								label={ valueColumnLabel }
-								value={ chartDocument.encoding.y }
-								options={ valueColumnOptions }
-								onChange={ ( y ) =>
-									updateSection( 'encoding', { y } )
-								}
-								disabled={ valueColumnOptions.length === 0 }
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-						) }
+						{ recipeId !== 'histogram' &&
+							! (
+								recipeId === 'heatmap' && mode === 'calendar'
+							) && (
+								<SelectControl
+									label={ valueColumnLabel }
+									value={ chartDocument.encoding.y }
+									options={ valueColumnOptions }
+									onChange={ ( y ) =>
+										updateSection( 'encoding', { y } )
+									}
+									disabled={ valueColumnOptions.length === 0 }
+									__next40pxDefaultSize
+									__nextHasNoMarginBottom
+								/>
+							) }
 						{ recipeId === 'heatmap' && (
 							<SelectControl
 								label={ __( 'Color value', 'chartquill' ) }
@@ -1448,6 +1524,14 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 						) }
 					</InspectorSection>
 					<InspectorSection title={ __( 'Layout', 'chartquill' ) }>
+						{ compact && (
+							<p>
+								{ __(
+									'Compact charts omit axes and a grid. Explain the measure, period and scale in the summary, and add a linked data table when readers need the full values without JavaScript.',
+									'chartquill'
+								) }
+							</p>
+						) }
 						<SelectControl
 							label={ __( 'Chart height', 'chartquill' ) }
 							value={ presentation.height }
@@ -1475,7 +1559,7 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 						/>
-						{ seriesColors && (
+						{ seriesColors && ! compact && (
 							<SelectControl
 								label={ __( 'Legend position', 'chartquill' ) }
 								value={ presentation.legendPosition }
@@ -1505,9 +1589,14 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 					</InspectorSection>
 					<InspectorSection title={ __( 'Marks', 'chartquill' ) }>
 						{ recipeId === 'bar' &&
-							! [ 'dot', 'lollipop', 'bullet' ].includes(
-								mode
-							) && (
+							! [
+								'dot',
+								'lollipop',
+								'bullet',
+								'sparkline-bullet',
+								'sparkline-progress',
+								'dumbbell',
+							].includes( mode ) && (
 								<>
 									<SelectControl
 										label={ __(
@@ -1585,64 +1674,88 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 									/>
 								</>
 							) }
-						{ recipeId === 'line' && mode === 'line' && (
-							<>
-								<SelectControl
-									label={ __( 'Line shape', 'chartquill' ) }
-									value={ presentation.lineCurve }
-									options={ [
-										{
-											label: __( 'Linear', 'chartquill' ),
-											value: 'linear',
-										},
-										{
-											label: __( 'Step', 'chartquill' ),
-											value: 'step',
-										},
-										{
-											label: __( 'Smooth', 'chartquill' ),
-											value: 'monotone-x',
-										},
-									] }
-									onChange={ ( lineCurve ) =>
-										updateSection( 'presentation', {
-											lineCurve,
-										} )
-									}
-									__next40pxDefaultSize
-									__nextHasNoMarginBottom
-								/>
-								<SelectControl
-									label={ __( 'Line weight', 'chartquill' ) }
-									value={ presentation.lineWidth }
-									options={ [
-										{
-											label: __( 'Thin', 'chartquill' ),
-											value: 'thin',
-										},
-										{
-											label: __(
-												'Regular',
-												'chartquill'
-											),
-											value: 'regular',
-										},
-										{
-											label: __( 'Bold', 'chartquill' ),
-											value: 'bold',
-										},
-									] }
-									onChange={ ( lineWidth ) =>
-										updateSection( 'presentation', {
-											lineWidth,
-										} )
-									}
-									__next40pxDefaultSize
-									__nextHasNoMarginBottom
-								/>
-							</>
-						) }
+						{ recipeId === 'line' &&
+							( [ 'line', 'sparkline' ].includes( mode ) ||
+								modeMetadata?.supportsLineAppearance ) && (
+								<>
+									<SelectControl
+										label={ __(
+											'Line shape',
+											'chartquill'
+										) }
+										value={ presentation.lineCurve }
+										options={ [
+											{
+												label: __(
+													'Linear',
+													'chartquill'
+												),
+												value: 'linear',
+											},
+											{
+												label: __(
+													'Step',
+													'chartquill'
+												),
+												value: 'step',
+											},
+											{
+												label: __(
+													'Smooth',
+													'chartquill'
+												),
+												value: 'monotone-x',
+											},
+										] }
+										onChange={ ( lineCurve ) =>
+											updateSection( 'presentation', {
+												lineCurve,
+											} )
+										}
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+									<SelectControl
+										label={ __(
+											'Line weight',
+											'chartquill'
+										) }
+										value={ presentation.lineWidth }
+										options={ [
+											{
+												label: __(
+													'Thin',
+													'chartquill'
+												),
+												value: 'thin',
+											},
+											{
+												label: __(
+													'Regular',
+													'chartquill'
+												),
+												value: 'regular',
+											},
+											{
+												label: __(
+													'Bold',
+													'chartquill'
+												),
+												value: 'bold',
+											},
+										] }
+										onChange={ ( lineWidth ) =>
+											updateSection( 'presentation', {
+												lineWidth,
+											} )
+										}
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+								</>
+							) }
 						{ ( [ 'line', 'scatter' ].includes( recipeId ) ||
+							modeMetadata?.supportsPointAppearance ||
 							( recipeId === 'bar' &&
 								[ 'dot', 'lollipop' ].includes( mode ) ) ) && (
 							<SelectControl
@@ -1684,30 +1797,35 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 								__nextHasNoMarginBottom
 							/>
 						) }
-						{ ! [ 'pie', 'heatmap' ].includes( recipeId ) && (
-							<ToggleControl
-								label={ __( 'Show chart grid', 'chartquill' ) }
-								checked={ presentation.showGrid }
-								onChange={ ( showGrid ) =>
-									updateSection( 'presentation', {
-										showGrid,
-									} )
-								}
-								__nextHasNoMarginBottom
-							/>
-						) }
-						{ ! [ 'histogram', 'heatmap' ].includes( recipeId ) && (
-							<ToggleControl
-								label={ valueLabel }
-								checked={ presentation.showValues }
-								onChange={ ( showValues ) =>
-									updateSection( 'presentation', {
-										showValues,
-									} )
-								}
-								__nextHasNoMarginBottom
-							/>
-						) }
+						{ ! [ 'pie', 'heatmap' ].includes( recipeId ) &&
+							! compact && (
+								<ToggleControl
+									label={ __(
+										'Show chart grid',
+										'chartquill'
+									) }
+									checked={ presentation.showGrid }
+									onChange={ ( showGrid ) =>
+										updateSection( 'presentation', {
+											showGrid,
+										} )
+									}
+									__nextHasNoMarginBottom
+								/>
+							) }
+						{ ! [ 'histogram', 'heatmap' ].includes( recipeId ) &&
+							! compact && (
+								<ToggleControl
+									label={ valueLabel }
+									checked={ presentation.showValues }
+									onChange={ ( showValues ) =>
+										updateSection( 'presentation', {
+											showValues,
+										} )
+									}
+									__nextHasNoMarginBottom
+								/>
+							) }
 						{ recipeId === 'pie' &&
 							mode === 'pie' &&
 							presentation.showValues && (
@@ -1780,130 +1898,155 @@ function ChartEditor( { attributes, clientId, setAttributes } ) {
 						setAttributes={ setAttributes }
 					/>
 				</PanelBody>
-				<PanelBody
-					title={ __( 'Analysis', 'chartquill' ) }
-					initialOpen={ false }
-				>
-					<InspectorSection
-						isFirst
-						title={ __( 'Axes and order', 'chartquill' ) }
+				{ ( ! compact || getEditorControlExtensions().length > 0 ) && (
+					<PanelBody
+						title={ __( 'Analysis', 'chartquill' ) }
+						initialOpen={ false }
 					>
-						{ recipeId !== 'pie' && (
-							<>
-								<SelectControl
-									label={ __(
-										'Horizontal-axis ticks',
-										'chartquill'
-									) }
-									value={ scales.x.tickDensity }
-									options={ [
-										{
-											label: __(
-												'Automatic',
+						{ ! compact && (
+							<InspectorSection
+								isFirst
+								title={ __( 'Axes and order', 'chartquill' ) }
+							>
+								{ recipeId !== 'pie' && ! compact && (
+									<>
+										<SelectControl
+											label={ __(
+												'Horizontal-axis ticks',
 												'chartquill'
-											),
-											value: 'auto',
-										},
-										{
-											label: __( 'Sparse', 'chartquill' ),
-											value: 'sparse',
-										},
-										{
-											label: __( 'Dense', 'chartquill' ),
-											value: 'dense',
-										},
-									] }
-									onChange={ ( tickDensity ) =>
-										updateSection( 'scales', {
-											x: { ...scales.x, tickDensity },
-										} )
-									}
-									__next40pxDefaultSize
-									__nextHasNoMarginBottom
-								/>
-								<SelectControl
-									label={ __(
-										'Vertical-axis ticks',
-										'chartquill'
-									) }
-									value={ scales.y.tickDensity }
-									options={ [
-										{
-											label: __(
-												'Automatic',
+											) }
+											value={ scales.x.tickDensity }
+											options={ [
+												{
+													label: __(
+														'Automatic',
+														'chartquill'
+													),
+													value: 'auto',
+												},
+												{
+													label: __(
+														'Sparse',
+														'chartquill'
+													),
+													value: 'sparse',
+												},
+												{
+													label: __(
+														'Dense',
+														'chartquill'
+													),
+													value: 'dense',
+												},
+											] }
+											onChange={ ( tickDensity ) =>
+												updateSection( 'scales', {
+													x: {
+														...scales.x,
+														tickDensity,
+													},
+												} )
+											}
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+										/>
+										<SelectControl
+											label={ __(
+												'Vertical-axis ticks',
 												'chartquill'
-											),
-											value: 'auto',
-										},
-										{
-											label: __( 'Sparse', 'chartquill' ),
-											value: 'sparse',
-										},
-										{
-											label: __( 'Dense', 'chartquill' ),
-											value: 'dense',
-										},
-									] }
-									onChange={ ( tickDensity ) =>
-										updateSection( 'scales', {
-											y: { ...scales.y, tickDensity },
-										} )
-									}
-									__next40pxDefaultSize
-									__nextHasNoMarginBottom
-								/>
-							</>
+											) }
+											value={ scales.y.tickDensity }
+											options={ [
+												{
+													label: __(
+														'Automatic',
+														'chartquill'
+													),
+													value: 'auto',
+												},
+												{
+													label: __(
+														'Sparse',
+														'chartquill'
+													),
+													value: 'sparse',
+												},
+												{
+													label: __(
+														'Dense',
+														'chartquill'
+													),
+													value: 'dense',
+												},
+											] }
+											onChange={ ( tickDensity ) =>
+												updateSection( 'scales', {
+													y: {
+														...scales.y,
+														tickDensity,
+													},
+												} )
+											}
+											__next40pxDefaultSize
+											__nextHasNoMarginBottom
+										/>
+									</>
+								) }
+								{ [ 'bar', 'pie' ].includes( recipeId ) && (
+									<SelectControl
+										label={ __(
+											'Category order',
+											'chartquill'
+										) }
+										value={ transforms.categoryOrder }
+										options={ [
+											{
+												label: __(
+													'Original data order',
+													'chartquill'
+												),
+												value: 'original',
+											},
+											{
+												label: __(
+													'Alphabetical',
+													'chartquill'
+												),
+												value: 'alphabetical',
+											},
+											{
+												label: __(
+													'Value: low to high',
+													'chartquill'
+												),
+												value: 'value-ascending',
+											},
+											{
+												label: __(
+													'Value: high to low',
+													'chartquill'
+												),
+												value: 'value-descending',
+											},
+										] }
+										onChange={ ( categoryOrder ) =>
+											updateSection( 'transforms', {
+												categoryOrder,
+											} )
+										}
+										__next40pxDefaultSize
+										__nextHasNoMarginBottom
+									/>
+								) }
+							</InspectorSection>
 						) }
-						{ [ 'bar', 'pie' ].includes( recipeId ) && (
-							<SelectControl
-								label={ __( 'Category order', 'chartquill' ) }
-								value={ transforms.categoryOrder }
-								options={ [
-									{
-										label: __(
-											'Original data order',
-											'chartquill'
-										),
-										value: 'original',
-									},
-									{
-										label: __(
-											'Alphabetical',
-											'chartquill'
-										),
-										value: 'alphabetical',
-									},
-									{
-										label: __(
-											'Value: low to high',
-											'chartquill'
-										),
-										value: 'value-ascending',
-									},
-									{
-										label: __(
-											'Value: high to low',
-											'chartquill'
-										),
-										value: 'value-descending',
-									},
-								] }
-								onChange={ ( categoryOrder ) =>
-									updateSection( 'transforms', {
-										categoryOrder,
-									} )
-								}
-								__next40pxDefaultSize
-								__nextHasNoMarginBottom
-							/>
-						) }
-					</InspectorSection>
-					<EditorControlExtensions
-						group="analysis"
-						attributes={ attributes }
-						setAttributes={ setAttributes }
-					/>
-				</PanelBody>
+						<EditorControlExtensions
+							group="analysis"
+							attributes={ attributes }
+							setAttributes={ setAttributes }
+						/>
+					</PanelBody>
+				) }
 				<PanelBody
 					title={ __( 'Connections', 'chartquill' ) }
 					initialOpen={ false }

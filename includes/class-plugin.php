@@ -21,11 +21,14 @@ final class Plugin {
 	public static function boot(): void {
 		add_action( 'init', array( self::class, 'register_blocks' ) );
 		add_action( 'admin_init', array( Plugin_Settings::class, 'register_settings' ) );
+		add_action( 'admin_post_chartquill_reset_defaults', array( Plugin_Settings::class, 'handle_reset' ) );
 		add_action( 'admin_menu', array( Admin_Home::class, 'add_menu_page' ), 9 );
 		add_action( 'admin_menu', array( Plugin_Settings::class, 'add_menu_page' ), 10 );
+		add_action( 'admin_menu', array( Plugin_Settings::class, 'order_menu' ), PHP_INT_MAX );
 		add_action( 'admin_enqueue_scripts', array( Admin_Home::class, 'enqueue_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( Plugin_Settings::class, 'enqueue_assets' ) );
 		add_action( 'init', array( Patterns::class, 'register' ) );
+		Activation_Journey::boot();
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor_settings' ) );
 		add_filter( 'block_categories_all', array( self::class, 'register_block_category' ) );
 		add_filter( 'default_content', array( self::class, 'add_onboarding_default_content' ), 10, 2 );
@@ -108,15 +111,22 @@ final class Plugin {
 			return $content;
 		}
 
-		$family = self::get_editor_start_family();
-		if ( '' === $family ) {
+		$example = self::get_editor_start_example();
+		$family  = self::get_editor_start_family();
+		if ( '' === $family && '' === $example ) {
 			return $content;
 		}
+
+		$attributes = '' !== $example
+			? array(
+				'chartSetupSubtype' => Admin_Home::get_example_subtype( $example ),
+			)
+			: array( 'chartSetupFamily' => $family );
 
 		return serialize_block(
 			array(
 				'blockName'    => 'chartquill/chart',
-				'attrs'        => array( 'chartSetupFamily' => $family ),
+				'attrs'        => $attributes,
 				'innerBlocks'  => array(),
 				'innerHTML'    => '',
 				'innerContent' => array(),
@@ -128,6 +138,10 @@ final class Plugin {
 	 * Return a requested first-chart family only on a new editor screen.
 	 */
 	public static function get_editor_start_family(): string {
+		if ( '' !== self::get_editor_start_example() ) {
+			return '';
+		}
+
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return '';
 		}
@@ -148,6 +162,30 @@ final class Plugin {
 		}
 
 		return Admin_Home::normalize_chart_family( $requested_family );
+	}
+
+	/** Return a requested worked example only on a new editor screen. */
+	public static function get_editor_start_example(): string {
+		if ( ! function_exists( 'get_current_screen' ) ) {
+			return '';
+		}
+
+		$screen = get_current_screen();
+		if ( null === $screen || 'post' !== $screen->base || 'add' !== $screen->action ) {
+			return '';
+		}
+
+		// This read-only query parameter changes no server-side state.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$requested_example = isset( $_GET['chartquill_example'] ) && is_string( $_GET['chartquill_example'] )
+			? sanitize_key( wp_unslash( $_GET['chartquill_example'] ) )
+			: '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		if ( '' === $requested_example ) {
+			return '';
+		}
+
+		return Admin_Home::normalize_chart_example( $requested_example );
 	}
 
 	/**

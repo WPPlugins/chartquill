@@ -12,6 +12,7 @@ import {
 	getResponsivePlotMargins,
 } from '../responsive';
 import {
+	formatPercentage,
 	formatValue as formatSharedValue,
 	getSeriesPalette,
 	sortRowsByCategory,
@@ -88,6 +89,16 @@ function getGroupedTooltip( row, document ) {
 		row.category,
 		row.series,
 		formatValue( row.value, document.content.unit, document.formatting )
+	);
+}
+
+function getFunnelTooltip( row, document, firstValue ) {
+	return sprintf(
+		/* translators: 1: stage label, 2: formatted stage value, 3: percentage of the first stage. */
+		__( '%1$s: %2$s · %3$s of first stage', 'chartquill' ),
+		row.category,
+		formatValue( row.value, document.content.unit, document.formatting ),
+		formatPercentage( row.value / firstValue )
 	);
 }
 
@@ -376,6 +387,78 @@ function compileHorizontal( {
 	return options;
 }
 
+function compileFunnel( { Plot, document, data, xColumn, width } ) {
+	const maximumValue = Math.max( ...data.map( ( row ) => row.value ) );
+	const firstValue = data[ 0 ].value;
+	const longestCategory = data.reduce(
+		( longest, row ) => Math.max( longest, String( row.category ).length ),
+		0
+	);
+	const margins = getResponsivePlotMargins( width, {
+		horizontal: true,
+		longestLabel: longestCategory,
+	} );
+	const marks = [
+		Plot.barX( data, {
+			x1: ( row ) => -row.value / 2,
+			x2: ( row ) => row.value / 2,
+			y: 'category',
+			fill: ( row ) =>
+				resolveMarkColor(
+					document,
+					{ key: row.markKey, value: row.value },
+					getBarColor( document )
+				),
+			fillOpacity: ( row ) => 0.56 + 0.44 * ( row.value / maximumValue ),
+			insetTop: 2,
+			insetBottom: 2,
+			rx: getBarRadius( document.presentation ),
+			title: ( row ) => getFunnelTooltip( row, document, firstValue ),
+			tip: true,
+		} ),
+	];
+
+	if ( document.presentation.showValues ) {
+		marks.push(
+			Plot.text( data, {
+				x: 0,
+				y: 'category',
+				text: ( row ) =>
+					sprintf(
+						/* translators: 1: formatted stage value, 2: percentage of the first stage. */
+						__( '%1$s · %2$s', 'chartquill' ),
+						formatValue(
+							row.value,
+							document.content.unit,
+							document.formatting
+						),
+						formatPercentage( row.value / firstValue )
+					),
+				fill: 'white',
+				fontWeight: 700,
+			} )
+		);
+	}
+
+	return {
+		width,
+		height: Math.max( 280, Math.min( 620, data.length * 58 + 92 ) ),
+		marginTop: margins.marginTop,
+		marginRight: 24,
+		marginBottom: 28,
+		marginLeft: margins.marginLeft,
+		x: {
+			axis: null,
+			domain: [ -maximumValue / 2, maximumValue / 2 ],
+		},
+		y: {
+			label: xColumn.label,
+			domain: data.map( ( row ) => row.category ),
+		},
+		marks,
+	};
+}
+
 export function validateBarRecipe( document ) {
 	const errors = [];
 	const isMultiSeries = [
@@ -383,6 +466,7 @@ export function validateBarRecipe( document ) {
 		'stacked',
 		'normalized',
 		'diverging',
+		'dumbbell',
 	].includes( document?.recipe?.options?.mode );
 	const categoryColumn = getColumn( document, document?.encoding?.x );
 	const valueColumn = getColumn( document, document?.encoding?.y );
@@ -457,7 +541,7 @@ export function validateBarRecipe( document ) {
 	}
 
 	if (
-		[ 'stacked', 'normalized' ].includes(
+		[ 'stacked', 'normalized', 'funnel' ].includes(
 			document?.recipe?.options?.mode
 		) &&
 		valueColumn?.type === 'number'
@@ -530,7 +614,10 @@ export function compileBarRecipe( {
 				Number.isFinite( row.value ) &&
 				( ! isGrouped || row.series )
 		);
-	const data = sortRowsByCategory( convertedData, document );
+	const data =
+		document.recipe.options.mode === 'funnel'
+			? convertedData
+			: sortRowsByCategory( convertedData, document );
 
 	if ( ! data.length ) {
 		return null;
@@ -550,18 +637,31 @@ export function compileBarRecipe( {
 		seriesDomain,
 		width,
 	};
-	const plotOptions =
-		document.recipe.options.orientation === 'horizontal'
-			? compileHorizontal( orientationOptions )
-			: compileVertical( orientationOptions );
+	let plotOptions;
+
+	if ( document.recipe.options.mode === 'funnel' ) {
+		plotOptions = compileFunnel( orientationOptions );
+	} else if ( document.recipe.options.orientation === 'horizontal' ) {
+		plotOptions = compileHorizontal( orientationOptions );
+	} else {
+		plotOptions = compileVertical( orientationOptions );
+	}
+	let valueDetails;
+	if ( document.recipe.options.mode === 'funnel' ) {
+		valueDetails = data.map( ( row ) =>
+			getFunnelTooltip( row, document, data[ 0 ].value )
+		);
+	} else if ( isGrouped ) {
+		valueDetails = data.map( ( row ) =>
+			getGroupedTooltip( row, document )
+		);
+	} else {
+		valueDetails = data.map( ( row ) => getSingleTooltip( row, document ) );
+	}
 
 	return {
 		...plotOptions,
-		chartquillValueDetails: data.map( ( row ) =>
-			isGrouped
-				? getGroupedTooltip( row, document )
-				: getSingleTooltip( row, document )
-		),
+		chartquillValueDetails: valueDetails,
 		chartquillLegend: isGrouped
 			? getGroupedLegend(
 					seriesDomain,
@@ -590,7 +690,7 @@ function getModeExtension( recipe ) {
 
 function compile( context ) {
 	if (
-		[ 'single', 'grouped', 'dot', 'lollipop' ].includes(
+		[ 'single', 'grouped', 'dot', 'lollipop', 'funnel' ].includes(
 			context.document?.recipe?.options?.mode
 		)
 	) {
@@ -618,9 +718,9 @@ export const barRecipe = Object.freeze( {
 	version: 1,
 	supports: ( recipe ) =>
 		[ 'vertical', 'horizontal' ].includes( recipe.options.orientation ) &&
-		( ! [ 'dot', 'lollipop' ].includes( recipe.options.mode ) ||
+		( ! [ 'dot', 'lollipop', 'funnel' ].includes( recipe.options.mode ) ||
 			recipe.options.orientation === 'horizontal' ) &&
-		( [ 'single', 'grouped', 'dot', 'lollipop' ].includes(
+		( [ 'single', 'grouped', 'dot', 'lollipop', 'funnel' ].includes(
 			recipe.options.mode
 		) ||
 			hasRecipeModeExtension(

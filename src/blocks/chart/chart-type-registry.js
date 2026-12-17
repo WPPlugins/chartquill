@@ -5,8 +5,11 @@ import {
 	boxPlotIcon,
 	bulletChartIcon,
 	bubbleChartIcon,
+	calendarHeatmapIcon,
 	divergingBarIcon,
 	dotPlotIcon,
+	dumbbellChartIcon,
+	funnelChartIcon,
 	donutChartIcon,
 	groupedHorizontalBarIcon,
 	groupedVerticalBarIcon,
@@ -18,6 +21,9 @@ import {
 	pieChartIcon,
 	scatterPlotIcon,
 	scatterTrendLineIcon,
+	slopeChartIcon,
+	smallMultiplesIcon,
+	sparklineIcon,
 	stackedHorizontalBarIcon,
 	stackedVerticalBarIcon,
 	waterfallIcon,
@@ -97,6 +103,24 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 			} ),
 		} ),
 		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: false,
+	} ),
+	Object.freeze( {
+		id: 'calendar-heatmap',
+		familyId: 'heatmap',
+		icon: calendarHeatmapIcon,
+		title: () => __( 'Calendar heatmap', 'chartquill' ),
+		description: () =>
+			__(
+				'Show daily intensity across weeks and weekdays.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'heatmap',
+			version: 1,
+			options: Object.freeze( { mode: 'calendar' } ),
+		} ),
+		matchOptions: Object.freeze( [ 'mode' ] ),
 		premium: false,
 	} ),
 	Object.freeze( {
@@ -194,6 +218,45 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 		} ),
 		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
 		premium: false,
+	} ),
+	Object.freeze( {
+		id: 'funnel-chart',
+		familyId: 'bar',
+		icon: funnelChartIcon,
+		title: () => __( 'Funnel chart', 'chartquill' ),
+		description: () =>
+			__(
+				'Show how a total narrows through ordered stages.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'bar',
+			version: 1,
+			options: Object.freeze( {
+				orientation: 'horizontal',
+				mode: 'funnel',
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: false,
+	} ),
+	Object.freeze( {
+		id: 'dumbbell-chart',
+		familyId: 'bar',
+		icon: dumbbellChartIcon,
+		title: () => __( 'Dumbbell chart', 'chartquill' ),
+		description: () =>
+			__( 'Compare two values across several categories.', 'chartquill' ),
+		recipe: Object.freeze( {
+			id: 'bar',
+			version: 1,
+			options: Object.freeze( {
+				orientation: 'horizontal',
+				mode: 'dumbbell',
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'orientation', 'mode' ] ),
+		premium: true,
 	} ),
 	Object.freeze( {
 		id: 'stacked-vertical-bar',
@@ -366,6 +429,28 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 		premium: false,
 	} ),
 	Object.freeze( {
+		id: 'line-sparkline',
+		familyId: 'line',
+		icon: sparklineIcon,
+		title: () => __( 'Line sparkline', 'chartquill' ),
+		description: () =>
+			__(
+				'Show one compact trend without axes or a grid.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'line',
+			version: 1,
+			options: Object.freeze( {
+				mode: 'sparkline',
+				xScale: 'auto',
+				showPoints: false,
+			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'mode' ] ),
+		premium: false,
+	} ),
+	Object.freeze( {
 		id: 'area-chart',
 		familyId: 'line',
 		icon: areaChartIcon,
@@ -380,6 +465,39 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 				xScale: 'auto',
 				showPoints: false,
 			} ),
+		} ),
+		matchOptions: Object.freeze( [ 'mode' ] ),
+		premium: true,
+	} ),
+	Object.freeze( {
+		id: 'small-multiples-line',
+		familyId: 'line',
+		icon: smallMultiplesIcon,
+		title: () => __( 'Small multiples', 'chartquill' ),
+		description: () =>
+			__( 'Give each series its own aligned trend panel.', 'chartquill' ),
+		recipe: Object.freeze( {
+			id: 'line',
+			version: 1,
+			options: Object.freeze( { mode: 'small-multiples' } ),
+		} ),
+		matchOptions: Object.freeze( [ 'mode' ] ),
+		premium: true,
+	} ),
+	Object.freeze( {
+		id: 'slope-chart',
+		familyId: 'line',
+		icon: slopeChartIcon,
+		title: () => __( 'Slope chart', 'chartquill' ),
+		description: () =>
+			__(
+				'Show before-and-after change for several series.',
+				'chartquill'
+			),
+		recipe: Object.freeze( {
+			id: 'line',
+			version: 1,
+			options: Object.freeze( { mode: 'slope' } ),
 		} ),
 		matchOptions: Object.freeze( [ 'mode' ] ),
 		premium: true,
@@ -519,18 +637,33 @@ const SUBTYPE_DEFINITIONS = Object.freeze( [
 ] );
 
 function createRegistryState() {
-	return { documentFactories: new Map(), listeners: new Set(), version: 0 };
+	return {
+		documentFactories: new Map(),
+		definitions: new Map(),
+		listeners: new Set(),
+		version: 0,
+	};
 }
 
 function getRegistryState() {
 	if ( ! globalThis[ REGISTRY_SYMBOL ] ) {
 		globalThis[ REGISTRY_SYMBOL ] = createRegistryState();
 	}
+	globalThis[ REGISTRY_SYMBOL ].definitions ||= new Map();
 	return globalThis[ REGISTRY_SYMBOL ];
 }
 
 function getDefinition( subtypeId ) {
-	return SUBTYPE_DEFINITIONS.find( ( subtype ) => subtype.id === subtypeId );
+	return getDefinitions().find( ( subtype ) => subtype.id === subtypeId );
+}
+
+function getDefinitions() {
+	return [
+		...SUBTYPE_DEFINITIONS,
+		...Array.from( getRegistryState().definitions.values() ).map(
+			( entry ) => entry.definition
+		),
+	];
 }
 
 function resolveFamily( definition ) {
@@ -573,9 +706,9 @@ export function getChartFamilyDefinition( familyId ) {
 }
 
 export function getChartSubtypes( familyId ) {
-	return SUBTYPE_DEFINITIONS.filter(
-		( subtype ) => ! familyId || subtype.familyId === familyId
-	).map( resolveSubtype );
+	return getDefinitions()
+		.filter( ( subtype ) => ! familyId || subtype.familyId === familyId )
+		.map( resolveSubtype );
 }
 
 export function getChartSubtype( subtypeId ) {
@@ -588,7 +721,7 @@ export function getChartSubtypeForDocument( document ) {
 	if ( ! recipe ) {
 		return null;
 	}
-	const definition = SUBTYPE_DEFINITIONS.find(
+	const definition = getDefinitions().find(
 		( subtype ) =>
 			subtype.recipe.id === recipe.id &&
 			subtype.recipe.version === ( recipe.version || 1 ) &&
@@ -627,6 +760,57 @@ export function registerChartSubtypeDocument( subtypeId, factory ) {
 		}
 		state.documentFactories.delete( subtypeId );
 		notifySubscribers( state );
+	};
+}
+
+/**
+ * Register bundle-owned metadata without shipping it in the common bundle.
+ *
+ * @param {Object} definition Subtype metadata supplied by the owning bundle.
+ */
+export function registerChartSubtypeDefinition( definition ) {
+	if (
+		typeof definition?.id !== 'string' ||
+		! /^[a-z][a-z0-9-]*$/.test( definition.id ) ||
+		! getChartFamilyDefinition( definition.familyId ) ||
+		typeof definition.title !== 'function' ||
+		typeof definition.description !== 'function' ||
+		! definition.recipe?.options ||
+		definition.recipe.id !== definition.familyId ||
+		definition.recipe.version !== 1 ||
+		! Array.isArray( definition.matchOptions ) ||
+		! definition.matchOptions.length ||
+		definition.matchOptions.some(
+			( key ) =>
+				typeof key !== 'string' ||
+				! Object.hasOwn( definition.recipe.options, key )
+		) ||
+		SUBTYPE_DEFINITIONS.some( ( item ) => item.id === definition.id )
+	) {
+		throw new TypeError( 'Invalid chart subtype definition.' );
+	}
+	const state = getRegistryState();
+	const registration = Symbol( definition.id );
+	state.definitions.set( definition.id, {
+		definition: Object.freeze( {
+			...definition,
+			matchOptions: Object.freeze( [ ...definition.matchOptions ] ),
+			recipe: Object.freeze( {
+				...definition.recipe,
+				options: Object.freeze( { ...definition.recipe.options } ),
+			} ),
+		} ),
+		registration,
+	} );
+	notifySubscribers( state );
+	return () => {
+		if (
+			state.definitions.get( definition.id )?.registration ===
+			registration
+		) {
+			state.definitions.delete( definition.id );
+			notifySubscribers( state );
+		}
 	};
 }
 

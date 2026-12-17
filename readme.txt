@@ -2,23 +2,25 @@
 Contributors: dgwyer, wpgoplugins
 Tags: chart, chart block, chart builder, data visualization, graph
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.3.3
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Build responsive WordPress charts with CSV import, 11 free styles, bold line weights, direct pie labels, linked tables, and local rendering.
+Build responsive WordPress charts with CSV import, sparklines, funnel and calendar views, linked tables, and local rendering.
 
 == Description ==
 
 ChartQuill is a flexible chart plugin and chart builder for the WordPress block
-editor. Create responsive bar, line, pie, scatter, histogram, and heatmap
+editor. Create responsive bar, funnel, line, pie, scatter, histogram, and
+matrix or calendar heatmap
 charts from data entered directly, pasted from a spreadsheet, or imported from
 a local CSV/TSV file, without leaving Gutenberg.
 
 Free line charts include thin, regular, and bold line weights so trends remain
-clear in different layouts. Free pie charts can place direct percentage or
+clear in different layouts. Use a free Line sparkline to keep a compact trend
+beside the figures in a report or article. Free pie charts can place direct percentage or
 formatted-value labels on slices, helping readers understand the composition
 without relying on a separate legend alone.
 
@@ -37,7 +39,8 @@ The free edition includes:
 * Vertical and horizontal single-series bar charts.
 * Vertical and horizontal grouped bar charts.
 * Dot plots and lollipop charts for precise, lightweight comparisons.
-* Line charts, scatter plots, histograms, heatmaps, and pie charts.
+* Funnel charts with explicit values and first-stage percentages.
+* Line charts and compact line sparklines, scatter plots, histograms, matrix and calendar heatmaps, and pie charts.
 * Common chart controls for number/date formats, ordering, legends, ticks,
   chart height, bar spacing/corners, line shape and weight, point size, and
   pie labels as percentages or formatted values.
@@ -71,12 +74,19 @@ helping the underlying information stay accessible and useful.
 
 [Explore ChartQuill Pro](https://wpgoplugins.com/plugins/chartquill/) for richer analysis, presentation, and publishing workflows.
 
-* Twelve professional chart styles, including stacked and 100% stacked bars, bullet charts, Likert, waterfall, area, trend, bubble, box plot, and donut charts.
+[View the live ChartQuill gallery](https://demo.wpgoplugins.com/chartquill/) to explore real Free and Pro charts, tables, and report layouts.
+
+* Fifteen full-size professional chart styles, including stacked and 100% stacked bars, bullet charts, Likert, waterfall, dumbbell, area, small multiples, slope, trend, bubble, box plot, and donut charts.
+* Compact area and column sparklines, positive/negative treatments, win/loss/draw blocks, stacked columns, and heat strips.
+* Discrete tick sparklines and compact box plots, with readable median, spread and outlier statistics.
+* Compact progress and target bars for current measures, plus optional latest values and period comparisons calculated from the chart's own data.
+* Editable business, finance, and activity report patterns using native WordPress columns. Keep each measure beside its history, without filling the page with full-size charts.
 * Deeper analysis with rolling averages, cumulative and indexed series, Top-N plus Other, uncertainty and confidence bands, mean and median overlays, log scales, explicit domains, and advanced histogram and heatmap controls.
 * Reusable brand palettes plus per-series, per-slice, per-mark, and conditional colours.
 * Editorial annotations with reference lines, shaded ranges, callouts, and direct labels.
 * A richer bubble-chart workflow with a four-sector starter, exact hover
   values, an independent size legend, and configurable direct labels.
+* Local SVG artwork and CSV data downloads for professional publishing workflows.
 * Branded report patterns and professional Editorial and Report table styles.
 * Non-destructive Pro charts that preserve their data and settings if a license is temporarily unavailable.
 
@@ -116,10 +126,15 @@ helping the underlying information stay accessible and useful.
 
 = Which chart styles are included? =
 
-Free includes vertical and horizontal single/grouped bars, dot plots, lollipop charts, line, scatter,
-histogram, heatmap, and pie. Pro adds stacked and 100% stacked bars in both
-orientations, bullet, diverging Likert, waterfall, area, trend, bubble, box
-plot, and donut styles.
+Free includes vertical and horizontal single/grouped bars, dot plots, lollipop
+charts, funnel, line, line sparklines, scatter, histogram, matrix and calendar
+heatmaps, and pie.
+Pro adds stacked and 100% stacked bars in both orientations, bullet, diverging
+Likert, waterfall, dumbbell, area, small multiples, slope, trend, bubble, box
+plot, and donut styles. Pro also includes compact area, signed area, columns,
+signed columns, win/loss/draw, stacked columns, heat strips, progress and target
+bars, discrete ticks and compact box plots, plus optional calculated latest
+values/comparisons for eligible histories and mixed-report patterns.
 
 = Does ChartQuill send chart data to another service? =
 
@@ -199,8 +214,27 @@ https://freemius.com/plugin/34550/chartquill/legal/eula/#refund_policy.
 
 == Changelog ==
 
+= 1.4.2 =
+* Added a free Line sparkline. Show a trend beside a key figure and let readers
+  explore the exact values with a keyboard or touch.
+* Added eleven Pro compact styles, including discrete ticks, heat strips and box plots.
+  Show the latest figure and compare it with an earlier period.
+* Added editable Business, Finance and Activity report layouts in Pro.
+* Improved narrow chart controls, heatmap labels and ordering, donut number formatting
+  and the order of waterfall stages.
+* Added a quick start on Home and a New Features page with examples and a link to the changelog.
+* Added a support summary containing basic technical details, with no private site or license information.
+* Added a confirmed reset for the default colour of new charts, preserving saved charts and the Pro brand palette.
+* Added Free funnel charts with ordered stages, exact values, and first-stage percentages.
+* Added Free calendar heatmaps with date validation, week layout, month cues, and exact value details.
+* Added Pro dumbbell, slope, and aligned line small-multiples chart styles.
+* Added Pro local SVG artwork and CSV data downloads.
+* Added editable examples, demo links and a milestone prompt on ChartQuill Home.
+* Fixed annual checkout links so the coupon matches the selected number of sites.
+
 = 1.3.3 =
-* Fixed an example chart summary and source credit that could remain after replacing starter rows. ChartQuill keeps any summary or credit you have edited.
+* Replacing sample data clears the example summary and source credit. ChartQuill
+  keeps summaries and sources you have edited.
 
 = 1.2.0 =
 * Added a permanent ChartQuill Home workspace with safe direct chart starters

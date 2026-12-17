@@ -91,6 +91,28 @@ export function resolveMarkColor( document, mark, fallback ) {
 	return color;
 }
 
+/**
+ * Bundle-owned, accessible additions for the editor preview only.
+ *
+ * @param {Object}   document      Chart document.
+ * @param {Document} ownerDocument Preview DOM document.
+ */
+export function createChartAdornment( document, ownerDocument ) {
+	let result = null;
+	getState().extensions.forEach( ( entry ) => {
+		if ( typeof entry.extension.createChartAdornment === 'function' ) {
+			const candidate = entry.extension.createChartAdornment( {
+				document,
+				ownerDocument,
+			} );
+			if ( candidate?.ownerDocument === ownerDocument ) {
+				result = candidate;
+			}
+		}
+	} );
+	return result;
+}
+
 function getFreeRenderingDocument( document ) {
 	return {
 		...document,

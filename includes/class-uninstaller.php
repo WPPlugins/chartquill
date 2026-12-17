@@ -16,5 +16,6 @@ final class Uninstaller {
 	/** Delete ChartQuill-owned options. */
 	public static function run(): void {
 		delete_option( Plugin_Settings::OPTION_NAME );
+		Activation_Journey::delete_all_metadata();
 	}
 }

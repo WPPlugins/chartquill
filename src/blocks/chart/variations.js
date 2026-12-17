@@ -172,6 +172,20 @@ function createBarDocument( orientation, mode = 'single', newChartDefaults ) {
 			'Development has the highest activity, shown with lightweight stems and markers.',
 			'chartquill'
 		);
+	} else if ( mode === 'funnel' ) {
+		document.data.rows = [
+			{ category: __( 'Website visits', 'chartquill' ), value: 12500 },
+			{ category: __( 'Product views', 'chartquill' ), value: 7200 },
+			{ category: __( 'Trial starts', 'chartquill' ), value: 3100 },
+			{ category: __( 'Purchases', 'chartquill' ), value: 1450 },
+		];
+		document.content.title = __( 'Customer journey funnel', 'chartquill' );
+		document.content.summary = __(
+			'Each stage shows how many people continued through the customer journey.',
+			'chartquill'
+		);
+		document.presentation.showGrid = false;
+		document.presentation.showValues = true;
 	}
 
 	return normalizeChartDocument( document );
@@ -254,6 +268,46 @@ function createLineDocument( newChartDefaults ) {
 		appearance: {
 			colorMode: 'series',
 			palette: 'chartquill-default',
+		},
+	} );
+}
+
+function createSparklineDocument( newChartDefaults ) {
+	return createRecipeDocument( {
+		newChartDefaults,
+		recipeId: 'line',
+		options: { mode: 'sparkline', xScale: 'auto', showPoints: false },
+		data: {
+			columns: [
+				{
+					id: 'week',
+					label: __( 'Week', 'chartquill' ),
+					type: 'number',
+				},
+				{
+					id: 'orders',
+					label: __( 'Orders', 'chartquill' ),
+					type: 'number',
+				},
+			],
+			rows: [ 24, 28, 25, 34, 31, 39, 36, 44, 42, 49, 46, 58 ].map(
+				( orders, index ) => ( { week: index + 1, orders } )
+			),
+		},
+		encoding: { x: 'week', y: 'orders', series: null },
+		content: {
+			title: __( 'Weekly orders', 'chartquill' ),
+			summary: __(
+				'Orders rose from 24 to 58 over twelve weeks, with several small dips along the way.',
+				'chartquill'
+			),
+			source: __( 'Sample data', 'chartquill' ),
+			unit: '',
+		},
+		presentation: {
+			showGrid: false,
+			showValues: false,
+			legendPosition: 'hidden',
 		},
 	} );
 }
@@ -483,6 +537,61 @@ function createHeatmapDocument( newChartDefaults ) {
 	} );
 }
 
+function createCalendarHeatmapDocument( newChartDefaults ) {
+	const start = Date.UTC( 2026, 0, 5 );
+	const rows = Array.from( { length: 84 }, ( unused, index ) => {
+		const date = new Date( start + index * 86400000 );
+		const weekday = index % 7;
+		const weekdayLift = weekday < 5 ? 18 + weekday * 4 : 4;
+		const campaignLift = index >= 35 && index <= 48 ? 24 : 0;
+
+		return {
+			date: date.toISOString().slice( 0, 10 ),
+			activity: 22 + weekdayLift + campaignLift + ( ( index * 7 ) % 19 ),
+		};
+	} );
+
+	return createRecipeDocument( {
+		recipeId: 'heatmap',
+		newChartDefaults,
+		options: { mode: 'calendar' },
+		data: {
+			columns: [
+				{
+					id: 'date',
+					label: __( 'Date', 'chartquill' ),
+					type: 'date',
+				},
+				{
+					id: 'activity',
+					label: __( 'Reader activity', 'chartquill' ),
+					type: 'number',
+				},
+			],
+			rows,
+		},
+		encoding: {
+			x: 'date',
+			y: 'date',
+			series: null,
+			color: 'activity',
+			size: null,
+		},
+		content: {
+			title: __( 'Daily reader activity', 'chartquill' ),
+			summary: __(
+				'Weekdays are consistently busier, with a visible campaign lift in February.',
+				'chartquill'
+			),
+			source: __( 'Sample data', 'chartquill' ),
+			unit: '',
+		},
+		appearance: {
+			colorMode: 'scale',
+		},
+	} );
+}
+
 function createPieDocument( newChartDefaults ) {
 	return createRecipeDocument( {
 		recipeId: 'pie',
@@ -566,10 +675,19 @@ export function registerChartVariations( newChartDefaults = {} ) {
 			() =>
 				createBarDocument( 'horizontal', 'lollipop', newChartDefaults ),
 		],
+		[
+			'funnel-chart',
+			() => createBarDocument( 'horizontal', 'funnel', newChartDefaults ),
+		],
 		[ 'line', () => createLineDocument( newChartDefaults ) ],
+		[ 'line-sparkline', () => createSparklineDocument( newChartDefaults ) ],
 		[ 'scatter', () => createScatterDocument( newChartDefaults ) ],
 		[ 'histogram', () => createHistogramDocument( newChartDefaults ) ],
 		[ 'heatmap', () => createHeatmapDocument( newChartDefaults ) ],
+		[
+			'calendar-heatmap',
+			() => createCalendarHeatmapDocument( newChartDefaults ),
+		],
 		[ 'pie', () => createPieDocument( newChartDefaults ) ],
 	].forEach( ( [ subtypeId, factory ] ) =>
 		registerChartSubtypeDocument( subtypeId, factory )

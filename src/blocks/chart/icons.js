@@ -49,6 +49,27 @@ export const lollipopChartIcon = (
 	</svg>
 );
 
+export const funnelChartIcon = (
+	<svg { ...iconProps }>
+		<path d="M3 3h18v4H3V3Zm2 6h14v4H5V9Zm3 6h8v4H8v-4Zm3 6h2v1h-2v-1Z" />
+	</svg>
+);
+
+export const dumbbellChartIcon = (
+	<svg { ...iconProps }>
+		<path
+			d="M5 6h14v2H5V6Zm0 5h10v2H5v-2Zm0 5h12v2H5v-2Z"
+			fillOpacity="0.35"
+		/>
+		<circle cx="5" cy="7" r="2" />
+		<circle cx="19" cy="7" r="2" />
+		<circle cx="5" cy="12" r="2" />
+		<circle cx="15" cy="12" r="2" />
+		<circle cx="5" cy="17" r="2" />
+		<circle cx="17" cy="17" r="2" />
+	</svg>
+);
+
 export const bulletChartIcon = (
 	<svg { ...iconProps }>
 		<path
@@ -75,6 +96,55 @@ export const lineChartIcon = (
 		<circle cx="11" cy="10" r="1.25" />
 		<circle cx="14" cy="13" r="1.25" />
 		<circle cx="19" cy="6" r="1.25" />
+	</svg>
+);
+
+export const sparklineIcon = (
+	<svg { ...iconProps }>
+		<path
+			d="m2 17 3-4 3 2 4-7 3 3 3-6 4 2"
+			fill="none"
+			stroke="currentColor"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			strokeWidth="2"
+		/>
+	</svg>
+);
+
+export const smallMultiplesIcon = (
+	<svg { ...iconProps }>
+		<path
+			d="M3 4h8v7H3V4Zm10 0h8v7h-8V4ZM3 13h8v7H3v-7Zm10 0h8v7h-8v-7Z"
+			fillOpacity="0.2"
+		/>
+		<path
+			d="m4 9 2-2 2 1 2-3m4 4 2-3 2 1 2-2M4 18l2-3 2 2 2-3m4 3 2-2 2 1 2-3"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+		/>
+	</svg>
+);
+
+export const slopeChartIcon = (
+	<svg { ...iconProps }>
+		<path
+			d="M5 4v16M19 4v16"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.5"
+		/>
+		<path
+			d="m5 16 14-9M5 8l14 7"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+		/>
+		<circle cx="5" cy="16" r="1.75" />
+		<circle cx="19" cy="7" r="1.75" />
+		<circle cx="5" cy="8" r="1.75" />
+		<circle cx="19" cy="15" r="1.75" />
 	</svg>
 );
 
@@ -106,6 +176,13 @@ export const heatmapIcon = (
 	<svg { ...iconProps }>
 		<path d="M3 3h5v5H3V3Zm6.5 0h5v5h-5V3ZM16 3h5v5h-5V3ZM3 9.5h5v5H3v-5Zm6.5 0h5v5h-5v-5Zm6.5 0h5v5h-5v-5ZM3 16h5v5H3v-5Zm6.5 0h5v5h-5v-5Zm6.5 0h5v5h-5v-5Z" />
 		<path d="M9.5 9.5h5v5h-5v-5ZM16 3h5v5h-5V3Z" fillOpacity="0.45" />
+	</svg>
+);
+
+export const calendarHeatmapIcon = (
+	<svg { ...iconProps }>
+		<path d="M4 3h2v2h12V3h2v18H4V3Zm2 4v3h3V7H6Zm5 0v3h3V7h-3Zm5 0v3h2V7h-2ZM6 12v3h3v-3H6Zm5 0v3h3v-3h-3Zm5 0v3h2v-3h-2ZM6 17v2h3v-2H6Zm5 0v2h3v-2h-3Z" />
+		<path d="M16 12h2v3h-2v-3ZM11 7h3v3h-3V7Z" fillOpacity="0.45" />
 	</svg>
 );
 

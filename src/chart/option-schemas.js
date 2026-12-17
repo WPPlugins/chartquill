@@ -1,3 +1,5 @@
+import { isCompactChartDocument } from './compact.js';
+
 export const CHART_OPTION_SCHEMA_VERSION = 1;
 
 const VALUE_STYLES = new Set( [ 'number', 'compact', 'currency', 'percent' ] );
@@ -291,13 +293,24 @@ export function getLineStrokeWidth( presentation ) {
 }
 
 export function applySharedRenderOptions( options, document ) {
+	const sparkline = isCompactChartDocument( document );
 	const next = {
 		...options,
-		height: getChartHeight( document?.presentation, options.height ),
+		height: sparkline
+			? { compact: 64, medium: 96, tall: 128 }[
+					document?.presentation?.height
+			  ] || 96
+			: getChartHeight( document?.presentation, options.height ),
 	};
+	const fixedAxes = next.chartquillFixedAxes || [];
+	delete next.chartquillFixedAxes;
 
 	[ 'x', 'y' ].forEach( ( axis ) => {
-		if ( ! next[ axis ] || typeof next[ axis ] !== 'object' ) {
+		if (
+			fixedAxes.includes( axis ) ||
+			! next[ axis ] ||
+			typeof next[ axis ] !== 'object'
+		) {
 			return;
 		}
 
@@ -310,6 +323,13 @@ export function applySharedRenderOptions( options, document ) {
 		next[ axis ] = { ...next[ axis ] };
 		if ( ticks ) {
 			next[ axis ].ticks = ticks;
+		}
+		// A recipe with an explicit band domain owns the category positions.
+		if (
+			next[ axis ].type === 'band' &&
+			Array.isArray( next[ axis ].domain )
+		) {
+			return;
 		}
 		if ( type && type !== 'auto' ) {
 			next[ axis ].type = type;

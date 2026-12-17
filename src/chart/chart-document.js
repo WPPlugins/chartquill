@@ -1,4 +1,5 @@
 import { getChartRecipe, isChartRecipeAvailable } from './recipe-registry';
+import { getRecipeModeExtension } from './recipe-mode-extensions';
 import {
 	normalizeFormattingSchema,
 	normalizePresentationSchema,
@@ -759,12 +760,22 @@ export function createChartDocumentFromRows(
 	);
 	const isMultiSeriesBar =
 		normalizedBaseDocument.recipe.id === 'bar' &&
-		[ 'grouped', 'stacked', 'normalized', 'diverging' ].includes(
-			normalizedBaseDocument.recipe.options.mode
-		);
-	const inferredSeries = isMultiSeriesBar
-		? columns.find( ( column ) => column.id !== x && column.id !== y )
-		: null;
+		[
+			'grouped',
+			'stacked',
+			'normalized',
+			'diverging',
+			'dumbbell',
+		].includes( normalizedBaseDocument.recipe.options.mode );
+	const extension = getRecipeModeExtension(
+		normalizedBaseDocument.recipe.id,
+		normalizedBaseDocument.recipe.version,
+		normalizedBaseDocument.recipe.options.mode
+	);
+	const inferredSeries =
+		isMultiSeriesBar || extension?.metadata?.seriesRequired
+			? columns.find( ( column ) => column.id !== x && column.id !== y )
+			: null;
 
 	return normalizeChartDocument( {
 		...normalizedBaseDocument,

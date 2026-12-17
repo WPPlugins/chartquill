@@ -84,8 +84,14 @@ if ( ! is_string( $chartquill_json ) ) {
 			</p>
 		<?php endif; ?>
 	</figcaption>
+	<?php do_action( 'chartquill_before_chart_plot', $chartquill_document ); ?>
 
-	<div class="chartquill-chart__plot"></div>
+	<div
+		class="chartquill-chart__plot"
+		<?php if ( ( 'line' === $chartquill_document['recipe']['id'] && 'sparkline' === $chartquill_document['recipe']['options']['mode'] ) || true === ( $chartquill_document['recipe']['options']['compact'] ?? false ) ) : ?>
+			data-chartquill-compact="sparkline"
+		<?php endif; ?>
+	></div>
 
 	<?php if ( '' !== trim( $chartquill_content['source'] ) ) : ?>
 		<p class="chartquill-chart__source">
